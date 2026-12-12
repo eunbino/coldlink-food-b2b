@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콜드링크 · 식품 B2B 납품 운영 OS</title>
+<meta name="description" content="쿠팡 로켓프레시·마켓컬리 식품 B2B 납품사를 위한 발주서 변환·소비기한 회송 방어·채널별 실질 마진 정산 SaaS 프로토타입.">
+<meta name="theme-color" content="#0A1A2A">
+<meta name="color-scheme" content="light dark">
+<style>
+/* 숫자·통화 기호 전용 임베디드 서체 (Liberation Sans 서브셋, SIL OFL 1.1) */
+@font-face{font-family:"ColdNum";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:"ColdNum";font-style:normal;font-weight:600 900;font-display:swap;src:url(data:font/woff;base64,d09GRgABAAAAABckABEAAAAAH+wAAhmZAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAWbAAAABYAAAAWABAAEkdQT1MAABaEAAAAVgAAAGz+svRVR1NVQgAAFtwAAABGAAAASMH1xd9PUy8yAAALJAAAAFMAAABge/p9iWNtYXAAAAt4AAAANQAAAEQAWyE4Y3Z0IAAAE+wAAAGAAAACiG1fa6FmcGdtAAALsAAABKkAAAe0fmG2EWdhc3AAABZcAAAAEAAAABAAEQALZ2x5ZgAAAYAAAAjDAAALsO72+lVoZWFkAAAKjAAAADYAAAA2C431KGhoZWEAAAsEAAAAIAAAACQOGAOFaG10eAAACsQAAAA/AAAASE8pBaFsb2NhAAAKZAAAACYAAAAmHBcYTm1heHAAAApEAAAAIAAAACAEKgU0bmFtZQAAFWwAAADZAAAByCWUPY1wb3N0AAAWSAAAABMAAAAgAAEA13ByZXAAABBcAAADkAAABJCKoQS5eJxtVgtQVNcZPv99srDL7t0nLLjrZVmQbMLr7oFgoiyJiaOkDXkorojrK75SR2DBR1JNGa3QqtVadTQYH0ynk1ok1AdRS6exqGmbxEjVqPgogkIz7VhtIE4UDj33Lghmeu/cvWd2/v3P9/3f//1nEY+UwXtCD/9LFIOMKAGlIoXRBQYTUZIQa9QbxlnS4+MtBqOABOy3ZzUHTfaPS0w++hZjBZ27OcjqPi5hvfQdb4jbjmEdhkoMCzC8ieElDDkYUjA4MPRi6MKAzmP4M4ajGH6NYRuG9RhWYJiD4XUMAQyZGJIwWDFwGBZ9i6Ebw1cYPsFwGMP+4R9UaOmnY8jWos1a9H8xdGK4iOEshuZRqRdiKMLwAga/BoTRIm9rac8O49iJYQOGeRrkl4cgB1aqMAQMuX8fhZhGrtZyTtESJg9jpVCvYjiBoR7D9lFb52EYqyEEhOEehg4N4h8w/A7DPgxlGnWKbxKGBAxGDCITml066ioPlY9cFaOuJ6LUwCeuiiev7wWHRoWj/Hyfz4fitJdkBkeepIzcWZlgFTxJKdifo2TbwQOKN9tuG/4K/CmeJMFmtSvZT6yFnqONTYcbTh49+KjgHLur7dGlI4eONTUebuCzJkwtmhAonBLoN9LVxILCqfnQ1N59+3rHra6BCr7a1HmzvefO9a4b/e59tT//YP+6Wqblg9qavXtrahGg6egAF+R+T/vUG5B0CAksa9AjjucOBXX8YZSv+CSkUA6UQgS75JFkLFMiso35tJOUw5ZO2MbkkcWwqwN2kcUdiGbdSFqhCbJQNEoKSCwXHcVF6WOidHUlUdyHJVEoQytLXl6kHF6rIHomAqaJoUnJO/Hc1GqQX1h1/NXJB1+hOQAVwW5mBrMZscgeiEYsxwM6GYQWlB/JkpVpwbKtiImC3b292u70o4H+kkWOQDSLKBsEdSWIbhshkpVJ0UsbQYYs8iWNtw5eZrz85zTe3MzwiANEY/Ml0NA5QAEreO6SzjS+72EMQgx6bfDfnJvfSWuWgMYFrFZej3g0JlFnCgd1IhsXpral2Kj+o1mCifGMlfxmKroZ/OngSYoFm9UFSvZE4Nx9fSRx6cXGh/8k3SlvFk0r9qZOe62oOJU5RerIVubSAAR2kZ1kR+uV2aHLraeuzp7fTnFXU2rj+WpaZV/AykUxTIye5wKsIEQBgsogilMrhJS4fMX5RfaQhpQ7VY/HXpkKWA2lpBHmQjS82MaeunDjzqOiNpp3Ms0rU36JaELA7UR6g2hJtBgQ5xojIpNebzLpwnRSIWc4soVGlG6TIZnzRnW7utNEyKXC+mkXi96JlCrt81hOlG2Tcz97f/vKEzNDseROXN+F270/fGfHpnAi84vW1d1rVu0pPD53run0ufMt8/fXrCirKOhRVc0Y/JpLo6jGoR2BOaKQkGhL0iOU5DUlCkLaU17JJNH6n5RgtwS1ErwswfMSOCXQSaCXJNZtTAglMAY2IcHtpgq5RZaSGCvOEcvEJvETkc8UA+JPxK3ieZEXRVU/JaO0fIQanSCUXcaw6amwKO8JZ6uu5jxJyale1a3Yn+IDHFlo5HOSNfKCaHMBl0b673WRXge4Ej5/q6x2w7xZq9+ZW1r8dhTpsQNz/sZ3ddvqP4Kas1fazsR/tmDR7AVd82cVz58zw9p87tOm9QcTOctHtAvdVKXFmvpmND6QKPGCmaEe4MFiRZzEVQajeEmCWEEAKlK+QtErj80ccfOQoWknYKCOtoE/J1cQQWYbSO/Ae8wbML6FPCsyzknkBOwBN7kF7gvslv7lbczenLXmZ5cSo6pLPnWD2oWJKBx40WyJc1ityCIKcRaqjt0icGNcFqeTSmN0up0hJyuzTidrtToqg1aBjQ4H88Ut4j9E9j8iBER4XPrh2tMya8UfAv643uY87UOtOqKDM9WrGilSbVG2yDaZVYcrN558/c3FQRfE28umLVmzYmnVVHI3i311oMmxcPdf78OlDvLgT8ccM1/fsHb5T0vY+DayZ+ZD1eGFlJPaaw7kQT8IpLnMgkEfh5BeYL3JtoTKoNlm07E6IzWAAWJZg4HaXh6xvRJBrGFXRh8AWpcwniQkmRCF5+C1+a4Zgx8167m0/pvfkT4w9h/50kcepKwvr35m/1t/vE66l88tLasKhZbCF7cGEZRCMayGNXt/493Y2V1YdO+rVe+tnPfugRpVlRm0O+KpKgb0VMAazQsCiqF/RWJRjD4mHNQLvNoTI92gljObghOiGZvsd4KFjnguPvTbtVPItVmNdwYmsae4+p2km3SRCx82wRSYBq/00HlZQOvkp3WKp3VKVyuVJrgNTksyQha7ziAImRl2nZwip1QFZZk1mcZU0bnBPl01ekCqRdJe/99P9EjMxekQOSyHDKSdizYrrZTFP1I0P3n4zX3yYM+6ik19HXf6NlbV1pGWWaXNx2eVyNcXLvvR8mWLYPPZa+1nak7Yufim8KG/tB4NNzo4+xH4dkHpqb/NJuhG5bIfV1RQ/SdTXqlD+r8RSHeZaT/TdhbMVH+jXBnUG41uI6NjjUYba0sIB23aOEEjDfy99n3cBcPcTJGuVYHnxoJ29NMJYX6iC1LJ3f6TF56GqNTNK95jUg4tOHkN4F8DD8jlcKj07aWhmSuZy+RnZNO+Bu+vOm8WThu4cvMhOVC3rq5mZdXmd5FITzEkbqY94KYsUpGPKpSF/GhFoMCfnsG6HXaX2w2C3WoUcow4Iz1dscupPpazWOISUTZntdpjnskSOWOJEQRjUvI4jjOZDC6nndUZzJRivqKOFIeihEolhyJpS22hSgiRdh/ia3aoRlVsHpE+dACotwcrqfRhqVkjN3gciqzkenj6PV3LufSPUaqYvKTec2agnNQvIpcXkvry/tOeA0sWgW8mFJTC1BA8Vwy+R9E3XPuZhvddV8n81rHryekCmS1ImkCmvySz99tr20khHFMfuoStpCzyDOyspRfZ29LCPL/tfwgM9RUAAAEAAAASAVIAVABcAAYAAgAQAC8AXAAAA00DVAAEAAEAAAAAAVQBfwGmAb4B1gHuAjICXgKpAzEDdQPfBEAEcwTfBUIF2AAAAAEAAAACGZmLsPDVXw889QAfCAAAAAAAyEloJgAAAADdeykr/CX8/QpvCEQAAQAIAAIAAAAAAAB4nGNjYDjLLstgzLKGIYzJkqGbaRVDAJi2ZBBhKWYIBOJGIHYHYn0glgdieyD2BuIIIHYEybH3MjAAAN/XDRMAeJxjYGRgYLf758fgzLXqj+qvKq58BqAIChACAIuLBat4nGNgZnnAtIeBlYGBdRarMQMDozSEZr7IkMYkxMHKxM3OwgQCLAxASSBmYoACQ8dgZwYFBlWFlayX/wUyGrPbMW6CqmFgsWJtBFIKDDoALbQLcwB4nGNgYGBiYGBgBmIRIMkIplkYDIA0BxCC5FQZLBVW/v8PZmmDWP/v/L9+PwOsFgwA7VcLrQAAAHicdVXPU9tGFN4VBgwYIlPKMNUhq27swmCXdJK2QClsbcnYddNiDDMr6EEiJmN64pRDpp3xrYxI/5cncjE55dpD/4cc2ls5Jtf0vZVNIDPVCGvf937u994uavvwIND7e+3d1s5PPz76ofl9o75d871q5Tu1tfntxjfra6tff/XlF/dXPi+XFj8rFu7JT927C3N5+87M9NTkRHZ8bDQzYnFWEsBDH0YKIl+LpC+jerkk/IWuVy75shaCiATgJ1OU9bqBZAQiFFDET3QDDkGh5ZMPLFVqqa4tuS022AalkAL+8qTo84OWxvUfngwEXJn1I7POFI0wjYLrooepiqoVPtSedmM/xBp5MjVZldXjyXKJJZNTuJzCFSzK04QvbnKzsBb99cRi2WlKizv1ow7stLTvOa4blEsNmJGeUbGqCQljVRg3IcUJlc7ORVJ6FT/v2+woXM51ZCf6WcNIhL7xiB/Hv0N+GZakB0vP/l7AnR9DSXo+LFPU5u51nub7lBxGC7YU8RuG25FX/95GogEyVrDfMFqCVQW+q116nBpyHcc1KWpxGEf9d70jKWwZJ7lcfOoj3WxHY4j+u5fnDtSeB2CHXb4eDLZe223CR61DDVahJroRIvhuSXfVcfPXNjv/p2ZIC5KDDLsu0XDeV+wIBei1dCoLduRcMLWyHIAVkubVUPPxPml6Q821eyixt822jiFTaHSkj4yfR9A7wun6hRojbZh567gyns2LtZXA2AqsqtE5ETBaRJLQ66YDzg25xLYRZt6mnysHExTzs2JNYhiK40s/HLxPuwsYQCDR9eV0EPY0KA8XKhp0zE/ur6BHFGLDTjzTTFiRpzAnK9fdpbL8k7Y2LgM3mKsCCx8PvGDFN+dK+HHopSVQLNnSl+zBu9fJQ+G8eMAessAj4/kqTlnRj3XnCdwNnQ6euydCOy6oADscSH0c0NghQ0uvHTMcgZmVPd1sy2brQK8OCkkVFC5T8D8II7WThsEBhGwhK7TljARoaCMgariQlQ38hfFCFv9sJNygNLiVDaG5w4bWWAYsCf/YG9iRfCvoKI1TtT6MNkYixqnWHTdw06dcslAtBonRI0uk1ocqvKZQkcX5rNYNRFwu0NALLY9lILsC1I6mvRE9huUBGYbzQa/2bkk3yEKamIvqoUBkQm3ZuUkubBv5Wqx/oG4M1SLOymY7puByEJBh5Q1gNMJqNe+Yu4AOtMS7V9h4pM2BjhOl6DB31ymIbHRi2dYbxhrvk9+cZ5RrljV5c69SLuHVVkkkP2slip+1D/SlzZg429MXFreqYSVI7qFOXwrGlEEtQgkkQZBAkXZRyBp751Ix1jPajAGM/LjPmcGyQ4yzx30rxew0UdEkUsxCTSbVqKF1BrFsivUMZp6EEWVqclRl1YTKWdOWk3CCLhB5yRmb4OxFjk9zJ0GvXQP3eS+ZUE5q0UMLlVZ4tv8+9f6BfpFj6GZ+MVGFHhyXhS42G/+t+KJDg/Jr0I3DgA4bm8fW4MuBy01sk9zEQsZyMCmPKzAlK4RvEb6V4mOEj+OI8nmO7j3s/Q5wmoBD7eKRFJ/86cT2FXUqwEsltv8p/wcp9yEpAAAAeJw9Ut1rW2UYf59zkgVX1jdbXWz69XSV5sNsZE2p+JGYt714jfQiWeOBJRUTwQtFWA6cVATRhkFlw3aJOpwwtbvwQichaTU7Rza2/gnNFC/U2ipzt4mwgjBKfE4Wdsjv93u+nzfnPbMaxBnA80yDl3o6B4I9yRBmSZH0RTYNL1D8OVLKs2+IHxAUiLAYTFFmijrDpKfJt/UkBFmHOoMUf4b8AMX9pP6e7yN/knSy5z8NE936iZ4fojwpS4GLAQt3uQYOkYLtA7hzAO4DKDwE8RBK+5X9a/vqv+0ZDLfX20quBeFWrlVorbd2W87798bxn3sx/HvPj3/txXA3tqP9GVM1tnN6R9kBVQvP9sEYzXYTjxMEQe1swZgIeEfkH2oH2e/wmyOKv9wdwZ/v+jDfrDS3mqotdTL2mk6rs/VD0zsqSX9sHj4iuQUeweHObR+Km8FZKW5O+KUFJ4TvRgyZBQULLPMwMhOYOW4KM2/qptOWirlttk2nBePiSIJKG/mGcq2x3VBosuhv9PVLvpnbVDbUKNrH9rI4IUlQWZkY6PBeEfAFJdbCtXhtvebgNRC1fo9kVb1aqqp71XZV+f76DF5P+fAnGIahzah9oqEbwL8D/i3cgqdggEXpHo6LD1NR/PqqH78ifEkoXYUvZADXr9SuKJ/LGeSX8bLyWcWHn37iQ17GcqG8XC6XnZdWfZhcA74KYrWPS34RLyofrXDMrcCz5+V55V3avUQoEgxCUIdhHVQdHujwq35fV97SIaOD1WmLD3R6nYVzCTwnIzgEg5p3elBzTavaIbqXN6g3n4tgjvT1bAJfk35czL6HWTmFA5FjmpNu1xFRtYIKXI2rSbWgLqvOXBpEOnBSivTYBNHAoHxn4f2FjxfUM8kRTBG8yWBSySTfTioWHBOn5CS+Ir2YkCfwZfrT/0l6CTCSGNY8kePaUeCaO8I1BeiLZR204Ojm8BMkbnGKFHmc5/gyd3Ae5kle4GW+yzvcFadYi6sFBkkGJQ84wYLKxqvpUGjecnUW5uuu1GIdLtQn0zaLM9n6oQt1pmUXz24AXMqsrK2xudH5eiR9tp4fzczX3yRD2EaJDPfohofNZYyiUVwK9R4wirYwWwwyDMNOgR16XNING0axWGSPWoyQwUI2UwKImdEtpBq72J7V+4HNzF7XXQPdSqNoF3Wbl2zuenbUHtR9aIPxeH138iMZ/B9kQkUHeJytUj1IQlEU/s5975kQpEUOb4qGiDZbg4igoCGChmgqioaipUFCHMIebYFU6NDQEBFCDtZQ9oMEDbakRJSkNGTRVBFhWRD5XscXlkVuXbjnnnO+c7/73XOvElfimFI0OOAx7Y8ht6AWbsC4L0TfVu83XvGPw2paUqkBOdyVAAc4xR42cFxaTY3URBZea3CDZxyWY2W+Ouo23UucIIatMnUCa5RHilRMY5u9Qq4NFzTAekKcm4SP3slD9Vgmu4k2M3cVyX9wtZKBDKsLIIMAdSCjuCSVgZSIYUnSRAJHrLlH+Dhn4BxxclInXNhE0CRw8Xm+UkYJWMEiZr6zSliPKlreiWrjBRFEzQ54MYuhr02P9EDzgFDJSsU33S+CFV3SuIgIkfdzsIBRnsOU5mqf1P7rOiF9Qh8jBX5WcE29mGOWsL6rr2IQ6yKJPmQRlB0WYp1XsIs32PQzujWesGNqH0Fl3mbkPsksmuyGQ04X/pAR073c1wSy3P0kqR/rsXJveJx9jkFqwkAYhb8x1mqP0EWZlVgwYoIewFqoQlcKLtzFWKoQkqLd6Jk8SZeeyOc4iouSxZv5/vnfewzwyJwAU20AB+nChhdNF65Q589zQI+j5yotU/P8wLPpeK7RNCPeWfMt/Up7vlhipURzIkop+GHHxrlWerW09PqqO6ZLJFk+5Cq0z5S3DMUbpc5n4noLcjo8uU15Wyya+F+MXLotGiufquFTuYW2972WqaacLW+aMyUH4lSuXHz2WkKpPFu+tbfumfNsb45Yv4qk/r8N13x4zZ8Ax2lEQQAAAHicY2BmAIP//xiuM2ABAEDaAtgAAAAAAwAIAAIACgAD//8AAwABAAAADAAAAAAAAAACAAEAAAARAAEAAHicY2BkYGDgYrBi8GBgcXHzCWGQSq4symFQSS9KzWZQyUksyWNQYWABqmH4/x9IwFggXYzZqUV5DBwgFhizMDABeYxgzANWycggBMQQEY7//QC/pw7wAAB4nGNgZGBg4GJwYXBjYHdx8wlh0EnKL8hnMEvOLygBkpVFOQxm6UWp2QxmGalJRQxmOYkleQxmDCxAXQz//zPAAQAycg9SAAA=) format("woff")}
+/* ============================================================
+   콜드링크 (ColdLink) — 식품 B2B 납품 운영 OS
+   단일 HTML 프로토타입 / 외부 리소스 0건
+   ============================================================ */
+
+/* ---------- 1. 토큰 ---------- */
+:root{
+  color-scheme: light;
+  --font-body:"Pretendard","Apple SD Gothic Neo","ColdNum","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans","DejaVu Sans",system-ui,-apple-system,sans-serif;
+  --font-num:"Barlow Condensed","ColdNum","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,"Noto Sans Mono CJK KR",Consolas,monospace;
+
+  --navy:#0A1A2A; --navy-2:#0F2A3F; --navy-3:#14374F;
+  --ink:#0C1A24; --body:#3D5062; --muted:#6C8091; --faint:#93A6B4;
+  --line:#E2E8EE; --line-2:#EDF2F6;
+  --canvas:#F2F5F8; --card:#FFFFFF; --card-2:#F7FAFC; --topbar:rgba(255,255,255,.92);
+  --teal:#0B7A63; --teal-2:#0E9B7E; --teal-deep:#075E4C; --teal-bg:#E4F4EE; --teal-line:#B8E3D6;
+  --amber:#94580A; --amber-2:#C07A08; --amber-bg:#FDF1DC; --amber-line:#F0D6A4;
+  --rose:#B42344; --rose-2:#D62C52; --rose-bg:#FCE7EC; --rose-line:#F3C0CC;
+  --blue:#1B5FBF; --blue-bg:#E9F1FC; --blue-line:#C6DAF6;
+  --shadow:0 1px 2px rgba(10,26,42,.04), 0 14px 30px -24px rgba(10,26,42,.5);
+  --r-lg:18px; --r:14px; --r-sm:10px;
+}
+
+/* ---------- 2. 기본 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--canvas); color:var(--ink);
+  font-family:var(--font-body); font-size:14px; line-height:1.5; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0; padding:0; list-style:none}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; text-align:inherit}
+input,select{font:inherit; color:inherit}
+table{border-collapse:collapse; width:100%}
+b,strong{font-weight:700}
+.mono{font-family:var(--font-mono); font-size:.94em; letter-spacing:-.02em}
+.num{font-family:var(--font-num); font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--teal-2); outline-offset:2px; border-radius:6px}
+.ico{width:18px; height:18px; flex:none; display:inline-block; vertical-align:-3px}
+.ico-sm{width:14px; height:14px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ---------- 3. 레이아웃 ---------- */
+.app{min-height:100dvh}
+.rail{display:none}
+.main{display:flex; flex-direction:column; min-height:100dvh; min-width:0}
+
+/* 상단바 */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  height:55px; padding:0 14px; background:var(--topbar); border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:40; backdrop-filter:saturate(1.2) blur(8px);
+}
+.tb-left{display:flex; align-items:center; gap:10px; min-width:0}
+.tb-right{display:flex; align-items:center; gap:8px; flex:none}
+.tb-brand{display:flex; align-items:center; gap:9px; min-width:0}
+.tb-brand .brandmark{width:30px; height:30px; border-radius:9px}
+.tb-brand .brandname{font-size:14.5px}
+.tb-crumb{display:none}
+.tb-sync{display:none; font-size:11.5px; color:var(--muted)}
+.tb-date{font-size:11.5px; color:var(--muted); white-space:nowrap}
+.iconbtn{
+  width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+  background:var(--card); display:grid; place-items:center; color:var(--body); position:relative;
+}
+.iconbtn:hover{background:var(--card-2)}
+.iconbtn .dot{
+  position:absolute; top:7px; right:8px; width:6px; height:6px; border-radius:50%;
+  background:var(--rose-2); box-shadow:0 0 0 2px var(--card);
+}
+
+/* 모바일 탭 */
+.tabs{
+  display:flex; gap:4px; overflow-x:auto; padding:9px 8px;
+  background:var(--card); border-bottom:1px solid var(--line);
+  position:sticky; top:55px; z-index:35; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; display:flex; align-items:center; gap:5px; padding:7px 9px;
+  border-radius:999px; background:var(--card-2); border:1px solid var(--line);
+  color:var(--body); font-size:11.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+}
+.tab .ico{width:14px; height:14px}
+.tab.is-active{background:var(--navy); border-color:var(--navy); color:#fff}
+
+.wrap{width:100%; max-width:1240px; margin:0 auto; padding:16px 14px calc(34px + env(safe-area-inset-bottom))}
+.view{display:none}
+.view.is-active{display:block; animation:fadeUp .24s ease both}
+@keyframes fadeUp{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+
+/* ---------- 4. 공통 요소 ---------- */
+.brandmark{
+  width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(150deg,#1AC9A5,#0A6F8F); color:#04222A;
+  box-shadow:0 8px 18px -10px rgba(14,155,126,.9);
+}
+.brandname{font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.15; color:inherit}
+.brandsub{font-size:9.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--muted);
+
+}
+
+.viewhead{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px}
+.eyebrow{
+  display:flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--teal);
+}
+.eyebrow::before{content:""; width:14px; height:2px; border-radius:2px; background:var(--teal-2)}
+h1.page{font-size:22px; font-weight:800; letter-spacing:-.04em; margin-top:6px; line-height:1.2}
+.sub{color:var(--body); font-size:12.5px; margin-top:7px; max-width:88ch; text-wrap:pretty; word-break:keep-all}
+.sub b{color:var(--ink); font-weight:700}
+.sub .rose{color:var(--rose)}
+.sub .teal{color:var(--teal)}
+.viewhead-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+@media (max-width:640px){ .viewhead-actions .chip-demo{display:none} }
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:15px; min-width:0;
+}
+.card + .card{margin-top:12px}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.card-head h2{font-size:14.5px; font-weight:800; letter-spacing:-.03em; display:flex; align-items:center; gap:7px}
+.card-head .hint{font-size:11px; color:var(--muted); font-weight:600}
+.card-actions{display:flex; gap:6px; flex-wrap:wrap}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:9px 13px; border-radius:10px; font-size:12.5px; font-weight:700;
+  border:1px solid transparent; transition:transform .08s ease, background .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn .ico{width:15px; height:15px}
+.btn-primary{background:var(--navy); color:#fff; box-shadow:0 8px 16px -12px rgba(10,26,42,.9)}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-line{background:var(--card); border-color:var(--line); color:var(--body)}
+.btn-line:hover{background:var(--card-2); border-color:#CFDAE3}
+.btn-teal{background:var(--teal); color:#fff}
+.btn-teal:hover{background:var(--teal-deep)}
+.btn-ghost{background:var(--card-2); border-color:var(--line); color:var(--body)}
+.btn-sm{padding:7px 10px; font-size:11.5px; border-radius:9px}
+.btn-block{width:100%}
+
+.chip{
+  display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px;
+  font-size:10.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap;
+  background:var(--card-2); border:1px solid var(--line); color:var(--body);
+}
+.chip .dot{width:5px; height:5px; border-radius:50%; background:currentColor}
+.chip-ok{background:var(--teal-bg); border-color:var(--teal-line); color:var(--teal)}
+.chip-warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber)}
+.chip-risk{background:var(--rose-bg); border-color:var(--rose-line); color:var(--rose)}
+.chip-cold{background:var(--blue-bg); border-color:var(--blue-line); color:var(--blue)}
+.chip-dark{background:var(--navy); border-color:var(--navy); color:#fff}
+.chip-demo{background:transparent; border-style:dashed; border-color:var(--line); color:var(--muted); letter-spacing:.06em}
+.badge{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:7px;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap;
+  border:1px solid var(--line); background:var(--card-2); color:var(--body);
+}
+.badge-ok{background:var(--teal-bg); border-color:var(--teal-line); color:var(--teal)}
+.badge-warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber)}
+.badge-risk{background:var(--rose-bg); border-color:var(--rose-line); color:var(--rose)}
+.badge::before{content:""; width:6px; height:6px; border-radius:2px; background:currentColor; opacity:.85}
+.badge-ok::before{background:var(--teal-2)}
+.badge-warn::before{background:var(--amber-2)}
+.badge-risk::before{background:var(--rose-2)}
+
+.grid-2{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+.col-side{display:flex; flex-direction:column; gap:12px; min-width:0}
+.col-side .card + .card{margin-top:0}
+
+/* ---------- 5. 대시보드 ---------- */
+.kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:12px}
+.kpi{
+  position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); padding:12px 13px 13px; box-shadow:var(--shadow); min-width:0;
+}
+.kpi::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--bar,var(--line))}
+.kpi-top{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.kpi-label{font-size:11px; font-weight:800; color:var(--muted); letter-spacing:-.01em}
+.kpi-ico{color:var(--faint)}
+.kpi-ico .ico{width:16px; height:16px}
+.kpi-value{
+  font-family:var(--font-num); font-size:clamp(26px,7.4vw,38px); font-weight:600;
+  line-height:1; letter-spacing:0; margin-top:9px; font-variant-numeric:tabular-nums;
+}
+.kpi-value .unit{font-family:var(--font-body); font-size:11px; font-weight:800; color:var(--muted); margin-left:3px; letter-spacing:-.01em}
+.kpi-value .pre{font-family:var(--font-body); font-size:13px; font-weight:800; color:var(--muted); margin-right:1px; vertical-align:6px}
+.kpi-foot{margin-top:5px; font-size:11px; color:var(--muted); display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-weight:600}
+.kpi.is-risk .kpi-value{color:var(--rose)}
+.kpi.is-warn .kpi-value{color:var(--amber)}
+.delta{font-weight:800; font-size:10.5px; padding:1px 5px; border-radius:5px; background:var(--card-2); color:var(--muted)}
+.delta.up{background:var(--teal-bg); color:var(--teal)}
+.delta.down{background:var(--rose-bg); color:var(--rose)}
+
+/* 긴급 알림 */
+.alert-card{border-color:var(--rose-line); background:linear-gradient(180deg,var(--rose-bg),var(--card) 62%)}
+.alert-card .card-head h2{color:var(--rose)}
+.alert-list{display:flex; flex-direction:column; gap:8px}
+.alert{
+  display:flex; gap:10px; align-items:flex-start; padding:11px 12px; border-radius:var(--r-sm);
+  background:var(--card); border:1px solid var(--rose-line); min-width:0;
+}
+.alert-ico{
+  width:28px; height:28px; border-radius:8px; flex:none; display:grid; place-items:center;
+  background:var(--rose-bg); color:var(--rose-2);
+}
+.alert-body{min-width:0; flex:1}
+.alert-title{font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all}
+.alert-title .lot{font-family:var(--font-mono); font-size:11.5px; background:var(--rose-bg); color:var(--rose); padding:1px 4px; border-radius:4px}
+.alert-meta{display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; font-size:11px; color:var(--muted); font-weight:600}
+.alert-meta b{color:var(--ink)}
+.alert-go{flex:none; align-self:center}
+@media (max-width:520px){
+  .alert{flex-wrap:wrap}
+  .alert-go{width:100%; padding-top:2px}
+  .alert-go .btn{width:100%}
+}
+
+/* 센터 출고 현황 */
+.center-row{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 10px;
+  padding:11px 0; border-top:1px dashed var(--line); align-items:center;
+}
+.center-row:first-child{border-top:0; padding-top:2px}
+.center-row:last-child{padding-bottom:0}
+.center-main{display:flex; align-items:center; gap:9px; min-width:0}
+.center-time{
+  font-family:var(--font-num); font-size:13px; font-weight:600; width:42px; flex:none;
+  color:var(--muted); font-variant-numeric:tabular-nums;
+}
+.center-name{font-size:13px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.center-sub{font-size:11px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.center-right{display:flex; align-items:center; gap:8px; justify-self:end}
+.center-amt{font-family:var(--font-num); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+.progress{grid-column:1/-1; height:4px; border-radius:99px; background:var(--line-2); overflow:hidden}
+.progress > i{display:block; height:100%; border-radius:99px; background:var(--teal-2)}
+.progress.warn > i{background:var(--amber-2)}
+.progress.wait > i{background:#C9D5DE}
+.center-foot{grid-column:1/-1; display:flex; justify-content:space-between; font-size:10.5px; color:var(--faint); font-weight:700; margin-top:-2px}
+
+/* 창고 온도 */
+.temp-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.temp{
+  border:1px solid var(--line); border-radius:var(--r-sm); padding:9px 10px; background:var(--card-2); min-width:0;
+}
+.temp-label{font-size:10.5px; font-weight:800; color:var(--muted)}
+.temp-value{font-family:var(--font-num); font-size:21px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums}
+.temp-value span{font-size:11px; color:var(--muted); margin-left:1px}
+.spark{display:block; width:100%; height:20px; margin-top:4px; overflow:visible}
+.temp-note{display:flex; align-items:center; gap:6px; margin-top:9px; font-size:10.5px; color:var(--muted); font-weight:700}
+
+/* 방어 실적 */
+.defense{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap}
+.defense-num{font-family:var(--font-num); font-size:34px; font-weight:600; line-height:1; letter-spacing:0}
+.defense-num .unit{font-family:var(--font-body); font-size:11px; font-weight:800; color:var(--muted); margin-left:2px}
+.defense-copy{font-size:11px; color:var(--muted); font-weight:600; line-height:1.45}
+.bars{display:flex; align-items:flex-end; gap:4px; height:44px; margin-top:12px}
+.bars > i{flex:1; border-radius:3px 3px 0 0; background:var(--teal-bg); border:1px solid var(--teal-line); border-bottom:0; position:relative}
+.bars > i.on{background:var(--teal-2); border-color:var(--teal-2)}
+.bars-x{display:flex; gap:4px; margin-top:4px}
+.bars-x > span{flex:1; text-align:center; font-size:9px; color:var(--faint); font-weight:700}
+
+/* 표시사항 요약 */
+.label-mini{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 0; border-top:1px dashed var(--line);
+}
+.label-mini:first-of-type{border-top:0; padding-top:0}
+.label-mini .name{font-size:12px; font-weight:700; letter-spacing:-.02em; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.label-mini .code{font-family:var(--font-mono); font-size:10px; color:var(--faint); font-weight:500}
+.mini-progress{display:flex; align-items:center; gap:8px; margin-top:4px}
+.mini-progress .track{flex:1; height:5px; border-radius:99px; background:var(--line-2); overflow:hidden}
+.mini-progress .track > i{display:block; height:100%; background:var(--teal-2); border-radius:99px}
+
+/* ---------- 6. 발주·피킹 ---------- */
+.source-card{padding:0; overflow:hidden}
+.source-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  padding:12px 13px; border-bottom:1px solid var(--line); background:var(--card-2);
+}
+.seg{display:inline-flex; padding:3px; border-radius:11px; background:var(--card); border:1px solid var(--line); gap:2px}
+.seg-btn{
+  padding:7px 11px; border-radius:8px; font-size:12px; font-weight:800; color:var(--muted);
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.seg-btn .ico{width:14px; height:14px}
+.seg-btn.is-on{background:var(--navy); color:#fff; box-shadow:0 4px 10px -8px rgba(10,26,42,.9)}
+.seg-btn.is-on.coupang{background:#C81E3B}
+.seg-btn.is-on.kurly{background:#5F0080}
+.source-meta{font-size:11px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.source-meta b{color:var(--ink)}
+
+.drop{
+  padding:20px 14px; border:1.5px dashed #CFDCE6; border-radius:var(--r-sm);
+  margin:13px; text-align:center; background:var(--card);
+  transition:background .15s ease, border-color .15s ease;
+}
+.drop.is-over{background:var(--teal-bg); border-color:var(--teal-2)}
+.drop-ico{
+  width:42px; height:42px; margin:0 auto 9px; border-radius:12px; display:grid; place-items:center;
+  background:var(--card-2); border:1px solid var(--line); color:var(--teal);
+}
+.drop-ico .ico{width:21px; height:21px}
+.drop p{font-size:12.5px; color:var(--body); font-weight:600}
+.drop p b{color:var(--ink)}
+.drop .hint{font-size:11px; color:var(--muted); margin-top:3px; font-weight:600}
+.drop-actions{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:11px}
+
+.mapping{padding:0 13px 13px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.map-chip{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:7px;
+  background:var(--card-2); border:1px solid var(--line); font-size:10.5px; font-weight:700; color:var(--body);
+}
+.map-chip .arrow{color:var(--faint); font-weight:800}
+.map-chip .to{color:var(--teal)}
+.map-chip.un{color:var(--amber); border-color:var(--amber-line); background:var(--amber-bg)}
+.map-note{font-size:10.5px; color:var(--muted); font-weight:700; width:100%; margin-top:2px}
+
+.mini-kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:12px}
+@media (min-width:720px){ .mini-kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mini-kpi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0}
+.mini-kpi .l{font-size:10.5px; font-weight:800; color:var(--muted)}
+.mini-kpi .v{font-family:var(--font-num); font-size:24px; font-weight:600; margin-top:2px; letter-spacing:0; font-variant-numeric:tabular-nums}
+.mini-kpi .v span{font-family:var(--font-body); font-size:10.5px; color:var(--muted); font-weight:800; margin-left:2px}
+
+.center-block{border-top:1px solid var(--line); padding-top:12px; margin-top:12px}
+.center-block:first-of-type{border-top:0; padding-top:0; margin-top:0}
+.cb-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.cb-title{display:flex; align-items:center; gap:8px; min-width:0}
+.cb-title .name{font-size:14px; font-weight:800; letter-spacing:-.03em}
+.cb-title .meta{font-size:11px; color:var(--muted); font-weight:700}
+.cb-total{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); font-weight:700}
+.cb-total b{font-family:var(--font-num); font-size:16px; color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+
+.pl{display:flex; flex-direction:column; gap:2px}
+.pl-head{display:none; font-size:10px; font-weight:800; color:var(--faint); letter-spacing:.04em; padding:0 6px 6px}
+.pl-head span:not(:first-child){text-align:right}
+.pl-row{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px;
+  padding:8px 6px; border-radius:8px; align-items:center;
+}
+.pl-row:nth-child(odd){background:var(--card-2)}
+.pl-name{min-width:0}
+.pl-name .p{font-size:12.5px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pl-name .s{font-size:10.5px; color:var(--muted); font-weight:600; display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+.pl-box{
+  display:inline-flex; align-items:center; font-size:9.5px; font-weight:800; color:var(--teal);
+  background:var(--teal-bg); border:1px solid var(--teal-line); border-radius:4px; padding:0 5px; line-height:1.6;
+}
+@media (min-width:960px){ .pl-box{display:none} }
+.pl-qty{font-family:var(--font-num); font-size:16px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.pl-qty span{font-family:var(--font-body); font-size:10px; color:var(--muted); font-weight:700; margin-left:1px}
+.pl-cell{display:none; font-size:11.5px; color:var(--body); text-align:right; font-weight:600}
+.pl-cell b{font-family:var(--font-num); font-size:14px; font-weight:600; color:var(--ink)}
+.pl-sum{
+  display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  margin-top:7px; padding:7px 8px; border-radius:8px; background:var(--navy); color:#D9E6EF; font-size:10.5px; font-weight:700;
+}
+.pl-sum b{color:#fff; font-family:var(--font-num); font-size:14px; font-weight:600; margin-left:3px}
+.unknown{color:var(--amber); font-size:10px; font-weight:800}
+
+/* 라벨 */
+.label-stage{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+@media (min-width:560px){ .label-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.lbl{
+  border:1.5px solid var(--ink); border-radius:6px; background:#fff; color:#0C1A24;
+  padding:0; overflow:hidden; font-size:11px;
+}
+.lbl-top{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  padding:6px 9px; background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+}
+.lbl-top .t{background:rgba(255,255,255,.16); padding:1px 6px; border-radius:4px; font-size:9.5px; letter-spacing:.06em}
+.lbl-name{padding:8px 9px 4px; font-size:13px; font-weight:900; letter-spacing:-.04em; line-height:1.25; word-break:keep-all}
+.lbl-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; padding:4px 9px 8px}
+.lbl-grid .k{font-size:9px; color:#6C8091; font-weight:700; letter-spacing:.02em}
+.lbl-grid .v{font-size:11.5px; font-weight:800; letter-spacing:-.02em}
+.lbl-bc{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; padding:6px 9px 8px; border-top:1px dashed #C9D5DE}
+.lbl-bc svg{height:30px; width:auto; flex:1; max-width:150px}
+.lbl-bc .cs{font-family:var(--font-mono); font-size:8.5px; color:#3D5062; letter-spacing:.04em; text-align:right; line-height:1.4}
+.lbl-foot{padding:0 9px 8px; font-size:8.5px; color:#6C8091; font-weight:600; letter-spacing:-.01em}
+.label-pick{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:11px}
+.select{
+  appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236C8091' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 10px center;
+  border:1px solid var(--line); border-radius:9px; padding:8px 30px 8px 11px; font-size:12px; font-weight:700;
+  max-width:100%; min-width:0; text-overflow:ellipsis;
+}
+
+/* ---------- 7. 소비기한 ---------- */
+.criteria{
+  display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+  padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); margin-bottom:12px;
+}
+.crit-group{display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0}
+.crit-label{font-size:10.5px; font-weight:800; color:var(--faint); letter-spacing:.06em}
+.crit{
+  display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800;
+  padding:4px 8px; border-radius:7px; background:var(--card-2); border:1px solid var(--line); color:var(--body);
+}
+.crit b{font-family:var(--font-num); font-size:14px; color:var(--ink)}
+.crit.c-coupang{border-color:#F3C0CC; background:#FDF1F4; color:#B42344}
+.crit.c-kurly{border-color:#DCC6EA; background:#F7F0FB; color:#5F0080}
+
+.summary-strip{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-bottom:12px}
+@media ( min-width:760px ){ .summary-strip{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.sstat{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; border-left:3px solid var(--line)}
+.sstat.ok{border-left-color:var(--teal-2)}
+.sstat.warn{border-left-color:var(--amber-2)}
+.sstat.risk{border-left-color:var(--rose-2)}
+.sstat .l{font-size:10.5px; font-weight:800; color:var(--muted)}
+.sstat .v{font-family:var(--font-num); font-size:25px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums}
+.sstat .v span{font-family:var(--font-body); font-size:10.5px; font-weight:800; color:var(--muted); margin-left:3px}
+.sstat .m{font-size:10px; color:var(--faint); font-weight:700; margin-top:1px}
+
+.lot-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+@media (min-width:900px){ .lot-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.lot{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow);
+  padding:13px; min-width:0; position:relative; overflow:hidden;
+}
+.lot::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--line)}
+.lot.s-ok::before{background:var(--teal-2)}
+.lot.s-warn::before{background:var(--amber-2)}
+.lot.s-risk::before{background:var(--rose-2)}
+.lot.is-new{animation:pop .5s ease both}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(14,155,126,.35)} 100%{box-shadow:0 0 0 10px rgba(14,155,126,0)}}
+.lot-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.lot-id{display:flex; align-items:center; gap:6px; min-width:0}
+.lot-code{
+  font-family:var(--font-mono); font-size:11px; font-weight:600; color:var(--body);
+  background:var(--card-2); border:1px solid var(--line); padding:2px 6px; border-radius:5px;
+}
+.lot h3{font-size:14.5px; font-weight:800; letter-spacing:-.035em; margin-top:9px; line-height:1.3}
+.lot-meta{font-size:10.5px; color:var(--muted); font-weight:600; margin-top:4px; display:flex; flex-wrap:wrap; gap:2px 9px}
+.lot-meta b{color:var(--body); font-weight:800}
+.remain{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:12px}
+.remain-num{font-family:var(--font-num); font-size:36px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums}
+.remain-num .p{font-size:18px; margin-left:1px}
+.remain-num.ok{color:var(--teal)}
+.remain-num.warn{color:var(--amber-2)}
+.remain-num.risk{color:var(--rose-2)}
+.remain-side{text-align:right; font-size:10px; color:var(--muted); font-weight:700; line-height:1.5}
+.remain-side b{display:block; font-size:11px; color:var(--body)}
+.gauge{margin-top:8px}
+.gauge .bar{position:relative; height:7px; border-radius:99px; background:var(--line-2); overflow:visible}
+.gauge .bar .fill{display:block; height:100%; border-radius:99px; background:var(--teal-2)}
+.gauge .bar .fill.warn{background:var(--amber-2)}
+.gauge .bar .fill.risk{background:var(--rose-2)}
+.gauge .bar .tick{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); opacity:.55; border-radius:2px}
+.gauge .scale{display:flex; justify-content:space-between; font-size:9px; color:var(--faint); font-weight:700; margin-top:3px}
+.ch{margin-top:12px; border-top:1px dashed var(--line); padding-top:9px}
+.ch-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:6px 0}
+.ch-name{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; min-width:0}
+.ch-name .th{font-size:9.5px; color:var(--muted); font-weight:700}
+.ch-bar{grid-column:1/-1; position:relative; height:5px; border-radius:99px; background:var(--line-2); margin-top:3px}
+.ch-bar .fill{display:block; height:100%; border-radius:99px}
+.ch-bar .tick{position:absolute; top:-2px; bottom:-2px; width:1.5px; background:var(--body); opacity:.5}
+.ch-verdict{font-size:10.5px; font-weight:800; display:flex; align-items:center; gap:5px; white-space:nowrap}
+.ch-verdict.ok{color:var(--teal)} .ch-verdict.warn{color:var(--amber)} .ch-verdict.risk{color:var(--rose)}
+.verdict{
+  margin-top:10px; padding:9px 10px; border-radius:9px; background:var(--rose-bg); border:1px solid var(--rose-line);
+  font-size:11px; color:#7A1730; font-weight:600; line-height:1.55;
+}
+.verdict.warn{background:var(--amber-bg); border-color:var(--amber-line); color:#5E3A06}
+.verdict.ok{background:var(--teal-bg); border-color:var(--teal-line); color:#065949}
+.verdict b{font-weight:800}
+.verdict .money{font-family:var(--font-num); font-size:14px; font-weight:600; letter-spacing:0}
+.verdict-row{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:2px}
+.lot-del{position:absolute; top:10px; right:10px; width:24px; height:24px; border-radius:7px; display:none; place-items:center; color:var(--faint); background:var(--card-2); border:1px solid var(--line)}
+.lot.is-user .lot-del{display:grid}
+.lot-del:hover{color:var(--rose); border-color:var(--rose-line); background:var(--rose-bg)}
+
+/* 새 LOT 폼 */
+.form-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+@media (min-width:760px){ .form-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.field{min-width:0}
+.field label{display:block; font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:4px; letter-spacing:-.01em}
+.field input,.field select{
+  width:100%; padding:9px 10px; border-radius:9px; border:1px solid var(--line);
+  background:var(--card); font-size:12.5px; font-weight:700; min-width:0;
+}
+.field input:focus,.field select:focus{border-color:var(--teal-2); outline:none; box-shadow:0 0 0 3px rgba(14,155,126,.14)}
+.field.full{grid-column:1/-1}
+@media (min-width:760px){ .field.full{grid-column:span 2} }
+.form-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:11px}
+.form-msg{font-size:11px; font-weight:700; color:var(--rose)}
+.form-msg.ok{color:var(--teal)}
+.form-hint{font-size:10.5px; color:var(--muted); font-weight:600}
+
+/* ---------- 8. 마진·정산 ---------- */
+.msum{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:14px;
+  background:var(--navy); color:#E7F0F6; border:1px solid var(--navy); border-radius:var(--r);
+  padding:15px; box-shadow:var(--shadow); margin-bottom:12px;
+}
+@media (min-width:900px){ .msum{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:22px} }
+.msum .eyebrow{color:#5FD8BB}
+.msum .eyebrow::before{background:#5FD8BB}
+.msum-big{display:flex; align-items:flex-end; gap:9px; margin-top:4px; flex-wrap:wrap}
+.msum-num{font-family:var(--font-num); font-size:46px; font-weight:600; line-height:1; letter-spacing:0}
+.msum-num span{font-size:22px; margin-left:1px}
+.msum-sub{font-size:11px; color:#9FB8C9; font-weight:700; line-height:1.5; padding-bottom:4px}
+.msum-sub b{color:#fff}
+.msum-stats{display:flex; gap:16px; flex-wrap:wrap; margin-top:9px}
+.msum-stat .l{font-size:10px; color:#8FAABD; font-weight:800; letter-spacing:.02em}
+.msum-stat .v{font-family:var(--font-num); font-size:19px; font-weight:600; color:#fff; margin-top:1px}
+.msum-stat .v.rose{color:#FF9FB4}
+.mbars{display:flex; flex-direction:column; gap:6px}
+.mbar{display:grid; grid-template-columns:minmax(0,74px) minmax(0,1fr) 44px; gap:8px; align-items:center}
+.mbar .n{font-size:10px; color:#A9C0CF; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mbar .t{height:8px; border-radius:99px; background:rgba(255,255,255,.1); position:relative; overflow:hidden}
+.mbar .t > i{display:block; height:100%; border-radius:99px; background:#37C7A6}
+.mbar .t > i.warn{background:#E9A93F}
+.mbar .t > i.risk{background:#F2657F}
+.mbar .t > b{position:absolute; top:-2px; bottom:-2px; left:25%; width:1.5px; background:rgba(255,255,255,.45)}
+.mbar .p{font-family:var(--font-num); font-size:13px; font-weight:600; text-align:right; color:#fff}
+
+.sku-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:11px}
+@media (min-width:760px){ .sku-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1180px){ .sku-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.skucard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px;
+  box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column; gap:10px;
+  transition:border-color .2s ease;
+}
+.skucard.low{border-color:var(--amber-line)}
+.skucard.neg{border-color:var(--rose-line); background:linear-gradient(180deg,var(--rose-bg),var(--card) 52%)}
+.sk-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.sk-name{font-size:13px; font-weight:800; letter-spacing:-.03em; line-height:1.3; word-break:keep-all}
+.sk-code{font-family:var(--font-mono); font-size:9.5px; color:var(--faint); font-weight:500; margin-top:2px}
+.sk-res{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:10px; background:var(--card-2); border:1px solid var(--line-2)}
+.sk-res .cm{font-family:var(--font-num); font-size:25px; font-weight:600; line-height:1; letter-spacing:0; font-variant-numeric:tabular-nums}
+.sk-res .cm span{font-family:var(--font-body); font-size:10px; color:var(--muted); font-weight:800; margin-left:2px}
+.sk-res .rate{font-family:var(--font-num); font-size:20px; font-weight:600; line-height:1; padding:3px 7px; border-radius:7px; background:var(--teal-bg); color:var(--teal); letter-spacing:0}
+.sk-res .rate.warn{background:var(--amber-bg); color:var(--amber)}
+.sk-res .rate.risk{background:var(--rose-bg); color:var(--rose)}
+.sk-fields{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px 8px}
+.sk-fields .field label{font-size:9.5px; margin-bottom:3px}
+.sk-fields .field input{padding:6px 7px; font-size:11.5px; text-align:right; font-variant-numeric:tabular-nums}
+.sk-alert{font-size:10px; font-weight:800; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:7px; padding:4px 7px}
+.sk-alert.risk{color:var(--rose); background:var(--rose-bg); border-color:var(--rose-line)}
+.sk-alert.ok{color:var(--teal); background:var(--teal-bg); border-color:var(--teal-line)}
+
+/* 표시사항 연동 카드 */
+.labelmod{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+@media (min-width:820px){ .labelmod{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
+.lm-head{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.lm-head .t{font-size:14.5px; font-weight:800; letter-spacing:-.03em}
+.lm-list{display:flex; flex-direction:column; margin-top:4px}
+.lm-item{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px dashed var(--line); min-width:0}
+.lm-item:first-child{border-top:0}
+.lm-item .nm{font-size:11.5px; font-weight:700; min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lm-preview{display:flex; justify-content:center}
+.foodlabel{
+  width:100%; max-width:300px; border:1.5px solid #0C1A24; border-radius:4px; padding:10px 11px;
+  background:#fff; color:#0C1A24; font-size:10px; line-height:1.45;
+}
+.foodlabel h4{font-size:12.5px; font-weight:900; letter-spacing:-.04em; text-align:center; border-bottom:1.5px solid #0C1A24; padding-bottom:5px; margin-bottom:6px}
+.fl-row{display:flex; gap:6px; padding:2px 0}
+.fl-row .k{width:52px; flex:none; color:#3D5062; font-weight:700}
+.fl-row .v{font-weight:700; word-break:keep-all}
+.fl-allergy{margin-top:5px; padding:4px 6px; background:#F1F4F6; border-radius:3px; font-size:9.5px; font-weight:800; color:#1C2B36}
+.fl-foot{margin-top:6px; padding-top:5px; border-top:1px dashed #9FB0BC; font-size:8.5px; color:#4A5D6C; line-height:1.4}
+
+/* ---------- 9. 모달 / 인쇄 ---------- */
+.modal{position:fixed; inset:0; z-index:80; display:none; background:rgba(8,20,30,.55); padding:0}
+.modal.open{display:block}
+.modal-panel{
+  position:absolute; inset:0; background:var(--canvas); overflow:auto; min-width:0;
+}
+@media (min-width:820px){
+  .modal{padding:28px}
+  .modal-panel{position:relative; inset:auto; max-width:860px; margin:0 auto; border-radius:16px; box-shadow:0 30px 80px -30px rgba(0,0,0,.6); max-height:none}
+}
+.modal-bar{
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:11px 14px; background:var(--card); border-bottom:1px solid var(--line);
+}
+.modal-bar h3{font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.modal-body{padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.sheet{background:#fff; color:#0C1A24; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px}
+.sheet h2{font-size:15px; font-weight:900; letter-spacing:-.04em}
+.sheet .sheet-sub{font-size:10.5px; color:#5C7080; font-weight:600; margin-top:2px}
+.sheet-table{width:100%; font-size:10.5px; margin-top:10px}
+.sheet-table th{text-align:left; font-size:9.5px; color:#5C7080; font-weight:800; border-bottom:1px solid #C9D5DE; padding:5px 4px; letter-spacing:.02em}
+.sheet-table td{border-bottom:1px solid #EDF2F6; padding:5px 4px; font-weight:600}
+.sheet-table td.r,.sheet-table th.r{text-align:right}
+.sheet-labels{display:grid; grid-template-columns:1fr; gap:8px}
+@media (min-width:560px){ .sheet-labels{grid-template-columns:1fr 1fr} }
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translate(-50%,20px);
+  background:var(--navy); color:#fff; padding:10px 15px; border-radius:999px; font-size:12px; font-weight:700;
+  box-shadow:0 16px 30px -18px rgba(0,0,0,.7); opacity:0; pointer-events:none; z-index:90;
+  transition:opacity .2s ease, transform .2s ease; max-width:calc(100% - 28px); text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* 푸터 */
+.foot{padding:18px 14px 26px; text-align:center; font-size:8.5px; color:var(--faint); font-weight:700; letter-spacing:.02em; line-height:1.6}
+@media (min-width:960px){ .foot{padding:24px 32px 30px} }
+
+/* 인쇄 */
+#printRoot{display:none}
+@media print{
+  body{background:#fff; overflow:visible}
+  .app,.modal,.toast{display:none !important}
+  #printRoot{display:block; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  #printRoot .sheet{border:0; border-radius:0; page-break-after:always; padding:0 0 10mm}
+  #printRoot .sheet:last-child{page-break-after:auto}
+  @page{size:A4; margin:12mm}
+}
+
+/* ---------- 10. 데스크톱 ---------- */
+@media (min-width:960px){
+  .app{display:grid; grid-template-columns:238px minmax(0,1fr)}
+  .rail{
+    display:flex; flex-direction:column; position:sticky; top:0; height:100dvh; overflow:auto;
+    background:linear-gradient(180deg,#081724,#0C2438 52%,#081724); color:#DCE7EF;
+    padding:18px 14px 16px; border-right:1px solid #0B2133;
+  }
+  .rail .brand{padding:2px 6px 16px; display:flex; align-items:center; gap:10px}
+  .rail .brandname{color:#fff}
+  .rail .brandsub{color:#7FA0B6}
+  .tenant{
+    display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:11px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); margin-bottom:14px;
+  }
+  .tenant .av{
+    width:28px; height:28px; border-radius:8px; flex:none; display:grid; place-items:center;
+    background:#1B3D54; color:#9FE7D5; font-size:11px; font-weight:900;
+  }
+  .tenant .nm{font-size:12px; font-weight:800; color:#EEF6FA; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tenant .sb{font-size:9px; color:#7FA0B6; font-weight:700; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block}
+  .rail .nav{display:flex; flex-direction:column; gap:2px}
+  .nav-sec{font-size:9px; letter-spacing:.14em; color:#547896; font-weight:800; padding:12px 12px 6px; text-transform:uppercase}
+  .navlink{
+    display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:10px;
+    color:#A6BECD; font-size:12.5px; font-weight:700; width:100%; transition:.15s ease; position:relative;
+  }
+  .navlink .ico{width:16px; height:16px; opacity:.85}
+  .navlink:hover{background:#122F45; color:#EAF4FA}
+  .navlink.is-active{background:#123A50; color:#fff; box-shadow:inset 2px 0 0 #19C4A2}
+  .navlink .step{margin-left:auto; font-size:8.5px; letter-spacing:.1em; color:#5F839B; font-weight:800; border:1px solid #21455E; padding:1px 4px; border-radius:4px}
+  .navlink.is-active .step{color:#7FE3C9; border-color:#2A5A68}
+  .rail-foot{margin-top:auto; display:flex; flex-direction:column; gap:9px; padding-top:14px}
+  .plan{
+    border-radius:12px; padding:11px 12px; background:linear-gradient(155deg,#0F3B3A,#0D2A3E);
+    border:1px solid #1C4A55;
+  }
+  .plan .t{font-size:9.5px; letter-spacing:.1em; color:#6FD9C1; font-weight:800}
+  .plan .v{font-size:12px; color:#fff; font-weight:800; margin-top:3px}
+  .plan .d{font-size:9.5px; color:#8FB3C4; font-weight:600; margin-top:3px; line-height:1.4; word-break:keep-all}
+  .rail-user{display:flex; align-items:center; gap:8px; font-size:10.5px; color:#8FB3C4; font-weight:700; padding:2px 4px}
+  .rail-user .dot-live{width:6px; height:6px; border-radius:50%; background:#19C4A2; box-shadow:0 0 0 3px rgba(25,196,162,.18)}
+
+  .topbar{height:58px; padding:0 26px; position:sticky; top:0}
+  .tb-brand{display:none}
+  .tb-crumb{display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--muted); font-weight:700}
+  .tb-crumb b{color:var(--ink)}
+  .tb-crumb .sep{color:var(--faint)}
+  .tb-sync{display:inline-flex; align-items:center; gap:5px}
+  .tabs{display:none}
+  .wrap{padding:24px 26px 44px}
+  h1.page{font-size:27px}
+  .sub{font-size:13px}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .kpi{padding:14px 15px 15px}
+  .kpi-value{font-size:38px}
+  .grid-2{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); gap:14px}
+  .card{padding:17px}
+  .source-card{padding:0}
+  .drop{margin:14px; padding:22px}
+  .pl-head{display:grid; grid-template-columns:minmax(0,1fr) 74px 96px 74px 96px; gap:8px}
+  .pl-row{grid-template-columns:minmax(0,1fr) 74px 96px 74px 96px; gap:8px; padding:7px 6px}
+  .pl-cell{display:block}
+  .pl-name .p{font-size:12.5px}
+  .label-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+  .summary-strip{grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+  .lot-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px}
+  .msum{padding:18px 20px}
+  .msum-num{font-size:52px}
+  .sku-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1180px){
+  .sku-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------- 11. 다크 ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --canvas:#08131C; --card:#0E202C; --card-2:#132936; --topbar:rgba(10,25,36,.92);
+    --ink:#E6EEF4; --body:#A9BECB; --muted:#7E97A8; --faint:#5F7686;
+    --line:#1D3444; --line-2:#172B39;
+    --teal:#3FD3AE; --teal-2:#2FBE9B; --teal-bg:#0C2E29; --teal-line:#1B4B43;
+    --amber:#F0B45A; --amber-bg:#2C2413; --amber-line:#4A3A1C;
+    --rose:#FF8AA3; --rose-bg:#301820; --rose-line:#4E2630;
+    --blue:#8CB8FF; --blue-bg:#13253C; --blue-line:#233E60;
+    --shadow:none;
+  }
+  .lbl,.foodlabel,.sheet{background:#F7FAFB}
+  .lbl{color:#0C1A24}
+  .foodlabel{color:#0C1A24}
+  .alert{background:var(--card)}
+  .drop{border-color:#274355}
+  .pl-sum{background:#071722}
+  .seg-btn.is-on{background:#E6EEF4; color:#0A1A2A}
+  .seg-btn.is-on.coupang{background:#C81E3B; color:#fff}
+  .seg-btn.is-on.kurly{background:#7B2AA6; color:#fff}
+  .sk-res{background:var(--card-2)}
+  .temp{background:var(--card-2)}
+  .map-chip{background:var(--card-2)}
+}
+
+</style>
+</head>
+<body>
+<!-- 아이콘 스프라이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+      <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+    </symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18" r="1.1"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/>
+    </symbol>
+    <symbol id="i-won" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.6"/><path d="M7.4 8.4 9.6 15.6 12 9.6l2.4 6 2.2-7.2M8.2 11.4h7.6M8.2 13.2h7.6"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 9a6 6 0 1 0-12 0c0 4.2-1.4 5.4-1.9 6.2h15.8C19.4 14.4 18 13.2 18 9Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4 15.5v2.6A2 2 0 0 0 6 20h12a2 2 0 0 0 2-1.9v-2.6"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v11.5M7.5 11 12 15.5 16.5 11"/><path d="M4 16v2.1A2 2 0 0 0 6 20h12a2 2 0 0 0 2-1.9V16"/>
+    </symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="7.5" rx="1.8"/><path d="M7 14h10v6H7z"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4.2 20.4 19H3.6L12 4.2Z"/><path d="M12 9.6v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.6 7.6 12 3.4l8.4 4.2v8.8L12 20.6l-8.4-4.2V7.6Z"/><path d="m3.6 7.6 8.4 4.2 8.4-4.2M12 11.8v8.8"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6M9.2 4.6 12 7.4l2.8-2.8M9.2 19.4 12 16.6l2.8 2.8"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.8 12 13 17.5"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13.6V5.4a2 2 0 1 1 4 0v8.2a4.3 4.3 0 1 1-4 0Z"/><path d="M12 9.6v5.2"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h16M7 20v-6M12 20V7M17 20v-9"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12.6 3.6H20v7.4l-8.6 8.6a1.8 1.8 0 0 1-2.5 0l-4.9-4.9a1.8 1.8 0 0 1 0-2.5l8.6-8.6Z"/><circle cx="16.4" cy="7.6" r="1.2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= 사이드 레일 (데스크톱) ================= -->
+  <aside class="rail">
+    <div class="brand">
+      <span class="brandmark"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg></span>
+      <span>
+        <span class="brandname">콜드링크</span>
+        <span class="brandsub" style="display:block">ColdLink</span>
+      </span>
+    </div>
+
+    <div class="tenant">
+      <span class="av">한</span>
+      <span style="min-width:0">
+        <span class="nm">한우물푸드</span>
+        <span class="sb">간편식 제조 · 평택</span>
+      </span>
+    </div>
+
+    <nav class="nav" aria-label="주요 화면">
+      <p class="nav-sec">운영</p>
+      <button class="navlink is-active" data-go="dash"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>오늘의 대시보드</span></button>
+      <p class="nav-sec">자동화</p>
+      <button class="navlink" data-go="orders"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>발주·피킹</span><span class="step">2단계</span></button>
+      <button class="navlink" data-go="shelf"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>소비기한 컷오프</span><span class="step">2단계</span></button>
+      <button class="navlink" data-go="margin"><svg class="ico" aria-hidden="true"><use href="#i-won"/></svg><span>마진·정산</span><span class="step">3단계</span></button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="plan">
+        <p class="t">현재 플랜</p>
+        <p class="v">Pro 데모 · 센터 4 / SKU 5</p>
+        <p class="d">월 19.9만 원 (센터·품목 수에 따라 9.9~19.9만 원)</p>
+      </div>
+      <p class="rail-user"><span class="dot-live"></span>2026-12-12 07:20 동기화</p>
+    </div>
+  </aside>
+
+  <!-- ================= 메인 ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="tb-brand">
+          <span class="brandmark"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg></span>
+          <span class="brandname">콜드링크</span>
+        </div>
+        <div class="tb-crumb">
+          <span>한우물푸드</span><span class="sep">/</span><b id="crumb">오늘의 대시보드</b>
+        </div>
+      </div>
+      <div class="tb-right">
+        <span class="tb-sync"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:#19C4A2;display:inline-block"></span>발주서 07:20 수집</span>
+        <span class="chip chip-demo">데모 데이터</span>
+        <span class="tb-date" id="tbDate">12.12 (토)</span>
+        <button class="iconbtn" type="button" data-go="shelf" aria-label="회송 위험 알림 보기">
+          <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="dot" id="bellDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="화면 전환">
+      <button class="tab is-active" data-go="dash"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>대시보드</button>
+      <button class="tab" data-go="orders"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>발주·피킹</button>
+      <button class="tab" data-go="shelf"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>소비기한</button>
+      <button class="tab" data-go="margin"><svg class="ico" aria-hidden="true"><use href="#i-won"/></svg>마진·정산</button>
+    </nav>
+
+    <main class="wrap">
+      <!-- ============================================================
+           VIEW 1 · 오늘의 납품 대시보드
+           ============================================================ -->
+      <section class="view is-active" id="view-dash" aria-labelledby="h-dash">
+        <div class="viewhead">
+          <div>
+            <p class="eyebrow">오늘의 운영 · <span id="dashDate">12월 12일 (토)</span></p>
+            <h1 class="page" id="h-dash">오늘의 납품 대시보드</h1>
+            <p class="sub" id="dashSub">발주서 · 소비기한 · 정산을 한 화면에서 확인합니다.</p>
+          </div>
+          <div class="viewhead-actions">
+            <span class="chip chip-ok"><span class="dot"></span><span id="dashSync">07:20 동기화</span></span>
+            <button class="btn btn-primary" type="button" data-go="orders">
+              <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>발주서 불러오기
+            </button>
+          </div>
+        </div>
+
+        <div class="kpis" id="dashKpis"></div>
+
+        <div class="grid-2">
+          <div class="col-main">
+            <section class="card alert-card">
+              <div class="card-head">
+                <h2><svg class="ico" aria-hidden="true" style="color:var(--rose-2)"><use href="#i-alert"/></svg>긴급 알림
+                  <span class="badge badge-risk" id="alertBadge">0건</span>
+                </h2>
+                <span class="hint">입고 기준 미달 LOT · 자동 판정</span>
+              </div>
+              <div class="alert-list" id="alertList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#i-box"/></svg>센터별 출고 현황</h2>
+                <span class="hint" id="centerHint">4개 센터 · 12개 라인</span>
+              </div>
+              <div id="centerList"></div>
+            </section>
+          </div>
+
+          <aside class="col-side">
+            <section class="card">
+              <div class="card-head">
+                <h2><svg class="ico" aria-hidden="true" style="color:var(--teal)"><use href="#i-temp"/></svg>창고 온도</h2>
+                <span class="badge badge-ok">정상</span>
+              </div>
+              <div class="temp-grid">
+                <div class="temp">
+                  <p class="temp-label">냉장</p>
+                  <p class="temp-value">3.8<span>℃</span></p>
+                  <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline points="0,12 9,10 18,13 27,9 36,11 45,8 54,10 60,9" fill="none" stroke="#0E9B7E" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="temp">
+                  <p class="temp-label">냉동</p>
+                  <p class="temp-value">-19.2<span>℃</span></p>
+                  <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline points="0,11 9,13 18,10 27,12 36,10 45,12 54,11 60,12" fill="none" stroke="#1B5FBF" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="temp">
+                  <p class="temp-label">상온</p>
+                  <p class="temp-value">21.4<span>℃</span></p>
+                  <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline points="0,12 9,11 18,12 27,10 36,11 45,10 54,11 60,10" fill="none" stroke="#C07A08" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="temp-note"><span style="width:6px;height:6px;border-radius:50%;background:var(--teal-2);display:inline-block"></span>10분 전 수집 · 3개 구역 모두 허용 범위</p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2><svg class="ico" aria-hidden="true" style="color:var(--teal)"><use href="#i-chart"/></svg>이번 달 회송 방어</h2>
+                <span class="hint">11.12 – 12.12</span>
+              </div>
+              <div class="defense">
+                <p class="defense-num">3,180,000<span class="unit">원</span></p>
+                <p class="defense-copy">출고 전 <b>8 LOT</b>를<br>땡처리·자사몰로 전환</p>
+              </div>
+              <div class="bars" aria-hidden="true">
+                <i style="height:34%"></i><i style="height:52%"></i><i style="height:41%"></i>
+                <i style="height:66%"></i><i style="height:48%"></i><i class="on" style="height:88%"></i>
+              </div>
+              <div class="bars-x" aria-hidden="true"><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#i-tag"/></svg>표시사항 점검</h2>
+                <span class="badge badge-ok" id="lmBadge">3 / 5 완료</span>
+              </div>
+              <div id="dashLabelList"></div>
+              <button class="btn btn-line btn-sm btn-block" type="button" data-go="margin" style="margin-top:10px">마진·정산 탭에서 자세히</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VIEW 2 · 발주서 변환 & 센터별 피킹
+           ============================================================ -->
+      <section class="view" id="view-orders" aria-labelledby="h-orders">
+        <div class="viewhead">
+          <div>
+            <p class="eyebrow">2단계 · 핵심 유료 기능</p>
+            <h1 class="page" id="h-orders">발주서 변환 &amp; 센터별 피킹</h1>
+            <p class="sub">쿠팡 로켓프레시·마켓컬리 발주서를 올리면 <b>센터·SKU별 피킹 리스트</b>와 <b>박스 라벨</b>로 자동 변환합니다. 아침 엑셀 2시간을 3분으로.</p>
+          </div>
+          <div class="viewhead-actions">
+            <span class="chip chip-demo">CSV 컬럼 자동 매핑</span>
+          </div>
+        </div>
+
+        <section class="card source-card">
+          <div class="source-head">
+            <div class="seg" id="channelSeg" role="group" aria-label="발주서 채널">
+              <button class="seg-btn coupang is-on" type="button" data-sample="coupang">쿠팡 로켓프레시</button>
+              <button class="seg-btn kurly" type="button" data-sample="kurly">마켓컬리</button>
+            </div>
+            <div class="source-meta" id="sourceMeta"></div>
+          </div>
+
+          <div class="drop" id="drop">
+            <div class="drop-ico"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></div>
+            <p><b>발주서 CSV를 끌어다 놓으세요</b></p>
+            <p class="hint">또는 파일을 선택하면 쿠팡·컬리 양식을 자동으로 인식합니다</p>
+            <div class="drop-actions">
+              <button class="btn btn-teal" type="button" id="pickFile">
+                <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>CSV 파일 선택
+              </button>
+              <button class="btn btn-line" type="button" data-dl="coupang">쿠팡 샘플</button>
+              <button class="btn btn-line" type="button" data-dl="kurly">컬리 샘플</button>
+            </div>
+            <input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
+          </div>
+          <div class="mapping" id="mapping"></div>
+        </section>
+
+        <div class="mini-kpis" id="orderKpis"></div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#i-list"/></svg>공장 피킹 리스트</h2>
+            <div class="card-actions">
+              <button class="btn btn-line btn-sm" type="button" id="btnPickCsv">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>CSV
+              </button>
+              <button class="btn btn-line btn-sm" type="button" id="btnPrint">
+                <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>인쇄 뷰
+              </button>
+            </div>
+          </div>
+          <div id="pickingBody"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2><svg class="ico" aria-hidden="true" style="color:var(--muted)"><use href="#i-tag"/></svg>박스 · 파렛트 라벨 미리보기</h2>
+            <span class="hint" id="labelHint"></span>
+          </div>
+          <div class="label-pick">
+            <select class="select" id="labelPick" aria-label="라벨 미리보기 대상"></select>
+          </div>
+          <div class="label-stage" id="labelStage"></div>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           VIEW 3 · 소비기한 컷오프
+           ============================================================ -->
+      <section class="view" id="view-shelf" aria-labelledby="h-shelf">
+        <div class="viewhead">
+          <div>
+            <p class="eyebrow">2단계 · 회송 방어</p>
+            <h1 class="page" id="h-shelf">소비기한 컷오프 &amp; 회송 방어</h1>
+            <p class="sub">입고일 기준 잔여 소비기한을 채널 기준과 비교해 <b>출고 가능 / 임박 / 회송 위험</b>을 즉시 판정합니다. 회송 1건이면 한 달 구독료보다 큽니다.</p>
+          </div>
+          <div class="viewhead-actions">
+            <span class="chip chip-demo">기준 자동 비교</span>
+          </div>
+        </div>
+
+        <div class="criteria">
+          <div class="crit-group">
+            <span class="crit-label">입고 기준</span>
+            <span class="crit c-coupang">쿠팡 <b>50%</b></span>
+            <span class="crit c-kurly">컬리 냉장 <b>60%</b></span>
+            <span class="crit c-kurly">컬리 냉동·상온 <b>70%</b></span>
+          </div>
+          <div class="crit-group">
+            <span class="crit-label">기준일</span>
+            <span class="chip" id="critDate">오늘</span>
+            <span class="chip">잔여율 = (소비기한 − 입고일) ÷ 총 소비기한</span>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="shelfSummary"></div>
+        <div class="lot-grid" id="lotGrid"></div>
+
+        <section class="card" style="margin-top:12px">
+          <div class="card-head">
+            <h2><svg class="ico" aria-hidden="true" style="color:var(--teal)"><use href="#i-plus"/></svg>새 LOT 등록</h2>
+            <span class="hint">등록 즉시 쿠팡·컬리 기준을 동시에 판정합니다</span>
+          </div>
+          <form id="lotForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fSku">상품</label>
+                <select id="fSku"></select>
+              </div>
+              <div class="field">
+                <label for="fLot">LOT 번호</label>
+                <input id="fLot" type="text" placeholder="LOT-1202" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="fMade">제조일</label>
+                <input id="fMade" type="date">
+              </div>
+              <div class="field">
+                <label for="fShelfLife">총 소비기한(일)</label>
+                <input id="fShelfLife" type="number" min="1" max="1095" step="1" inputmode="numeric" placeholder="180">
+              </div>
+              <div class="field">
+                <label for="fStock">현재 재고(박스)</label>
+                <input id="fStock" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="24">
+              </div>
+              <div class="field">
+                <label for="fInbound">입고 예정일</label>
+                <input id="fInbound" type="date">
+              </div>
+            </div>
+            <div class="form-foot">
+              <span class="form-hint">제조일 + 총 소비기한 = 소비기한 · 입고일 기준으로 남은 일수를 계산합니다.</span>
+              <button class="btn btn-primary" type="submit">
+                <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>LOT 등록 &amp; 판정
+              </button>
+            </div>
+            <p class="form-msg" id="lotMsg" hidden></p>
+          </form>
+        </section>
+      </section>
+
+      <!-- ============================================================
+           VIEW 4 · 채널별 실질 마진 정산
+           ============================================================ -->
+      <section class="view" id="view-margin" aria-labelledby="h-margin">
+        <div class="viewhead">
+          <div>
+            <p class="eyebrow">3단계 · 확장</p>
+            <h1 class="page" id="h-margin">채널별 실질 마진 정산</h1>
+            <p class="sub">납품 단가에서 <b>물류·입고비, 성장장려금, 쿠폰 분담, 폐기 충당</b>을 빼고 실제 남는 돈을 계산합니다. 숫자를 바꾸면 즉시 다시 계산됩니다.</p>
+          </div>
+          <div class="viewhead-actions">
+            <span class="chip chip-demo">실시간 재계산</span>
+          </div>
+        </div>
+
+        <div class="msum" id="marginSummary"></div>
+        <div class="sku-grid" id="skuGrid"></div>
+
+        <section class="card" style="margin-top:12px">
+          <div class="card-head">
+            <h2><svg class="ico" aria-hidden="true" style="color:var(--teal)"><use href="#i-tag"/></svg>한글표시사항·영양성분표 생성기 연동</h2>
+            <div class="card-actions">
+              <select class="select" id="lmPick" aria-label="표시사항 미리보기 상품"></select>
+              <span class="badge badge-ok">모듈 연동됨</span>
+            </div>
+          </div>
+          <div class="labelmod">
+            <div>
+              <div class="lm-head">
+                <span class="t">식약처 표시 점검</span>
+                <span class="badge badge-warn" id="lmWarn">확인 필요 2건</span>
+              </div>
+              <div class="lm-list" id="lmList"></div>
+              <p class="form-hint" style="margin-top:9px">1단계 무료 모듈 — 표시사항·영양성분표를 PNG·HTML로 즉시 생성하고, 완성된 라벨을 납품 서류에 첨부합니다.</p>
+            </div>
+            <div class="lm-preview" id="lmPreview"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      콜드링크(ColdLink) · 식품 B2B 납품 운영 OS — 창업기숙사 심사·납품사 데모용 프로토타입 v0.9<br>
+      표시된 수치·상호·발주서는 모두 시연용 샘플입니다 · 외부 연결 없이 이 파일 하나로 동작합니다
+    </footer>
+  </div>
+</div>
+
+<!-- 인쇄 뷰 (모달) -->
+<div class="modal" id="printModal" role="dialog" aria-modal="true" aria-label="피킹 리스트 인쇄 뷰">
+  <div class="modal-panel">
+    <div class="modal-bar">
+      <h3>피킹 리스트 · 라벨 인쇄 뷰</h3>
+      <div class="card-actions">
+        <button class="btn btn-line btn-sm" type="button" id="modalPrint"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>인쇄</button>
+        <button class="btn btn-primary btn-sm" type="button" id="modalClose"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>닫기</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   콜드링크 (ColdLink) · 식품 B2B 납품 운영 OS — 프로토타입 로직
+   외부 라이브러리 0 · 단일 HTML
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- 0. 유틸 ---------- */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var fmt = function (n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); };
+  var won = function (n) { return '₩' + fmt(n); };
+  var fx1 = function (n) { return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var ico = function (name, extra) {
+    return '<svg class="ico ' + (extra || '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  };
+
+  /* ---------- 1. 날짜 ---------- */
+  var NOW = new Date();
+  var TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function parseISO(s) {
+    var m = /^(\d{4})\D(\d{1,2})\D(\d{1,2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]); d.setHours(0, 0, 0, 0); return d;
+  }
+  function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+  function md(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function mdw(d) { return (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0'); }
+  function dday(d) { var n = diffDays(TODAY, d); return n === 0 ? 'D-0' : (n > 0 ? 'D-' + n : 'D+' + Math.abs(n)); }
+
+  /* ---------- 2. 카탈로그 ---------- */
+  var CATALOG = [
+    { code: 'SKU-GY-200', name: '그릭요거트 플레인 200g', temp: '냉장', box: 12, pallet: 60, monthQty: 3200 },
+    { code: 'SKU-SB-800', name: '한우 사골 곰탕 800g', temp: '냉동', box: 8, pallet: 48, monthQty: 1800 },
+    { code: 'SKU-CB-100', name: '닭가슴살 스테이크 100g', temp: '냉장', box: 20, pallet: 72, monthQty: 4100 },
+    { code: 'SKU-CK-40', name: '수제 단백질 쿠키 40g', temp: '상온', box: 24, pallet: 80, monthQty: 2600 },
+    { code: 'SKU-MD-600', name: '냉동 만두 600g', temp: '냉동', box: 10, pallet: 50, monthQty: 1500 }
+  ];
+  var MARGIN_DEFAULT = {
+    'SKU-GY-200': { price: 1850, cost: 1180, logi: 210, growth: 3, coupon: 1.5, scrap: 2.5 },
+    'SKU-SB-800': { price: 3900, cost: 2650, logi: 380, growth: 4, coupon: 2, scrap: 3.5 },
+    'SKU-CB-100': { price: 1450, cost: 980, logi: 160, growth: 5, coupon: 3, scrap: 4 },
+    'SKU-CK-40': { price: 1300, cost: 640, logi: 120, growth: 8, coupon: 6, scrap: 4 },
+    'SKU-MD-600': { price: 3200, cost: 2150, logi: 300, growth: 3, coupon: 2, scrap: 3 }
+  };
+  var MARGIN_FIELDS = [
+    { k: 'price', label: '납품 단가', unit: '원', step: 10 },
+    { k: 'cost', label: '원가', unit: '원', step: 10 },
+    { k: 'logi', label: '물류·입고비', unit: '원', step: 10 },
+    { k: 'growth', label: '성장장려금', unit: '%', step: 0.5 },
+    { k: 'coupon', label: '쿠폰 분담', unit: '%', step: 0.5 },
+    { k: 'scrap', label: '폐기·반품충당', unit: '%', step: 0.5 }
+  ];
+  var CENTER_TIME = { '김포': '09:00', '용인': '11:30', '평택': '14:00', '대구': '16:00', '부산': '08:30', '곤지암': '07:30' };
+
+  function skuByCode(code) {
+    for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].code === code) return CATALOG[i];
+    return null;
+  }
+
+  /* ---------- 3. 상태 ---------- */
+  var state = {
+    view: 'dash',
+    channel: 'coupang',
+    order: null,
+    groups: [],
+    flat: [],
+    labelIdx: 0,
+    margin: {},
+    userLots: [],
+    lmIdx: 0
+  };
+  CATALOG.forEach(function (s) {
+    var d = MARGIN_DEFAULT[s.code];
+    state.margin[s.code] = { price: d.price, cost: d.cost, logi: d.logi, growth: d.growth, coupon: d.coupon, scrap: d.scrap };
+  });
+
+  /* ---------- 4. 저장 (선택) ---------- */
+  var LS_MARGIN = 'coldlink.margin.v1', LS_LOTS = 'coldlink.lots.v1';
+  function loadSaved() {
+    try {
+      var m = JSON.parse(localStorage.getItem(LS_MARGIN) || 'null');
+      if (m && typeof m === 'object') {
+        CATALOG.forEach(function (s) {
+          var v = m[s.code]; if (!v || typeof v !== 'object') return;
+          MARGIN_FIELDS.forEach(function (f) { if (isFinite(Number(v[f.k]))) state.margin[s.code][f.k] = Number(v[f.k]); });
+        });
+      }
+    } catch (e) { /* 저장값 없음 */ }
+    try {
+      var l = JSON.parse(localStorage.getItem(LS_LOTS) || 'null');
+      if (Array.isArray(l)) {
+        state.userLots = l.filter(function (x) {
+          return x && x.lot && x.sku && parseISO(x.made) && parseISO(x.inbound) && Number(x.shelfLife) > 0;
+        }).map(function (x) {
+          return { id: x.id || ('u' + Math.random().toString(36).slice(2, 8)), lot: x.lot, sku: x.sku, made: x.made, shelfLife: Number(x.shelfLife), stock: Number(x.stock) || 0, inbound: x.inbound, user: true };
+        });
+      }
+    } catch (e2) { /* 저장값 없음 */ }
+  }
+  function saveMargin() { try { localStorage.setItem(LS_MARGIN, JSON.stringify(state.margin)); } catch (e) { } }
+  function saveLots() { try { localStorage.setItem(LS_LOTS, JSON.stringify(state.userLots)); } catch (e) { } }
+
+  /* ---------- 5. 발주서 샘플 ---------- */
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCSV(rows) { return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n') + '\n'; }
+
+  var SAMPLE_DEF = {
+    coupang: {
+      label: '쿠팡 로켓프레시',
+      file: '쿠팡_로켓프레시_발주서.csv',
+      headers: ['발주번호', '물류센터', '상품코드', '상품명', '발주수량', '입고요청일'],
+      rows: [
+        ['CP-20261212-001', '김포센터', 'SKU-GY-200', '그릭요거트 플레인 200g', 240, 2],
+        ['CP-20261212-001', '김포센터', 'SKU-SB-800', '한우 사골 곰탕 800g', 96, 2],
+        ['CP-20261212-002', '김포센터', 'SKU-CB-100', '닭가슴살 스테이크 100g', 400, 2],
+        ['CP-20261212-003', '용인센터', 'SKU-GY-200', '그릭요거트 플레인 200g', 120, 3],
+        ['CP-20261212-003', '용인센터', 'SKU-MD-600', '냉동 만두 600g', 150, 3],
+        ['CP-20261212-004', '용인센터', 'SKU-CB-100', '닭가슴살 스테이크 100g', 260, 3],
+        ['CP-20261212-005', '평택센터', 'SKU-SB-800', '한우 사골 곰탕 800g', 240, 2],
+        ['CP-20261212-006', '평택센터', 'SKU-GY-200', '그릭요거트 플레인 200g', 180, 2],
+        ['CP-20261212-006', '평택센터', 'SKU-CK-40', '수제 단백질 쿠키 40g', 480, 4]
+      ]
+    },
+    kurly: {
+      label: '마켓컬리',
+      file: '마켓컬리_발주서.csv',
+      headers: ['주문번호', '납품처', '품번', '품명', '수량', '납품희망일', '온도구분'],
+      rows: [
+        ['KR-771201', '김포FC', 'GY-200', '그릭요거트 플레인 200g', 96, 3, '냉장'],
+        ['KR-771201', '김포FC', 'SB-800', '한우 사골 곰탕 800g', 80, 3, '냉동'],
+        ['KR-771204', '평택FC', 'CB-100', '닭가슴살 스테이크 100g', 240, 4, '냉장'],
+        ['KR-771204', '평택FC', 'CK-40', '수제 단백질 쿠키 40g', 240, 4, '상온'],
+        ['KR-771206', '대구FC', 'GY-200', '그릭요거트 플레인 200g', 120, 5, '냉장'],
+        ['KR-771206', '대구FC', 'MD-600', '냉동 만두 600g', 100, 5, '냉동'],
+        ['KR-771209', '용인FC', 'SB-800', '한우 사골 곰탕 800g', 160, 4, '냉동']
+      ]
+    }
+  };
+  function sampleCSV(channel) {
+    var def = SAMPLE_DEF[channel];
+    var dateIdx = 0;
+    def.headers.forEach(function (h, i) { if (h === '입고요청일' || h === '납품희망일') dateIdx = i; });
+    var rows = [def.headers];
+    def.rows.forEach(function (r) {
+      var out = r.slice();
+      out[dateIdx] = iso(addDays(TODAY, Number(r[dateIdx]) || 0));
+      rows.push(out);
+    });
+    return toCSV(rows);
+  }
+
+  function skuPrice(code) { var m = state.margin[code]; return m ? Number(m.price) || 0 : 0; }
+  function skuCost(code) { var m = state.margin[code]; return m ? Number(m.cost) || 0 : 0; }
+
+  /* ---------- 6. CSV 파싱 ---------- */
+  var FIELDS = {
+    orderNo: { label: '주문번호', alias: ['발주번호', '주문번호', '오더번호', '발주서번호', '주문id'] },
+    center: { label: '물류센터', alias: ['물류센터', '센터', '센터명', '납품처', '납품센터', '배송처', '센터코드'] },
+    code: { label: '상품코드', alias: ['상품코드', '품번', '품목코드', 'sku', '상품코드번호', '코드'] },
+    name: { label: '상품명', alias: ['상품명', '품명', '상품', '품목명'] },
+    qty: { label: '수량', alias: ['발주수량', '수량', '주문수량', '납품수량', '수량(개)'] },
+    date: { label: '입고일', alias: ['입고요청일', '납품희망일', '입고일', '입고일자', '납품일', '요청일'] },
+    temp: { label: '온도', alias: ['온도구분', '보관온도', '온도', '보관'] }
+  };
+  var FIELD_KEYS = Object.keys(FIELDS);
+
+  function normHeader(h) { return String(h || '').toLowerCase().replace(/[\s()\[\]{}_·.\-]/g, ''); }
+  function normTxt(s) { return String(s || '').toLowerCase().replace(/[\s()\[\]{}·,_\-]/g, ''); }
+
+  function parseCSV(text) {
+    var clean = String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var first = clean.split('\n', 1)[0] || '';
+    var delim = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < clean.length; i++) {
+      var c = clean[i];
+      if (q) {
+        if (c === '"') { if (clean[i + 1] === '"') { cur += '"'; i++; } else { q = false; } }
+        else cur += c;
+      } else if (c === '"') { q = true; }
+      else if (c === delim) { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+
+  function mapHeaders(headers) {
+    var map = {}, used = {}, chips = [];
+    headers.forEach(function (h, idx) {
+      var nh = normHeader(h), field = null;
+      for (var k = 0; k < FIELD_KEYS.length; k++) {
+        var key = FIELD_KEYS[k];
+        if (used[key]) continue;
+        var hit = FIELDS[key].alias.some(function (a) { return normHeader(a) === nh; });
+        if (hit) { field = key; break; }
+      }
+      if (!field) {
+        for (var j = 0; j < FIELD_KEYS.length; j++) {
+          var k2 = FIELD_KEYS[j];
+          if (used[k2]) continue;
+          if (FIELDS[k2].alias.some(function (a) { return nh.indexOf(normHeader(a)) >= 0 || normHeader(a).indexOf(nh) >= 0; })) { field = k2; break; }
+        }
+      }
+      if (field) { map[field] = idx; used[field] = true; }
+      chips.push({ header: String(h).trim(), field: field });
+    });
+    return { map: map, chips: chips };
+  }
+
+  function detectChannel(name, headers) {
+    var s = String(name || '').toLowerCase();
+    if (s.indexOf('컬리') >= 0 || s.indexOf('kurly') >= 0) return 'kurly';
+    if (s.indexOf('쿠팡') >= 0 || s.indexOf('coupang') >= 0) return 'coupang';
+    var h = (headers || []).join('|');
+    if (/납품처|품번|납품희망일|컬리/.test(h)) return 'kurly';
+    if (/물류센터|발주번호|입고요청일|상품코드|센터코드|쿠팡/.test(h)) return 'coupang';
+    return state.channel;
+  }
+
+  function normCenter(raw, tempText) {
+    var s = String(raw || '');
+    var keys = Object.keys(CENTER_TIME);
+    for (var i = 0; i < keys.length; i++) if (s.indexOf(keys[i]) >= 0) return keys[i];
+    var m = /([가-힣A-Za-z]{2,6})\s*(센터|FC|물류|DC)/i.exec(s);
+    if (m) return m[1].toUpperCase();
+    if (s) return s.replace(/(센터|FC|물류|DC)/gi, '').trim() || '기타';
+    return tempText ? '기타' : '기타';
+  }
+
+  function matchSku(code, name) {
+    var c = normTxt(code).replace(/^sku/, '');
+    var i;
+    if (c) {
+      for (i = 0; i < CATALOG.length; i++) {
+        if (normTxt(CATALOG[i].code).replace(/^sku/, '') === c) return CATALOG[i];
+      }
+      for (i = 0; i < CATALOG.length; i++) {
+        if (normTxt(CATALOG[i].code).replace(/^sku/, '').indexOf(c) >= 0) return CATALOG[i];
+      }
+    }
+    var n = normTxt(name);
+    if (n) {
+      for (i = 0; i < CATALOG.length; i++) if (normTxt(CATALOG[i].name) === n) return CATALOG[i];
+      for (i = 0; i < CATALOG.length; i++) if (normTxt(CATALOG[i].name).indexOf(n) >= 0 || n.indexOf(normTxt(CATALOG[i].name)) >= 0) return CATALOG[i];
+    }
+    return null;
+  }
+
+  function loadCSV(text, fileName, forceChannel) {
+    var rows = parseCSV(text);
+    if (rows.length < 2) { toast('인식된 발주 행이 없습니다 — 첫 줄이 헤더인지 확인해 주세요'); return false; }
+    var mm = mapHeaders(rows[0]);
+    var map = mm.map;
+    if (map.qty == null) { toast('수량 열을 찾지 못했습니다 — 헤더에 "수량"이 있는지 확인해 주세요'); return false; }
+
+    var lines = [], skipped = 0;
+    for (var r = 1; r < rows.length; r++) {
+      var get = function (f) { var idx = map[f]; return idx == null ? '' : String(rows[r][idx] == null ? '' : rows[r][idx]).trim(); };
+      var qtyRaw = get('qty').replace(/[^0-9.\-]/g, '');
+      var qty = Number(qtyRaw);
+      if (!isFinite(qty) || qty <= 0) { skipped++; continue; }
+      var name = get('name'), code = get('code');
+      var sku = matchSku(code, name);
+      var center = normCenter(get('center'), get('temp'));
+      lines.push({
+        orderNo: get('orderNo') || '—',
+        centerRaw: get('center'),
+        center: center,
+        code: code || (sku ? sku.code : '—'),
+        name: name || (sku ? sku.name : '미등록 상품'),
+        qty: Math.round(qty),
+        date: get('date'),
+        temp: get('temp') || (sku ? sku.temp : '—'),
+        sku: sku
+      });
+    }
+    if (!lines.length) { toast('유효한 발주 행이 없습니다'); return false; }
+
+    var channel = forceChannel || detectChannel(fileName, rows[0]);
+    state.channel = channel;
+    state.order = { channel: channel, fileName: fileName || (SAMPLE_DEF[channel].label + ' 샘플'), lines: lines, chips: mm.chips, skipped: skipped };
+    state.labelIdx = 0;
+    renderOrders();
+    renderDash();
+    return true;
+  }
+
+  function loadSample(channel) {
+    var def = SAMPLE_DEF[channel];
+    loadCSV(sampleCSV(channel), def.file, channel);
+    $$('#channelSeg .seg-btn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-sample') === channel); });
+  }
+
+  /* ---------- 7. 그룹화 ---------- */
+  function groupOrders(lines) {
+    var map = {}, order = [];
+    lines.forEach(function (l) {
+      if (!map[l.center]) { map[l.center] = { center: l.center, lines: [], totalQty: 0, totalAmount: 0, totalBoxes: 0, pallets: 0, dates: {} }; order.push(l.center); }
+      var g = map[l.center];
+      var key = l.sku ? l.sku.code : ('?' + l.name);
+      var line = null;
+      for (var i = 0; i < g.lines.length; i++) if (g.lines[i].key === key) { line = g.lines[i]; break; }
+      if (!line) {
+        line = {
+          key: key, sku: l.sku, code: l.code, name: l.name, temp: l.temp, qty: 0, amount: 0,
+          box: l.sku ? l.sku.box : 1, palletCap: l.sku ? l.sku.pallet : 1, orderNo: l.orderNo
+        };
+        g.lines.push(line);
+      }
+      line.qty += l.qty;
+      line.amount += l.sku ? skuPrice(l.sku.code) * l.qty : 0;
+      g.dates[l.date] = true;
+    });
+    order.forEach(function (c) {
+      var g = map[c];
+      g.lines.forEach(function (l) {
+        if (l.sku) {
+          l.boxes = Math.ceil(l.qty / l.box);
+          l.loose = l.qty % l.box;
+          l.pallets = Math.ceil(l.boxes / l.palletCap);
+        } else {
+          l.boxes = 0; l.loose = 0; l.pallets = 0;
+        }
+        g.totalQty += l.qty; g.totalAmount += l.amount; g.totalBoxes += l.boxes; g.pallets += l.pallets;
+      });
+      var ds = Object.keys(g.dates).filter(Boolean).sort();
+      g.date = ds.length ? ds[0] : iso(addDays(TODAY, 2));
+      g.time = CENTER_TIME[g.center] || '—';
+      g.statusIdx = 0;
+    });
+    var arr = order.map(function (c) { return map[c]; });
+    arr.sort(function (a, b) { return (a.center > b.center ? 1 : -1); });
+    var known = Object.keys(CENTER_TIME);
+    arr.sort(function (a, b) {
+      var ia = known.indexOf(a.center), ib = known.indexOf(b.center);
+      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+      return ia - ib;
+    });
+    ["김포", "용인", "평택", "대구"].forEach(function (c, i) { if (map[c]) map[c].statusIdx = i; });
+    return arr;
+  }
+
+  /* ---------- 8. 소비기한 ---------- */
+  var SEED_LOTS = [
+    { id: 's1', lot: 'LOT-1201', sku: 'SKU-SB-800', made: -95, shelfLife: 180, stock: 60, inbound: 3 },
+    { id: 's2', lot: 'LOT-1198', sku: 'SKU-GY-200', made: -8, shelfLife: 21, stock: 38, inbound: 0 },
+    { id: 's3', lot: 'LOT-1188', sku: 'SKU-CB-100', made: -9, shelfLife: 14, stock: 32, inbound: 1 },
+    { id: 's4', lot: 'LOT-1177', sku: 'SKU-CK-40', made: -30, shelfLife: 180, stock: 75, inbound: 5 },
+    { id: 's5', lot: 'LOT-1164', sku: 'SKU-MD-600', made: -130, shelfLife: 270, stock: 40, inbound: 4 }
+  ];
+  function seedLots() {
+    return SEED_LOTS.map(function (l) {
+      return {
+        id: l.id, lot: l.lot, sku: l.sku,
+        made: iso(addDays(TODAY, l.made)), shelfLife: l.shelfLife, stock: l.stock,
+        inbound: iso(addDays(TODAY, l.inbound))
+      };
+    });
+  }
+  var SEEDS = seedLots();
+  function allLots() { return SEEDS.concat(state.userLots); }
+
+  function channelRule(sku, ch) {
+    if (ch === 'coupang') return 50;
+    return sku && sku.temp === '냉장' ? 60 : 70;
+  }
+
+  function lotMetrics(lot) {
+    var sku = skuByCode(lot.sku);
+    if (!sku) return null;
+    var made = parseISO(lot.made), inbound = parseISO(lot.inbound);
+    if (!made || !inbound) return null;
+    var total = Math.max(1, Number(lot.shelfLife) || 1);
+    var used = diffChars(made, inbound);
+    var left = total - used;
+    var rate = Math.max(0, Math.min(100, left / total * 100));
+    var chans = ['coupang', 'kurly'].map(function (ch) {
+      var th = channelRule(sku, ch);
+      var ok = rate >= th;
+      var days = Math.floor((rate - th) * total / 100 + 1e-9);
+      if (days < 0) days = 0;
+      var deadline = addDays(inbound, days);
+      var leftToday = diffDays(TODAY, deadline);
+      var status = !ok ? 'risk' : (leftToday <= 3 ? 'warn' : 'ok');
+      return { ch: ch, th: th, ok: ok, days: days, deadline: deadline, leftToday: leftToday, status: status };
+    });
+    var worst = 'ok';
+    chans.forEach(function (c) { if (c.status === 'risk') worst = 'risk'; else if (c.status === 'warn' && worst !== 'risk') worst = 'warn'; });
+    return {
+      sku: sku, made: made, inbound: inbound, total: total, used: used, left: left,
+      rate: rate, chans: chans, worst: worst, expiry: addDays(made, total)
+    };
+  }
+  function diffChars(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+
+  function lotLoss(lot, sku) {
+    var boxCost = skuCost(sku.code) * sku.box;
+    var returnLoss = Math.round((lot.stock * (boxCost + 4500)) / 1000) * 1000;
+    var ttangLoss = Math.round((lot.stock * boxCost * 0.55) / 1000) * 1000;
+    return { returnLoss: returnLoss, ttangLoss: ttangLoss, save: returnLoss - ttangLoss };
+  }
+
+  function riskLots() {
+    var out = [];
+    allLots().forEach(function (l) {
+      var m = lotMetrics(l); if (!m) return;
+      if (m.worst === 'risk' || m.worst === 'warn') out.push({ lot: l, m: m, loss: lotLoss(l, m.sku).returnLoss });
+    });
+    out.sort(function (a, b) {
+      if (a.m.worst !== b.m.worst) return a.m.worst === 'risk' ? -1 : 1;
+      return b.loss - a.loss;
+    });
+    return out;
+  }
+
+  /* ---------- 9. 마진 ---------- */
+  function skuMargin(code) {
+    var m = state.margin[code];
+    var ded = (Number(m.growth) + Number(m.coupon) + Number(m.scrap)) / 100 * Number(m.price);
+    var cm = Number(m.price) - Number(m.cost) - Number(m.logi) - ded;
+    var rate = Number(m.price) > 0 ? (cm / Number(m.price) * 100) : 0;
+    return { cm: Math.round(cm), cmRaw: cm, rate: rate };
+  }
+  function marginStats() {
+    var rev = 0, cm = 0, low = 0, neg = 0;
+    CATALOG.forEach(function (s) {
+      var r = skuMargin(s.code), q = s.monthQty;
+      rev += Number(state.margin[s.code].price) * q;
+      cm += r.cmRaw * q;
+      if (r.rate < 0) neg++; else if (r.rate < 10) low++;
+    });
+    return { avg: rev > 0 ? cm / rev * 100 : 0, cm: cm, rev: rev, low: low, neg: neg };
+  }
+
+  /* ---------- 10. 토스트 / 탭 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  var VIEW_TITLE = { dash: '오늘의 대시보드', orders: '발주·피킹', shelf: '소비기한 컷오프', margin: '마진·정산' };
+  function switchView(name) {
+    if (!VIEW_TITLE[name]) return;
+    state.view = name;
+    $$('.view').forEach(function (v) { v.classList.toggle('is-active', v.id === 'view-' + name); });
+    $$('.navlink, .tab').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-go') === name); });
+    var crumb = $('#crumb');
+    if (crumb) crumb.textContent = VIEW_TITLE[name];
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 11. 다운로드 ---------- */
+  function download(filename, text, mime) {
+    try {
+      var blob = new Blob(['\uFEFF' + text], { type: mime || 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
+      return true;
+    } catch (e) { toast('다운로드를 시작하지 못했습니다'); return false; }
+  }
+
+  /* ---------- 12. 발주 뷰 ---------- */
+  function renderSourceMeta() {
+    var el = $('#sourceMeta'); if (!el) return;
+    var o = state.order;
+    if (!o) { el.innerHTML = '<span class="chip">발주서 없음</span>'; return; }
+    var centers = state.groups.length;
+    var chName = SAMPLE_DEF[o.channel].label;
+    el.innerHTML = '<span class="chip ' + (o.channel === 'coupang' ? 'chip-risk' : 'chip-cold') + '">' + chName + '</span>' +
+      '<span><b>' + o.lines.length + '행</b> · ' + centers + '개 센터</span>' +
+      '<span class="mono" style="color:var(--faint);font-size:10px">' + esc(o.fileName) + '</span>';
+  }
+
+  function renderMapping() {
+    var el = $('#mapping'); if (!el) return;
+    var o = state.order;
+    if (!o || !o.chips) { el.innerHTML = ''; return; }
+    var chips = o.chips.map(function (c) {
+      if (!c.field) return '<span class="map-chip un">' + esc(c.header) + ' <span class="arrow">·</span> 무시</span>';
+      return '<span class="map-chip">' + esc(c.header) + '<span class="arrow">→</span><span class="to">' + FIELDS[c.field].label + '</span></span>';
+    }).join('');
+    var mapped = o.chips.filter(function (c) { return c.field; }).length;
+    var unknown = o.lines.filter(function (l) { return !l.sku; }).length;
+    var note = '컬럼 ' + mapped + '개 자동 매핑' + (o.skipped ? ' · 수량 없는 ' + o.skipped + '행 제외' : '') +
+      (unknown ? ' · <b style="color:var(--amber)">미등록 SKU ' + unknown + '건</b>' : ' · 모든 SKU 카탈로그 일치');
+    el.innerHTML = chips + '<span class="map-note">' + note + '</span>';
+  }
+
+  function renderOrderKpis() {
+    var el = $('#orderKpis'); if (!el) return;
+    var pieces = 0, boxes = 0, amount = 0, lines = 0;
+    state.groups.forEach(function (g) {
+      pieces += g.totalQty; boxes += g.totalBoxes; amount += g.totalAmount; lines += g.lines.length;
+    });
+    el.innerHTML =
+      '<div class="mini-kpi"><p class="l">발주 라인</p><p class="v">' + lines + '<span>건</span></p></div>' +
+      '<div class="mini-kpi"><p class="l">총 수량</p><p class="v">' + fmt(pieces) + '<span>개</span></p></div>' +
+      '<div class="mini-kpi"><p class="l">박스 환산</p><p class="v">' + boxes + '<span>박스</span></p></div>' +
+      '<div class="mini-kpi"><p class="l">납품 예정액</p><p class="v">' + fmt(amount) + '<span>원</span></p></div>';
+  }
+
+  function tempChip(t) {
+    var cls = t === '냉장' || t === '냉동' ? 'chip-cold' : (t === '상온' ? 'chip-warn' : '');
+    return '<span class="chip ' + cls + '" style="padding:1px 6px;font-size:9.5px">' + esc(t || '—') + '</span>';
+  }
+
+  function renderPicking() {
+    var el = $('#pickingBody'); if (!el) return;
+    if (!state.groups.length) { el.innerHTML = '<p class="form-hint">발주서를 불러오면 피킹 리스트가 생성됩니다.</p>'; return; }
+    var html = '<div class="pl pl-head"><span>상품</span><span style="text-align:right">발주</span><span style="text-align:right">박스 환산</span><span style="text-align:right">파렛트</span><span style="text-align:right">납품액</span></div>';
+    state.groups.forEach(function (g) {
+      html += '<div class="center-block">' +
+        '<div class="cb-head"><div class="cb-title"><span class="name">' + esc(g.center) + '센터</span>' +
+        '<span class="meta">' + mdw(parseISO(g.date) || TODAY) + ' 입고 · ' + g.time + ' 상차</span></div>' +
+        '<div class="cb-total"><span>' + g.lines.length + '개 SKU</span><span><b>' + g.totalBoxes + '</b>박스</span><span><b>' + g.pallets + '</b>파렛트</span></div></div>';
+      html += '<div class="pl">';
+      g.lines.forEach(function (l) {
+        html += '<div class="pl-row">' +
+          '<div class="pl-name"><p class="p">' + esc(l.name) + '</p><p class="s">' + tempChip(l.temp) +
+          '<span class="mono">' + esc(l.code) + '</span>' + (l.sku ? '<span class="pl-box">' + l.boxes + '박스' + (l.loose ? ' +' + l.loose : '') + '</span>' : '<span class="unknown">미등록</span>') + '</p></div>' +
+          '<div class="pl-qty">' + fmt(l.qty) + '<span>개</span></div>' +
+          '<div class="pl-cell">' + (l.sku ? '<b>' + l.boxes + '</b>박스' + (l.loose ? ' +' + l.loose : '') : '<span class="unknown">확인 필요</span>') + '</div>' +
+          '<div class="pl-cell">' + (l.sku ? '<b>' + l.pallets + '</b>' : '<span class="unknown">—</span>') + '</div>' +
+          '<div class="pl-cell">' + (l.sku ? '<b>' + fmt(l.amount) + '</b>원' : '<span class="unknown">—</span>') + '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+      html += '<div class="pl-sum"><span>낱개 <b>' + fmt(g.totalQty) + '</b></span><span>박스 <b>' + g.totalBoxes + '</b></span><span>파렛트 <b>' + g.pallets + '</b></span><span>납품액 <b>' + won(g.totalAmount) + '</b></span></div>';
+      html += '</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function barcodeSVG(seed) {
+    var h = 7, i;
+    for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) % 9973;
+    var out = '', x = 0;
+    for (i = 0; i < 52; i++) {
+      h = (h * 1103515245 + 12345) % 2147483648;
+      var w = (h % 3 === 0) ? 2 : 1;
+      if (h % 2 === 0) out += '<rect x="' + x + '" y="0" width="' + w + '" height="30"/>';
+      x += w + (h % 4 === 0 ? 2 : 1);
+    }
+    return '<svg viewBox="0 0 ' + x + ' 30" preserveAspectRatio="none" aria-hidden="true" style="fill:#0C1A24">' + out + '</svg>';
+  }
+
+  function earliestLot(code) {
+    var arr = allLots().filter(function (l) { return l.sku === code; })
+      .map(function (l) { var m = lotMetrics(l); return m ? { l: l, m: m } : null; })
+      .filter(Boolean)
+      .sort(function (a, b) { return a.m.expiry - b.m.expiry; });
+    return arr.length ? arr[0] : null;
+  }
+
+  function labelMarkup(center, line, kind) {
+    var found = earliestLot(line.code);
+    var expiry = found ? found.m.expiry : addDays(TODAY, 120);
+    var lotCode = found ? found.l.lot : 'AUTO';
+    var sku = line.sku || skuByCode(line.code);
+    var keep = sku ? (sku.temp === '냉동' ? '냉동 -18℃ 이하 보관' : (sku.temp === '냉장' ? '냉장 0~10℃ 보관' : '실온 보관')) : '보관 기준 확인';
+    var isPallet = kind === 'pallet';
+    var top = isPallet ? '<span class="t">PALLET</span>' : '<span class="t">BOX</span>';
+    var qtyCell = isPallet
+      ? '<div><p class="k">구성</p><p class="v">1파렛트 ' + (line.palletCap || 1) + '박스</p></div>'
+      : '<div><p class="k">수량</p><p class="v">' + fmt(line.qty) + '개</p></div>';
+    var qtyCell2 = isPallet
+      ? '<div><p class="k">이번 출고</p><p class="v">' + line.boxes + '박스</p></div>'
+      : '<div><p class="k">입수</p><p class="v">1박스 ' + (line.box || 1) + '입</p></div>';
+    return '<article class="lbl">' +
+      '<div class="lbl-top"><span>' + esc(center) + '센터</span>' + top + '</div>' +
+      '<div class="lbl-name">' + esc(line.name) + '</div>' +
+      '<div class="lbl-grid">' + qtyCell + qtyCell2 +
+      '<div><p class="k">LOT</p><p class="v mono">' + esc(lotCode) + '</p></div>' +
+      '<div><p class="k">소비기한</p><p class="v mono">' + iso(expiry) + '</p></div>' +
+      '</div>' +
+      '<div class="lbl-bc">' + barcodeSVG(line.code) + '<div class="cs">' + esc(line.code) + '<br>' + esc(line.orderNo || '') + '</div></div>' +
+      '<div class="lbl-foot">한우물푸드 · ' + esc(keep) + ' · ' + (sku ? sku.temp : '') + '</div>' +
+      '</article>';
+  }
+
+  function renderLabels() {
+    var sel = $('#labelPick'), stage = $('#labelStage'), hint = $('#labelHint');
+    if (!sel || !stage) return;
+    var flat = state.flat;
+    if (!flat.length) { sel.innerHTML = ''; stage.innerHTML = '<p class="form-hint">' + (state.groups.length ? '등록된 SKU가 없어 라벨을 만들 수 없습니다. 카탈로그에 상품을 먼저 등록해 주세요.' : '발주서를 불러오면 라벨이 생성됩니다.') + '</p>'; return; }
+    if (state.labelIdx >= flat.length) state.labelIdx = 0;
+    sel.innerHTML = flat.map(function (x, i) {
+      return '<option value="' + i + '"' + (i === state.labelIdx ? ' selected' : '') + '>' + esc(x.center) + ' · ' + esc(x.name) + ' · ' + x.boxes + '박스</option>';
+    }).join('');
+    var cur = flat[state.labelIdx];
+    stage.innerHTML = labelMarkup(cur.center, cur, 'box') + labelMarkup(cur.center, cur, 'pallet');
+    if (hint) hint.textContent = '총 ' + flat.length + '개 라인 · 100×70mm 규격';
+  }
+
+  function refreshFlat() {
+    state.flat = [];
+    state.groups.forEach(function (g) {
+      g.lines.forEach(function (l) {
+        if (!l.sku) return;
+        state.flat.push({ center: g.center, name: l.name, code: l.code, sku: l.sku, qty: l.qty, boxes: l.boxes, palletCap: l.palletCap, box: l.box, orderNo: l.orderNo, temp: l.temp });
+      });
+    });
+  }
+
+  function renderOrders() {
+    state.groups = state.order ? groupOrders(state.order.lines) : [];
+    refreshFlat();
+    renderSourceMeta();
+    renderMapping();
+    renderOrderKpis();
+    renderPicking();
+    renderLabels();
+    $$('#channelSeg .seg-btn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-sample') === state.channel); });
+  }
+
+  /* ---------- 13. 피킹 CSV ---------- */
+  function pickingCSV() {
+    var rows = [['발주채널', '물류센터', '입고요청일', '상품코드', '상품명', '보관온도', '발주수량', '박스입수', '박스수', '파렛트', '납품금액']];
+    state.groups.forEach(function (g) {
+      g.lines.forEach(function (l) {
+        rows.push([
+          SAMPLE_DEF[state.channel].label, g.center + '센터', g.date, l.code, l.name, l.temp,
+          l.qty, l.box, l.boxes, l.pallets, l.amount
+        ]);
+      });
+    });
+    return toCSV(rows);
+  }
+
+  /* ---------- 14. 대시보드 ---------- */
+  function renderDash() {
+    var pieces = 0, boxes = 0, amount = 0, lines = 0;
+    state.groups.forEach(function (g) { pieces += g.totalQty; boxes += g.totalBoxes; amount += g.totalAmount; lines += g.lines.length; });
+    var rl = riskLots();
+    var riskCount = rl.filter(function (x) { return x.m.worst === 'risk'; }).length;
+    var warnCount = rl.filter(function (x) { return x.m.worst === 'warn'; }).length;
+    var couFail = 0, kurFail = 0, lossSum = 0;
+    rl.forEach(function (x) {
+      if (!x.m.chans[0].ok) couFail++;
+      if (!x.m.chans[1].ok) kurFail++;
+      if (x.m.worst === 'risk') lossSum += x.loss;
+    });
+    var st = marginStats();
+
+    var sub = $('#dashSub');
+    if (sub) {
+      sub.innerHTML = '<b>' + state.groups.length + '개 센터</b> ' + boxes + '박스 출고 · 회송 위험 <b class="rose">' + riskCount + ' LOT</b>' +
+        (riskCount ? ' · 예상 손실 <b>' + won(lossSum) + '</b>' : ' · 예상 손실 없음') +
+        ' · 순마진 <b>' + fx1(st.avg) + '%</b>';
+    }
+    var badge = $('#alertBadge');
+    if (badge) badge.textContent = '회송 ' + riskCount + (warnCount ? ' · 임박 ' + warnCount : '');
+    var bell = $('#bellDot');
+    if (bell) bell.style.display = (riskCount > 0) ? 'block' : 'none';
+
+    var kp = $('#dashKpis');
+    if (kp) {
+      kp.innerHTML =
+        '<article class="kpi" style="--bar:#0A1A2A"><div class="kpi-top"><span class="kpi-label">총 발주 박스</span><span class="kpi-ico">' + ico('box') + '</span></div>' +
+        '<p class="kpi-value">' + boxes + '<span class="unit">박스</span></p>' +
+        '<p class="kpi-foot"><span class="delta">' + lines + '개 라인</span>' + fmt(pieces) + '개 낱개</p></article>' +
+
+        '<article class="kpi" style="--bar:#0E9B7E"><div class="kpi-top"><span class="kpi-label">납품 예정액</span><span class="kpi-ico">' + ico('won') + '</span></div>' +
+        '<p class="kpi-value"><span class="pre">₩</span>' + fmt(amount) + '</p>' +
+        '<p class="kpi-foot">이번 주 확정 발주 기준</p></article>' +
+
+        '<article class="kpi ' + (riskCount ? 'is-risk' : '') + '" style="--bar:#D62C52"><div class="kpi-top"><span class="kpi-label">회송 위험 LOT</span><span class="kpi-ico">' + ico('alert') + '</span></div>' +
+        '<p class="kpi-value">' + riskCount + '<span class="unit">건</span></p>' +
+        '<p class="kpi-foot">쿠팡 ' + couFail + ' · 컬리 ' + kurFail + (warnCount ? ' · 임박 ' + warnCount : '') + '</p></article>' +
+
+        '<article class="kpi" style="--bar:#0B7A63"><div class="kpi-top"><span class="kpi-label">이번 달 평균 순마진율</span><span class="kpi-ico">' + ico('chart') + '</span></div>' +
+        '<p class="kpi-value">' + fx1(st.avg) + '<span class="unit">%</span></p>' +
+        '<p class="kpi-foot"><span class="delta ' + (st.avg >= 13.1 ? 'up' : 'down') + '">' + (st.avg >= 13.1 ? '▲' : '▼') + ' ' + fx1(Math.abs(st.avg - 13.1)) + '%p</span>지난달 대비 · 저마진 ' + (st.low + st.neg) + ' SKU</p></article>';
+    }
+
+    var al = $('#alertList');
+    if (al) {
+      if (!rl.length) {
+        al.innerHTML = '<div class="alert" style="border-color:var(--teal-line);background:var(--teal-bg)">' +
+          '<span class="alert-ico" style="background:#fff;color:var(--teal)">' + ico('check') + '</span>' +
+          '<div class="alert-body"><p class="alert-title">오늘 출고 가능한 LOT만 남았습니다.</p>' +
+          '<p class="alert-meta">회송 위험 0건 · 전 LOT 출고 마감 여유 확보</p></div></div>';
+      } else {
+        al.innerHTML = rl.slice(0, 2).map(function (x) {
+          var m = x.m, lot = x.lot;
+          var fail = !m.chans[0].ok && !m.chans[1].ok ? '쿠팡·컬리 기준' : (!m.chans[0].ok ? '쿠팡 50% 기준' : '컬리 ' + m.chans[1].th + '% 기준');
+          var title = esc(m.sku.name) + ' <span class="lot">' + esc(lot.lot) + '</span> 잔여 소비기한 ' + Math.round(m.rate) + '% — ' + fail + ' 미달로 ' + (m.worst === 'risk' ? '회송 위험!' : '출고 임박');
+          var meta = '입고 ' + mdw(m.inbound) + ' · 재고 ' + lot.stock + '박스 · ' +
+            (m.worst === 'risk' ? '예상 손실 <b>' + won(x.loss) + '</b>' : '출고 마감 <b>' + dday(m.chans[0].ok ? m.chans[1].deadline : m.chans[0].deadline) + '</b>');
+          return '<div class="alert"><span class="alert-ico">' + ico('alert') + '</span>' +
+            '<div class="alert-body"><p class="alert-title">' + title + '</p><p class="alert-meta">' + meta + '</p></div>' +
+            '<div class="alert-go"><button class="btn btn-line btn-sm" type="button" data-go="shelf">소비기한에서 보기' + ico('arrow') + '</button></div></div>';
+        }).join('');
+      }
+    }
+
+    renderCenters();
+    renderDashLabelList();
+    renderLabelMiniBadge();
+  }
+
+  var CENTER_STATUS = [
+    { label: '출고 완료', cls: 'badge-ok', bar: '', pct: 100, note: '1호차 상차 완료' },
+    { label: '피킹 중', cls: 'badge-warn', bar: 'warn', pct: 66, note: '피킹 66% 진행' },
+    { label: '상차 대기', cls: 'badge', bar: 'wait', pct: 34, note: '14:00 상차 예정' },
+    { label: '편성 완료', cls: 'badge', bar: 'wait', pct: 12, note: '16:00 상차 예정' }
+  ];
+
+  function renderCenters() {
+    var box = $('#centerList'); if (!box) return;
+    var hint = $('#centerHint');
+    if (hint) hint.textContent = state.groups.length + '개 센터 · ' + state.groups.reduce(function (a, g) { return a + g.lines.length; }, 0) + '개 라인';
+    if (!state.groups.length) { box.innerHTML = '<p class="form-hint">발주서를 불러오면 센터별 출고 현황이 표시됩니다.</p>'; return; }
+    box.innerHTML = state.groups.map(function (g) {
+      var st = CENTER_STATUS[g.statusIdx] || CENTER_STATUS[3];
+      return '<div class="center-row">' +
+        '<div class="center-main"><span class="center-time">' + g.time + '</span>' +
+        '<span style="min-width:0"><span class="center-name">' + esc(g.center) + '센터</span>' +
+        '<span class="center-sub" style="display:block">' + g.lines.length + '개 SKU · ' + fmt(g.totalQty) + '개 · ' + g.totalBoxes + '박스</span></span></div>' +
+        '<div class="center-right"><span class="center-amt">' + won(g.totalAmount) + '</span><span class="badge ' + st.cls + '">' + st.label + '</span></div>' +
+        '<div class="progress ' + st.bar + '"><i style="width:' + st.pct + '%"></i></div>' +
+        '<div class="center-foot"><span>' + g.pallets + '파렛트</span><span>' + st.note + '</span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------- 15. 표시사항 ---------- */
+  var LABELS = {
+    'SKU-GY-200': { status: 'done', type: '유가공품', amount: '200g', materials: '원유(국산) 85%, 설탕, 유산균', allergy: '우유 함유', keep: '냉장 0~10℃', expiry: '제조일로부터 21일' },
+    'SKU-SB-800': { status: 'done', type: '식육추출가공품', amount: '800g', materials: '한우 사골(국산) 62%, 정제수, 무, 대파', allergy: '쇠고기 함유', keep: '냉동 -18℃ 이하', expiry: '제조일로부터 180일' },
+    'SKU-CB-100': { status: 'check', type: '즉석조리식품', amount: '100g', materials: '닭가슴살(국산) 92%, 정제수, 천일염', allergy: '닭고기 함유', keep: '냉장 0~10℃', expiry: '제조일로부터 14일' },
+    'SKU-CK-40': { status: 'check', type: '과자류', amount: '40g', materials: '아몬드, 단백질분말(대두), 버터, 설탕', allergy: '우유, 대두, 호두 함유', keep: '실온 1~35℃', expiry: '제조일로부터 180일' },
+    'SKU-MD-600': { status: 'done', type: '만두류', amount: '600g', materials: '밀가루(미국산), 돼지고기(국산), 부추, 양파', allergy: '밀, 돼지고기 함유', keep: '냉동 -18℃ 이하', expiry: '제조일로부터 270일' }
+  };
+  var LM_ORDER = ['SKU-GY-200', 'SKU-SB-800', 'SKU-CB-100', 'SKU-CK-40', 'SKU-MD-600'];
+  var LM_PICK = ['SKU-GY-200', 'SKU-SB-800', 'SKU-CK-40'];
+
+  function lmBadgeText() {
+    var need = LM_ORDER.filter(function (c) { return LABELS[c].status !== 'done'; }).length;
+    return { need: need, text: need ? '확인 필요 ' + need + '건' : '전 SKU 완료' };
+  }
+  function renderLabelMiniBadge() {
+    var b = lmBadgeText();
+    var el = $('#lmBadge'); if (el) { el.textContent = (LM_ORDER.length - b.need) + ' / ' + LM_ORDER.length + ' 완료'; el.className = 'badge ' + (b.need ? 'badge-warn' : 'badge-ok'); }
+    var w = $('#lmWarn'); if (w) { w.textContent = b.text; w.className = 'badge ' + (b.need ? 'badge-warn' : 'badge-ok'); }
+  }
+
+  function renderDashLabelList() {
+    var el = $('#dashLabelList'); if (!el) return;
+    el.innerHTML = LM_ORDER.slice(0, 4).map(function (code) {
+      var s = skuByCode(code), l = LABELS[code], done = l.status === 'done';
+      return '<div class="label-mini"><div style="min-width:0"><p class="name">' + esc(s.name) + '</p>' +
+        '<p class="code">' + code + '</p></div>' +
+        '<span class="badge ' + (done ? 'badge-ok' : 'badge-warn') + '">' + (done ? '표시 완료' : '확인 필요') + '</span></div>';
+    }).join('');
+  }
+
+  function foodLabelMarkup(code) {
+    var s = skuByCode(code), l = LABELS[code];
+    return '<div class="foodlabel"><h4>한글표시사항</h4>' +
+      '<div class="fl-row"><span class="k">제품명</span><span class="v">' + esc(s.name) + '</span></div>' +
+      '<div class="fl-row"><span class="k">식품유형</span><span class="v">' + esc(l.type) + '</span></div>' +
+      '<div class="fl-row"><span class="k">내용량</span><span class="v">' + esc(l.amount) + '</span></div>' +
+      '<div class="fl-row"><span class="k">원재료명</span><span class="v">' + esc(l.materials) + '</span></div>' +
+      '<div class="fl-allergy">알레르기 유발물질: ' + esc(l.allergy) + '</div>' +
+      '<div class="fl-row" style="margin-top:4px"><span class="k">보관방법</span><span class="v">' + esc(l.keep) + '</span></div>' +
+      '<div class="fl-row"><span class="k">소비기한</span><span class="v">' + esc(l.expiry) + '</span></div>' +
+      '<div class="fl-foot">영업소: 한우물푸드 · 경기도 평택시 · 053-000-0000<br>부정·불량식품 신고: 국번없이 1399</div>' +
+      '</div>';
+  }
+
+  function renderLabelModule() {
+    var list = $('#lmList');
+    if (list) {
+      list.innerHTML = LM_ORDER.map(function (code) {
+        var s = skuByCode(code), l = LABELS[code], done = l.status === 'done';
+        return '<div class="lm-item"><span class="nm">' + esc(s.name) + '</span>' +
+          '<span class="code mono" style="color:var(--faint);font-size:9.5px">' + code + '</span>' +
+          '<span class="badge ' + (done ? 'badge-ok' : 'badge-warn') + '">' + (done ? '표시 완료' : '원재료 확인') + '</span></div>';
+      }).join('');
+    }
+    var pick = $('#lmPick');
+    if (pick) {
+      pick.innerHTML = LM_PICK.map(function (c, i) {
+        return '<option value="' + i + '"' + (i === state.lmIdx ? ' selected' : '') + '>' + esc(skuByCode(c).name) + '</option>';
+      }).join('');
+    }
+    var prev = $('#lmPreview');
+    if (prev) prev.innerHTML = foodLabelMarkup(LM_PICK[state.lmIdx] || LM_PICK[0]);
+    renderLabelMiniBadge();
+  }
+
+  /* ---------- 16. 소비기한 뷰 ---------- */
+  function renderShelfSummary() {
+    var el = $('#shelfSummary'); if (!el) return;
+    var counts = { ok: 0, warn: 0, risk: 0 }, loss = 0, soonest = null, total = 0;
+    allLots().forEach(function (l) {
+      var m = lotMetrics(l); if (!m) return;
+      total++;
+      counts[m.worst]++;
+      if (m.worst === 'risk') loss += lotLoss(l, m.sku).returnLoss;
+      m.chans.forEach(function (c) {
+        if (!c.ok) return;
+        if (!soonest || c.deadline < soonest.date) soonest = { date: c.deadline, ch: c.ch, lot: l.lot };
+      });
+    });
+    el.innerHTML =
+      '<div class="sstat ok"><p class="l">출고 가능</p><p class="v">' + counts.ok + '<span>LOT</span></p><p class="m">기준 충족</p></div>' +
+      '<div class="sstat warn"><p class="l">출고 임박</p><p class="v">' + counts.warn + '<span>LOT</span></p><p class="m">' + (soonest ? '최근 마감 ' + dday(soonest.date) : '마감 임박 없음') + '</p></div>' +
+      '<div class="sstat risk"><p class="l">회송 위험</p><p class="v">' + counts.risk + '<span>LOT</span></p><p class="m">' + (counts.risk ? '입고 기준 미달' : '미달 없음') + '</p></div>' +
+      '<div class="sstat ' + (loss ? 'risk' : 'ok') + '"><p class="l">예상 회송 손실</p><p class="v">' + (loss ? fmt(loss) : '0') + '<span>원</span></p><p class="m">회송 확정 시 기준</p></div>';
+
+    var crit = $('#critDate');
+    if (crit) crit.textContent = iso(TODAY) + ' (' + DOW[TODAY.getDay()] + ') 기준';
+  }
+
+  function lotCard(lot) {
+    var m = lotMetrics(lot); if (!m) return '';
+    var sku = m.sku;
+    var loss = lotLoss(lot, sku);
+    var cls = 's-' + m.worst;
+    var head = '<div class="lot-head"><div class="lot-id"><span class="lot-code">' + esc(lot.lot) + '</span>' +
+      '<span class="chip ' + (sku.temp === '상온' ? 'chip-warn' : 'chip-cold') + '">' + esc(sku.temp) + '</span></div>' +
+      '<span class="badge ' + (m.worst === 'risk' ? 'badge-risk' : m.worst === 'warn' ? 'badge-warn' : 'badge-ok') + '">' +
+      (m.worst === 'risk' ? '회송 위험' : m.worst === 'warn' ? '출고 임박' : '출고 가능') + '</span></div>';
+
+    var chRows = m.chans.map(function (c) {
+      var label = c.ch === 'coupang' ? '쿠팡' : '컬리';
+      var statusText = c.status === 'risk' ? '입고 불가' : c.status === 'warn' ? '임박 ' + dday(c.deadline) : '가능';
+      var fillCls = c.status === 'risk' ? 'risk' : c.status === 'warn' ? 'warn' : '';
+      return '<div class="ch-row">' +
+        '<span class="ch-name">' + label + ' <span class="th">기준 ' + c.th + '%</span></span>' +
+        '<span class="ch-verdict ' + c.status + '">' + statusText + '</span>' +
+        '<span class="ch-bar"><span class="fill ' + fillCls + '" style="width:' + m.rate.toFixed(1) + '%;background:' + (c.status === 'risk' ? '#D62C52' : c.status === 'warn' ? '#C07A08' : '#0E9B7E') + '"></span>' +
+        '<span class="tick" style="left:' + c.th + '%"></span></span>' +
+        '</div>';
+    }).join('');
+
+    var verdict;
+    if (m.worst === 'risk') {
+      var failCou = !m.chans[0].ok, failKur = !m.chans[1].ok;
+      var target = failCou && failKur ? '쿠팡·컬리 모두' : (failCou ? '쿠팡' : '컬리');
+      verdict = '<div class="verdict"><b>' + target + ' 기준 미달 — 회송 대신 땡처리 전환 권고</b>' +
+        '<div class="verdict-row"><span>회송 확정 시 손실 <span class="money">' + won(loss.returnLoss) + '</span></span>' +
+        '<span>땡처리 시 <span class="money">' + won(loss.ttangLoss) + '</span> (' + won(loss.save) + ' 절감)</span></div></div>';
+    } else if (m.worst === 'warn') {
+      var warnChans = m.chans.filter(function (c) { return c.status === 'warn'; });
+      warnChans.sort(function (a, b) { return a.deadline - b.deadline; });
+      var wc = warnChans[0] || m.chans[0];
+      var chName = wc.ch === 'coupang' ? '쿠팡' : '컬리';
+      var leftToday = Math.max(0, diffDays(TODAY, wc.deadline));
+      var tail = leftToday === 0
+        ? '오늘 안에 출고를 확정해야 합니다.'
+        : chName + ' 기준 ' + wc.th + '%까지 ' + leftToday + '일 남았습니다. 상차 전 출고 확정이 필요합니다.';
+      verdict = '<div class="verdict warn"><b>출고 마감 ' + dday(wc.deadline) + ' (' + md(wc.deadline) + ')</b> — ' + tail + '</div>';
+    } else {
+      verdict = '<div class="verdict ok"><b>양 채널 모두 입고 가능</b> — 잔여 ' + Math.round(m.rate) + '%, 출고 마감 ' + dday(m.chans[0].deadline) + ' 이상 여유.</div>';
+    }
+
+    return '<article class="lot ' + cls + (lot.user ? ' is-user' : '') + '" id="lot-' + esc(lot.id) + '">' +
+      (lot.user ? '<button class="lot-del" type="button" data-del="' + esc(lot.id) + '" aria-label="' + esc(lot.lot) + ' 삭제">' + ico('x') + '</button>' : '') +
+      head +
+      '<h3>' + esc(sku.name) + '</h3>' +
+      '<p class="lot-meta"><span>제조 <b>' + iso(m.made) + '</b></span><span>총 <b>' + m.total + '일</b></span>' +
+      '<span>입고 <b>' + iso(m.inbound) + '</b></span><span>재고 <b>' + lot.stock + '박스</b></span>' +
+      '<span>소비기한 <b>' + iso(m.expiry) + '</b></span></p>' +
+      '<div class="remain"><p class="remain-num ' + m.worst + '">' + Math.round(m.rate) + '<span class="p">%</span></p>' +
+      '<div class="remain-side">입고일 기준 잔여<b>' + m.left + '일 / ' + m.total + '일</b></div></div>' +
+      '<div class="gauge"><div class="bar"><span class="fill ' + (m.worst === 'risk' ? 'risk' : m.worst === 'warn' ? 'warn' : '') + '" style="width:' + m.rate.toFixed(1) + '%"></span>' +
+      '<span class="tick" style="left:50%" title="쿠팡 50%"></span><span class="tick" style="left:' + m.chans[1].th + '%;background:#5F0080" title="컬리 ' + m.chans[1].th + '%"></span></div>' +
+      '<div class="scale"><span>0%</span><span>쿠팡 50 · 컬리 ' + m.chans[1].th + '%</span><span>100%</span></div></div>' +
+      '<div class="ch">' + chRows + '</div>' + verdict + '</article>';
+  }
+
+  function renderShelf() {
+    renderShelfSummary();
+    var el = $('#lotGrid'); if (!el) return;
+    var html = allLots().map(lotCard).join('');
+    el.innerHTML = html;
+  }
+
+  function fillSkuSelect() {
+    var sel = $('#fSku'); if (!sel) return;
+    sel.innerHTML = CATALOG.map(function (s) {
+      return '<option value="' + s.code + '">' + esc(s.name) + ' · ' + s.temp + '</option>';
+    }).join('');
+  }
+
+  /* ---------- 17. 마진 뷰 ---------- */
+  function renderMarginSummary() {
+    var el = $('#marginSummary'); if (!el) return;
+    var st = marginStats();
+    var bars = CATALOG.map(function (s) {
+      var r = skuMargin(s.code);
+      var w = Math.max(2, Math.min(100, Math.abs(r.rate) / 30 * 100));
+      if (r.rate < 0) w = 4;
+      var cls = r.rate < 0 ? 'risk' : r.rate < 10 ? 'warn' : '';
+      return '<div class="mbar"><span class="n">' + esc(s.name.replace(/\s?\d+g$/, '')) + '</span>' +
+        '<span class="t"><i class="' + cls + '" style="width:' + w.toFixed(1) + '%"></i><b></b></span>' +
+        '<span class="p">' + fx1(r.rate) + '%</span></div>';
+    }).join('');
+    el.innerHTML =
+      '<div><p class="eyebrow">채널별 실질 마진</p>' +
+      '<div class="msum-big"><p class="msum-num">' + fx1(st.avg) + '<span>%</span></p>' +
+      '<p class="msum-sub">가중 평균 순마진율<br>월 매출 <b>' + won(st.rev) + '</b> 기준</p></div>' +
+      '<div class="msum-stats">' +
+      '<div class="msum-stat"><p class="l">월 공헌이익</p><p class="v">' + won(st.cm) + '</p></div>' +
+      '<div class="msum-stat"><p class="l">저마진 SKU</p><p class="v ' + (st.low ? 'rose' : '') + '">' + st.low + '개</p></div>' +
+      '<div class="msum-stat"><p class="l">적자 SKU</p><p class="v ' + (st.neg ? 'rose' : '') + '">' + st.neg + '개</p></div>' +
+      '</div></div>' +
+      '<div class="mbars">' + bars + '</div>';
+  }
+
+  function skuCard(s) {
+    var m = state.margin[s.code];
+    var r = skuMargin(s.code);
+    var fields = MARGIN_FIELDS.map(function (f) {
+      return '<div class="field"><label>' + f.label + ' <span style="color:var(--faint)">' + f.unit + '</span></label>' +
+        '<input type="number" data-f="' + f.k + '" value="' + m[f.k] + '" step="' + f.step + '" min="0" inputmode="decimal" aria-label="' + esc(s.name) + ' ' + f.label + '"></div>';
+    }).join('');
+    var cls = r.rate < 0 ? ' neg' : (r.rate < 10 ? ' low' : '');
+    var alertCls = r.rate < 0 ? ' risk' : (r.rate < 10 ? '' : ' ok');
+    var alertMsg = r.rate < 0 ? '적자 — 단가 인상·물류비 재협상 필요' : (r.rate < 10 ? '저마진(10% 미만) — 쿠폰 분담·장려금 축소 검토' : '권장 마진 확보 · 월 기여 ' + won(r.cm * s.monthQty));
+    return '<article class="skucard' + cls + '" id="sk-' + s.code + '" data-sku="' + s.code + '">' +
+      '<div class="sk-head"><div style="min-width:0"><p class="sk-name">' + esc(s.name) + '</p>' +
+      '<p class="sk-code">' + s.code + ' · 1박스 ' + s.box + '입</p></div>' +
+      '<span class="chip ' + (s.temp === '상온' ? 'chip-warn' : 'chip-cold') + '">' + s.temp + '</span></div>' +
+      '<div class="sk-res"><p class="cm" data-cm>' + won(r.cm) + '<span>/개</span></p>' +
+      '<span class="rate' + (r.rate < 0 ? ' risk' : r.rate < 10 ? ' warn' : '') + '" data-rate>' + fx1(r.rate) + '%</span></div>' +
+      '<div class="sk-fields">' + fields + '</div>' +
+      '<p class="sk-alert' + alertCls + '" data-alert>' + alertMsg + '</p>' +
+      '</article>';
+  }
+
+  function renderSkuGrid() {
+    var el = $('#skuGrid'); if (!el) return;
+    el.innerHTML = CATALOG.map(skuCard).join('');
+  }
+
+  function updateSkuCard(code) {
+    var card = $('#sk-' + code); if (!card) return;
+    var r = skuMargin(code);
+    var s = skuByCode(code);
+    var cm = card.querySelector('[data-cm]');
+    if (cm) cm.innerHTML = won(r.cm) + '<span>/개</span>';
+    var rate = card.querySelector('[data-rate]');
+    if (rate) { rate.textContent = fx1(r.rate) + '%'; rate.className = 'rate' + (r.rate < 0 ? ' risk' : r.rate < 10 ? ' warn' : ''); }
+    card.classList.toggle('neg', r.rate < 0);
+    card.classList.toggle('low', r.rate >= 0 && r.rate < 10);
+    var a = card.querySelector('[data-alert]');
+    if (a) {
+      a.className = 'sk-alert' + (r.rate < 0 ? ' risk' : r.rate < 10 ? '' : ' ok');
+      a.textContent = r.rate < 0 ? '적자 — 단가 인상·물류비 재협상 필요' : (r.rate < 10 ? '저마진(10% 미만) — 쿠폰 분담·장려금 축소 검토' : '권장 마진 확보 · 월 기여 ' + won(r.cm * s.monthQty));
+    }
+  }
+
+  /* ---------- 18. 인쇄 뷰 ---------- */
+  function buildSheets() {
+    var gs = state.groups || [];
+    if (!gs.length) return '<div class="sheet"><h2>피킹 리스트</h2><p class="sheet-sub">발주서를 먼저 불러와 주세요.</p></div>';
+    var day = iso(TODAY);
+    var html = '';
+    gs.forEach(function (g) {
+      var rows = g.lines.map(function (l, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.name) + '<br><span style="color:#5C7080;font-size:9.5px">' + l.code + ' · ' + l.temp + '</span></td>' +
+          '<td class="r">' + fmt(l.qty) + '</td><td class="r">' + (l.sku ? l.boxes + '박스' + (l.loose ? '+' + l.loose : '') : '확인 필요') + '</td>' +
+          '<td class="r">' + (l.sku ? l.pallets : '—') + '</td><td class="r">' + (l.sku ? fmt(l.amount) : '—') + '</td></tr>';
+      }).join('');
+      html += '<div class="sheet">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">' +
+        '<div><h2>공장 피킹 리스트 · ' + esc(g.center) + '센터</h2>' +
+        '<p class="sheet-sub">한우물푸드 · 출고일 ' + day + ' · ' + g.time + ' 상차 · 발주 ' + esc(SAMPLE_DEF[state.channel].label) + '</p></div>' +
+        '<p style="font-size:10px;color:#5C7080;font-weight:700">' + fmt(g.totalQty) + '개 / ' + g.totalBoxes + '박스 / ' + g.pallets + '파렛트</p></div>' +
+        '<table class="sheet-table"><thead><tr><th>#</th><th>상품</th><th class="r">수량(개)</th><th class="r">박스</th><th class="r">파렛트</th><th class="r">납품액</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:9.5px;color:#5C7080"><span>피킹 담당 ________</span><span>출고 확인 ________</span></div>' +
+        '</div>';
+    });
+    var flat = state.flat.slice(0, 4);
+    html += '<div class="sheet"><h2>박스 라벨</h2><p class="sheet-sub">100×70mm · 박스 입수·LOT·소비기한 자동 표기</p>' +
+      '<div class="sheet-labels">' + flat.map(function (x) { return labelMarkup(x.center, x, 'box'); }).join('') + '</div></div>';
+    return html;
+  }
+
+  function openPrint() {
+    var html = buildSheets();
+    var mb = $('#modalBody'), pr = $('#printRoot'), md = $('#printModal');
+    if (mb) mb.innerHTML = html;
+    if (pr) pr.innerHTML = html;
+    if (md) md.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePrint() {
+    var md = $('#printModal');
+    if (md) md.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- 19. LOT 추가 ---------- */
+  function lotFormMessage(text, ok) {
+    var el = $('#lotMsg'); if (!el) return;
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'form-msg' + (ok ? ' ok' : '');
+  }
+
+  function handleLotSubmit(e) {
+    e.preventDefault();
+    var skuCode = $('#fSku').value;
+    var lotNo = ($('#fLot').value || '').trim().toUpperCase();
+    var made = $('#fMade').value;
+    var shelf = Number($('#fShelfLife').value);
+    var stock = Number($('#fStock').value);
+    var inbound = $('#fInbound').value;
+
+    if (!lotNo) return lotFormMessage('LOT 번호를 입력해 주세요.', false);
+    if (!parseISO(made)) return lotFormMessage('제조일을 입력해 주세요.', false);
+    if (!parseISO(inbound)) return lotFormMessage('입고 예정일을 입력해 주세요.', false);
+    if (parseISO(inbound) < parseISO(made)) return lotFormMessage('입고 예정일이 제조일보다 빠릅니다.', false);
+    if (!(shelf > 0) || shelf > 1095) return lotFormMessage('총 소비기한은 1~1095일 사이로 입력해 주세요.', false);
+    if (!(stock >= 0)) return lotFormMessage('재고 박스를 0 이상으로 입력해 주세요.', false);
+    if (allLots().some(function (l) { return l.lot === lotNo; })) return lotFormMessage('이미 등록된 LOT 번호입니다.', false);
+
+    var lot = {
+      id: 'u' + Date.now().toString(36),
+      lot: lotNo, sku: skuCode, made: made, shelfLife: Math.round(shelf),
+      stock: Math.round(stock), inbound: inbound, user: true
+    };
+    state.userLots.push(lot);
+    saveLots();
+    renderShelf();
+    renderDash();
+
+    var m = lotMetrics(lot);
+    var verdict = m.worst === 'risk' ? '쿠팡·컬리 기준 회송 위험' : m.worst === 'warn' ? '출고 임박' : '출고 가능';
+    lotFormMessage(lotNo + ' 등록 완료 — 잔여 ' + Math.round(m.rate) + '% · ' + verdict, m.worst === 'ok');
+    toast(lotNo + ' 등록 · ' + verdict);
+
+    var card = document.getElementById('lot-' + lot.id);
+    if (card) {
+      card.classList.add('is-new');
+      setTimeout(function () { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60);
+    }
+    $('#fLot').value = '';
+    $('#fStock').value = '24';
+    saveLotDraft();
+  }
+
+  function saveLotDraft() { /* 폼 기본값은 세션 동안만 유지 */ }
+
+  /* ---------- 20. 이벤트 ---------- */
+  function bind() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var go = t.closest ? t.closest('[data-go]') : null;
+      if (go) { switchView(go.getAttribute('data-go')); return; }
+      var sample = t.closest ? t.closest('[data-sample]') : null;
+      if (sample) { loadSample(sample.getAttribute('data-sample')); return; }
+      var dl = t.closest ? t.closest('[data-dl]') : null;
+      if (dl) {
+        var ch = dl.getAttribute('data-dl');
+        download(SAMPLE_DEF[ch].file, sampleCSV(ch), 'text/csv;charset=utf-8');
+        toast(SAMPLE_DEF[ch].label + ' 샘플 CSV를 내려받았습니다');
+        return;
+      }
+      var del = t.closest ? t.closest('[data-del]') : null;
+      if (del) {
+        var id = del.getAttribute('data-del');
+        state.userLots = state.userLots.filter(function (l) { return l.id !== id; });
+        saveLots(); renderShelf(); renderDash();
+        toast('LOT를 삭제했습니다');
+        return;
+      }
+    });
+
+    var pick = $('#pickFile'), fi = $('#fileInput');
+    if (pick && fi) pick.addEventListener('click', function () { fi.click(); });
+    if (fi) fi.addEventListener('change', function () {
+      if (fi.files && fi.files[0]) handleFile(fi.files[0]);
+      fi.value = '';
+    });
+
+    var drop = $('#drop');
+    if (drop) {
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.classList.add('is-over'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); drop.classList.remove('is-over'); });
+      });
+      drop.addEventListener('drop', function (e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleFile(f);
+      });
+      drop.addEventListener('click', function (e) {
+        if (e.target.closest('button') || e.target.closest('input')) return;
+        if (fi) fi.click();
+      });
+    }
+
+    var pickCsv = $('#btnPickCsv');
+    if (pickCsv) pickCsv.addEventListener('click', function () {
+      if (!state.groups.length) { toast('먼저 발주서를 불러와 주세요'); return; }
+      var name = '피킹리스트_' + state.channel + '_' + iso(TODAY) + '.csv';
+      download(name, pickingCSV(), 'text/csv;charset=utf-8');
+      toast('피킹 리스트 CSV를 내려받았습니다');
+    });
+
+    var btnPrint = $('#btnPrint');
+    if (btnPrint) btnPrint.addEventListener('click', openPrint);
+    var modalClose = $('#modalClose');
+    if (modalClose) modalClose.addEventListener('click', closePrint);
+    var modalPrint = $('#modalPrint');
+    if (modalPrint) modalPrint.addEventListener('click', function () { window.print(); });
+    var modal = $('#printModal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closePrint(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closePrint();
+    });
+
+    var lp = $('#labelPick');
+    if (lp) lp.addEventListener('change', function () {
+      state.labelIdx = Number(lp.value) || 0;
+      renderLabels();
+    });
+
+    var lmp = $('#lmPick');
+    if (lmp) lmp.addEventListener('change', function () {
+      state.lmIdx = Number(lmp.value) || 0;
+      var prev = $('#lmPreview');
+      if (prev) prev.innerHTML = foodLabelMarkup(LM_PICK[state.lmIdx] || LM_PICK[0]);
+    });
+
+    var grid = $('#skuGrid');
+    if (grid) grid.addEventListener('input', function (e) {
+      var inp = e.target.closest ? e.target.closest('input[data-f]') : null;
+      if (!inp) return;
+      var card = inp.closest('.skucard'); if (!card) return;
+      var code = card.getAttribute('data-sku');
+      var v = Number(inp.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      state.margin[code][inp.getAttribute('data-f')] = v;
+      updateSkuCard(code);
+      renderMarginSummary();
+      renderDash();
+      saveMargin();
+    });
+
+    var form = $('#lotForm');
+    if (form) form.addEventListener('submit', handleLotSubmit);
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { toast('CSV는 2MB 이하 파일만 지원합니다'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var ok = loadCSV(String(reader.result), file.name);
+      if (ok) toast(file.name + ' 변환 완료 — ' + state.groups.length + '개 센터');
+    };
+    reader.onerror = function () { toast('파일을 읽지 못했습니다'); };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ---------- 21. 초기화 ---------- */
+  function initDates() {
+    var dateText = (TODAY.getMonth() + 1) + '월 ' + TODAY.getDate() + '일 (' + DOW[TODAY.getDay()] + ')';
+    var d1 = $('#dashDate'); if (d1) d1.textContent = dateText;
+    var d2 = $('#tbDate'); if (d2) d2.textContent = String(TODAY.getMonth() + 1).padStart(2, '0') + '.' + String(TODAY.getDate()).padStart(2, '0') + ' (' + DOW[TODAY.getDay()] + ')';
+    var d3 = $('#critDate'); if (d3) d3.textContent = iso(TODAY) + ' (' + DOW[TODAY.getDay()] + ') 기준';
+    var sync = $('#dashSync'); if (sync) sync.textContent = '07:20 동기화';
+  }
+
+  function initForm() {
+    fillSkuSelect();
+    var made = $('#fMade'), shelf = $('#fShelfLife'), stock = $('#fStock'), inbound = $('#fInbound'), lotNo = $('#fLot');
+    if (made) made.value = iso(addDays(TODAY, -10));
+    if (shelf) shelf.value = '180';
+    if (stock) stock.value = '24';
+    if (inbound) inbound.value = iso(addDays(TODAY, 2));
+    if (lotNo) lotNo.value = 'LOT-' + (1202 + state.userLots.length);
+  }
+
+  function init() {
+    loadSaved();
+    initDates();
+    initForm();
+    loadSample('coupang');
+    renderShelf();
+    renderSkuGrid();
+    renderMarginSummary();
+    renderLabelModule();
+    renderDash();
+    bind();
+    switchView('dash');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
