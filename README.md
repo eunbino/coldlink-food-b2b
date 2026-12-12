@@ -11,9 +11,9 @@
 - 규모: **약 150KB** / HTML+CSS+JS 인라인 / 외부 라이브러리 0
 - 숫자·통화 기호(₩)는 화면이 기기마다 달라 보이지 않도록 **숫자 전용 서체(Liberation Sans 서브셋, SIL OFL)를 파일 안에 내장**했습니다(외부 요청 없음)
 
-![대시보드 데스크톱](preview-desktop.png)
-
-![대시보드 모바일](preview-mobile.png)
+| 데스크톱 1440×900 | 모바일 390×844 |
+|:---:|:---:|
+| ![대시보드 데스크톱](preview-desktop.png) | <img src="preview-mobile.png" width="270" alt="대시보드 모바일"> |
 
 발주·피킹 / 소비기한 컷오프 / 마진·정산 화면 전체 캡처는 [docs/screenshots](docs/screenshots)에 있습니다.
 
