@@ -76,7 +76,10 @@
     labelIdx: 0,
     margin: {},
     userLots: [],
-    lmIdx: 0
+    lmIdx: 0,
+    ttang: {},
+    aiState: 'idle',
+    aiFixApplied: false
   };
   CATALOG.forEach(function (s) {
     var d = MARGIN_DEFAULT[s.code];
@@ -360,7 +363,11 @@
     { id: 's2', lot: 'LOT-1198', sku: 'SKU-GY-200', made: -8, shelfLife: 21, stock: 38, inbound: 0 },
     { id: 's3', lot: 'LOT-1188', sku: 'SKU-CB-100', made: -9, shelfLife: 14, stock: 32, inbound: 1 },
     { id: 's4', lot: 'LOT-1177', sku: 'SKU-CK-40', made: -30, shelfLife: 180, stock: 75, inbound: 5 },
-    { id: 's5', lot: 'LOT-1164', sku: 'SKU-MD-600', made: -130, shelfLife: 270, stock: 40, inbound: 4 }
+    { id: 's5', lot: 'LOT-1164', sku: 'SKU-MD-600', made: -130, shelfLife: 270, stock: 40, inbound: 4 },
+    /* 대체 출고 후보 — 위험 LOT와 같은 SKU의 신선 재고 */
+    { id: 's6', lot: 'LOT-1208', sku: 'SKU-SB-800', made: -31, shelfLife: 180, stock: 48, inbound: 1 },
+    { id: 's7', lot: 'LOT-1207', sku: 'SKU-CB-100', made: -1, shelfLife: 14, stock: 36, inbound: 2 },
+    { id: 's8', lot: 'LOT-1210', sku: 'SKU-MD-600', made: -65, shelfLife: 270, stock: 30, inbound: 2 }
   ];
   function seedLots() {
     return SEED_LOTS.map(function (l) {
@@ -412,6 +419,55 @@
     var returnLoss = Math.round((lot.stock * (boxCost + 4500)) / 1000) * 1000;
     var ttangLoss = Math.round((lot.stock * boxCost * 0.55) / 1000) * 1000;
     return { returnLoss: returnLoss, ttangLoss: ttangLoss, save: returnLoss - ttangLoss };
+  }
+
+  /* 같은 SKU의 더 신선한 재고 → 대체 출고 후보 */
+  function substituteLot(lot) {
+    var base = lotMetrics(lot);
+    if (!base) return null;
+    var best = null;
+    allLots().forEach(function (l) {
+      if (l.id === lot.id || l.sku !== lot.sku) return;
+      var m = lotMetrics(l);
+      if (!m || m.worst === 'risk') return;
+      if (m.rate <= base.rate) return;
+      if (!best || m.rate > best.m.rate) best = { lot: l, m: m };
+    });
+    return best;
+  }
+
+  /* 출고 적요에 적을 LOT — 출고 가능한 LOT 중 소비기한 임박 순(FIFO) */
+  function pickShipLot(code) {
+    var cands = allLots().filter(function (l) { return l.sku === code; })
+      .map(function (l) { var m = lotMetrics(l); return m ? { lot: l, m: m } : null; })
+      .filter(Boolean);
+    var ok = cands.filter(function (x) { return x.m.worst !== 'risk'; });
+    var pool = ok.length ? ok : cands;
+    pool.sort(function (a, b) { return a.m.expiry - b.m.expiry; });
+    return pool.length ? pool[0].lot : null;
+  }
+
+  function ttangPlan(lot) {
+    var m = lotMetrics(lot); if (!m) return null;
+    var sku = m.sku;
+    var boxCost = skuCost(sku.code) * sku.box;
+    var cost = lot.stock * boxCost;
+    var recover = Math.round((cost * 0.45) / 1000) * 1000;
+    var ttangLoss = cost - recover;
+    var dumpLoss = Math.round((cost + lot.stock * 800) / 1000) * 1000;
+    var ret = lotLoss(lot, sku);
+    var alt = substituteLot(lot);
+    var cover = alt ? Math.min(alt.lot.stock, lot.stock) : 0;
+    var saved = alt ? Math.round((ret.returnLoss * cover / lot.stock) / 1000) * 1000 : 0;
+    var rest = lot.stock - cover;
+    var restCost = rest * boxCost;
+    var restRecover = Math.round((restCost * 0.45) / 1000) * 1000;
+    return {
+      m: m, sku: sku, boxCost: boxCost, cost: cost, recover: recover, ttangLoss: ttangLoss,
+      dumpLoss: dumpLoss, ret: ret, alt: alt, cover: cover, saved: saved, rest: rest,
+      restLoss: restCost - restRecover,
+      planLoss: restCost - restRecover
+    };
   }
 
   function riskLots() {
@@ -632,6 +688,7 @@
     renderOrderKpis();
     renderPicking();
     renderLabels();
+    renderErpBridge();
     $$('#channelSeg .seg-btn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-sample') === state.channel); });
   }
 
@@ -647,6 +704,125 @@
       });
     });
     return toCSV(rows);
+  }
+
+  /* ---------- 13-2. 이카운트 ERP 업로드 브릿지 ---------- */
+  var ERP_HEADER = ['일자', '거래처코드', '거래처명', '품목코드', '품목명', '수량', '단가', '적요(센터·LOT)'];
+  var ERP_CENTER_SEQ = { '김포': 1, '용인': 2, '평택': 3, '대구': 4, '부산': 5, '곤지암': 6 };
+
+  function erpCustomer(channel, center) {
+    var seq = ERP_CENTER_SEQ[center] || 9;
+    var pre = channel === 'kurly' ? 'KR' : 'CP';
+    return {
+      code: pre + '-' + String(101 + seq * 10),
+      name: SAMPLE_DEF[channel].label + ' ' + center + (channel === 'kurly' ? 'FC' : '센터')
+    };
+  }
+
+  function erpRows() {
+    var rows = [ERP_HEADER.slice()];
+    state.groups.forEach(function (g) {
+      var cust = erpCustomer(state.channel, g.center);
+      g.lines.forEach(function (l) {
+        var lot = pickShipLot(l.sku ? l.sku.code : l.code);
+        rows.push([
+          g.date, cust.code, cust.name, (l.sku ? l.sku.code : l.code), l.name, l.qty,
+          l.sku ? skuPrice(l.sku.code) : 0,
+          g.center + '센터 · ' + (lot ? lot.lot : 'LOT 미지정')
+        ]);
+      });
+    });
+    return rows;
+  }
+  function erpCSV() { return toCSV(erpRows()); }
+  function erpFileName() {
+    return '이카운트_판매일괄등록_' + state.channel + '_' + iso(TODAY) + '.csv';
+  }
+
+  function renderErpBridge() {
+    var flow = $('#erpFlow'), table = $('#erpTable'), hint = $('#erpRowHint'), badge = $('#erpBadge');
+    var n = Math.max(0, state.groups.reduce(function (a, g) { return a + g.lines.length; }, 0));
+    if (flow) {
+      flow.innerHTML =
+        '<span class="erp-step"><span class="n">1</span>' + esc(SAMPLE_DEF[state.channel].label) + ' 발주서</span>' +
+        '<span class="erp-arrow">' + ico('arrow') + '</span>' +
+        '<span class="erp-step"><span class="n">2</span>센터·SKU 피킹 ' + n + '행</span>' +
+        '<span class="erp-arrow">' + ico('arrow') + '</span>' +
+        '<span class="erp-step on"><span class="n">3</span>이카운트 판매일괄등록</span>' +
+        '<span class="erp-step"><span class="n">4</span>업로드 후 전표 자동 생성</span>';
+    }
+    if (hint) hint.textContent = '8컬럼 · ' + n + '행';
+    if (badge) { badge.textContent = n ? '변환 완료' : '대기'; badge.className = 'badge ' + (n ? 'badge-ok' : ''); }
+    if (!table) return;
+    if (!n) {
+      table.innerHTML = '<tbody><tr><td class="mono">발주서를 불러오면 이카운트 업로드용 행이 생성됩니다.</td></tr></tbody>';
+      return;
+    }
+    var rows = erpRows();
+    var body = rows.slice(1, 5).map(function (r) {
+      return '<tr>' +
+        '<td class="mono">' + esc(r[0]) + '</td>' +
+        '<td class="mono">' + esc(r[1]) + '</td>' +
+        '<td class="cust key">' + esc(r[2]) + '</td>' +
+        '<td class="mono">' + esc(r[3]) + '</td>' +
+        '<td class="cust">' + esc(r[4]) + '</td>' +
+        '<td class="num">' + fmt(r[5]) + '</td>' +
+        '<td class="num">' + fmt(r[6]) + '</td>' +
+        '<td class="mono">' + esc(r[7]) + '</td>' +
+        '</tr>';
+    }).join('');
+    table.innerHTML = '<thead><tr>' + ERP_HEADER.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
+      '<tbody>' + body + '</tbody>';
+    var note = $('#erpNote');
+    if (note) note.innerHTML = '이카운트 [판매 → 판매일괄등록] ' + ERP_HEADER.length + '컬럼 양식으로 변환했습니다 · 총 <b>' + n + '행</b>' +
+      ' (미리보기 ' + Math.min(4, n) + '행) · 적요에 센터·LOT를 적어 두어 ERP 전표에서 바로 추적됩니다. 실제 업로드 전 거래처·품목 코드는 ERP 마스터 코드로 자동 치환됩니다.';
+  }
+
+  /* ---------- 13-3. 아침 카톡 자동 보고 ---------- */
+  function centerForSku(code) {
+    var best = null;
+    state.groups.forEach(function (g) {
+      g.lines.forEach(function (l) {
+        if (l.code !== code) return;
+        if (!best || l.qty > best.qty) best = { center: g.center, qty: l.qty };
+      });
+    });
+    return best ? best.center : '';
+  }
+
+  function renderKakao() {
+    var el = $('#kakaoBody'); if (!el) return;
+    var rl = riskLots();
+    var head = rl.filter(function (x) { return x.m.worst === 'risk'; })[0];
+    var boxes = 0, amount = 0, erpN = 0;
+    state.groups.forEach(function (g) { boxes += g.totalBoxes; amount += g.totalAmount; erpN += g.lines.length; });
+    var lossSum = 0;
+    rl.forEach(function (x) { if (x.m.worst === 'risk') lossSum += x.loss; });
+
+    var main;
+    if (head) {
+      var alt = substituteLot(head.lot);
+      var center = centerForSku(head.m.sku.code) || '평택';
+      main = '<span class="danger">' + esc(center) + '센터 ' + esc(head.m.sku.name) + ' ' + esc(head.lot.lot) +
+        '(' + Math.round(head.m.rate) + '%) 회송 위험</span> → ' +
+        (alt
+          ? '대체 출고 <span class="good">' + esc(alt.lot.lot) + '(' + Math.round(alt.m.rate) + '%)</span> 권장'
+          : '대체 LOT 없음 — 땡처리 검토') +
+        ' + 이카운트 업로드 파일 준비 완료';
+    } else {
+      main = '<span class="good">오늘 회송 위험 0건</span> — 전 LOT 출고 가능 + 이카운트 업로드 파일 준비 완료';
+    }
+
+    el.innerHTML =
+      '<div class="kk-msg">' +
+      '<p class="kk-title"><span class="tag">알림톡</span>오늘의 납품 브리핑 · ' + (TODAY.getMonth() + 1) + '.' + String(TODAY.getDate()).padStart(2, '0') + ' (' + DOW[TODAY.getDay()] + ')</p>' +
+      '<p class="kk-main">' + main + '</p>' +
+      '<div class="kk-list">' +
+      '<span>납품 <b>' + state.groups.length + '</b>센터 · <b>' + boxes + '</b>박스 · <b>' + fmt(amount) + '</b>원</span>' +
+      '<span>회송 위험 <b>' + rl.filter(function (x) { return x.m.worst === 'risk'; }).length + '</b>LOT · 예상 손실 <b>' + fmt(lossSum) + '</b>원</span>' +
+      '<span>이카운트 판매일괄등록 <b>' + erpN + '</b>행 · 피킹 리스트 · 라벨 준비</span>' +
+      '</div>' +
+      '</div>';
   }
 
   /* ---------- 14. 대시보드 ---------- */
@@ -719,6 +895,7 @@
     renderCenters();
     renderDashLabelList();
     renderLabelMiniBadge();
+    renderKakao();
   }
 
   var CENTER_STATUS = [
@@ -755,7 +932,7 @@
     'SKU-MD-600': { status: 'done', type: '만두류', amount: '600g', materials: '밀가루(미국산), 돼지고기(국산), 부추, 양파', allergy: '밀, 돼지고기 함유', keep: '냉동 -18℃ 이하', expiry: '제조일로부터 270일' }
   };
   var LM_ORDER = ['SKU-GY-200', 'SKU-SB-800', 'SKU-CB-100', 'SKU-CK-40', 'SKU-MD-600'];
-  var LM_PICK = ['SKU-GY-200', 'SKU-SB-800', 'SKU-CK-40'];
+  var LM_PICK = ['SKU-CB-100', 'SKU-GY-200', 'SKU-SB-800', 'SKU-CK-40'];
 
   function lmBadgeText() {
     var need = LM_ORDER.filter(function (c) { return LABELS[c].status !== 'done'; }).length;
@@ -879,7 +1056,34 @@
       verdict = '<div class="verdict ok"><b>양 채널 모두 입고 가능</b> — 잔여 ' + Math.round(m.rate) + '%, 출고 마감 ' + dday(m.chans[0].deadline) + ' 이상 여유.</div>';
     }
 
-    return '<article class="lot ' + cls + (lot.user ? ' is-user' : '') + '" id="lot-' + esc(lot.id) + '">' +
+    var altBlock = '';
+    if (m.worst === 'risk') {
+      var alt = substituteLot(lot);
+      if (alt) {
+        var cover = Math.min(alt.lot.stock, lot.stock);
+        var saved = Math.round((loss.returnLoss * cover / lot.stock) / 1000) * 1000;
+        altBlock = '<div class="alt"><p class="alt-head">' + ico('snow') + '대체 출고 추천</p>' +
+          '<p class="alt-main"><span class="mono">' + esc(alt.lot.lot) + '</span> · 잔여 ' + Math.round(alt.m.rate) + '% · 가용 ' + alt.lot.stock + '박스</p>' +
+          '<p class="alt-meta">위험 재고 ' + lot.stock + '박스 중 <b>' + cover + '박스</b>를 대체 LOT로 돌리면 회송 손실 ' + won(loss.returnLoss) +
+          ' → <b>' + won(Math.max(0, loss.returnLoss - saved)) + '</b> (' + won(saved) + ' 절감)</p>' +
+          '<div class="alt-actions">' +
+          '<button class="alt-jump" type="button" data-jump="lot-' + esc(alt.lot.id) + '">' + ico('arrow') + esc(alt.lot.lot) + ' 카드로</button>' +
+          '<button class="btn btn-line btn-sm" type="button" data-ttang="' + esc(lot.id) + '">' + ico('tag') + 'B2B 땡처리 채널 넘기기</button>' +
+          '</div></div>';
+      } else {
+        altBlock = '<div class="alt none"><p class="alt-head">' + ico('alert') + '대체 출고 추천 없음</p>' +
+          '<p class="alt-main">동일 SKU의 출고 가능한 LOT이 없습니다</p>' +
+          '<p class="alt-meta">생산 계획을 확인하거나, 땡처리 채널로 전환해 폐기 손실을 줄이세요.</p>' +
+          '<div class="alt-actions"><button class="btn btn-line btn-sm" type="button" data-ttang="' + esc(lot.id) + '">' + ico('tag') + 'B2B 땡처리 채널 넘기기</button></div></div>';
+      }
+    }
+
+    var tt = state.ttang[lot.id];
+    var ttState = tt
+      ? '<div class="ttang-state">' + ico('check') + esc(tt.channel) + ' 넘김 접수 · ' + tt.boxes + '박스 · 회수 예정 <b>' + won(tt.recover) + '</b></div>'
+      : '';
+
+    return '<article class="lot ' + cls + (lot.user ? ' is-user' : '') + (tt ? ' is-ttang' : '') + '" id="lot-' + esc(lot.id) + '">' +
       (lot.user ? '<button class="lot-del" type="button" data-del="' + esc(lot.id) + '" aria-label="' + esc(lot.lot) + ' 삭제">' + ico('x') + '</button>' : '') +
       head +
       '<h3>' + esc(sku.name) + '</h3>' +
@@ -891,7 +1095,7 @@
       '<div class="gauge"><div class="bar"><span class="fill ' + (m.worst === 'risk' ? 'risk' : m.worst === 'warn' ? 'warn' : '') + '" style="width:' + m.rate.toFixed(1) + '%"></span>' +
       '<span class="tick" style="left:50%" title="쿠팡 50%"></span><span class="tick" style="left:' + m.chans[1].th + '%;background:#5F0080" title="컬리 ' + m.chans[1].th + '%"></span></div>' +
       '<div class="scale"><span>0%</span><span>쿠팡 50 · 컬리 ' + m.chans[1].th + '%</span><span>100%</span></div></div>' +
-      '<div class="ch">' + chRows + '</div>' + verdict + '</article>';
+      '<div class="ch">' + chRows + '</div>' + verdict + altBlock + ttState + '</article>';
   }
 
   function renderShelf() {
@@ -1017,6 +1221,216 @@
     document.body.style.overflow = '';
   }
 
+  /* ---------- 18-2. B2B 땡처리 채널 (시뮬레이션) ---------- */
+  var ttangLot = null;
+
+  function openTtang(lotId) {
+    var lot = allLots().filter(function (l) { return l.id === lotId; })[0];
+    var p = lot ? ttangPlan(lot) : null;
+    var mb = $('#ttangBody');
+    var md = $('#ttangModal');
+    if (!lot || !p || !mb || !md) return;
+    ttangLot = lot;
+    var altVal = p.alt ? Math.round((p.cover * p.sku.box * skuPrice(p.sku.code)) / 1000) * 1000 : 0;
+    var options = '';
+    if (p.alt) {
+      options += '<div class="tt-opt best"><div class="l">대체 LOT 출고 (' + esc(p.alt.lot.lot) + ' · ' + p.cover + '박스)' +
+        '<span>정상 납품가 그대로 — 회송·폐기 없음</span></div>' +
+        '<div class="v">' + won(altVal) + '<small>회수 · 손실 0</small></div></div>';
+    }
+    options += '<div class="tt-opt"><div class="l">B2B 땡처리 채널 넘기기 (' + (p.alt ? '잔여 ' + p.rest + '박스 · ' : '') + '회수율 45%)' +
+      '<span>급식·도매 반값몰 · 당일 픽업 · 수수료 포함</span></div>' +
+      '<div class="v">' + won(p.alt ? Math.round((p.rest * p.boxCost * 0.45) / 1000) * 1000 : p.recover) +
+      '<small>회수 · 손실 ' + won(p.alt ? p.restLoss : p.ttangLoss) + '</small></div></div>';
+    options += '<div class="tt-opt dump"><div class="l">즉시 폐기<span>원가 + 폐기 처리비(박스당 800원)</span></div>' +
+      '<div class="v">₩0<small>회수 · 손실 ' + won(p.dumpLoss) + '</small></div></div>';
+    options += '<div class="tt-opt dump"><div class="l">회송 확정<span>패널티·왕복 운송 4,500원/박스 포함</span></div>' +
+      '<div class="v">₩0<small>회수 · 손실 ' + won(p.ret.returnLoss) + '</small></div></div>';
+
+    var planLoss = p.alt ? p.restLoss : p.ttangLoss;
+    var defend = p.ret.returnLoss - planLoss;
+    var reco = p.alt
+      ? '권장: 대체 LOT ' + p.cover + '박스 출고 + 잔여 ' + p.rest + '박스 땡처리 → 순손실 <span class="money">' + won(planLoss) + '</span>' +
+        '<br>회송 확정(' + won(p.ret.returnLoss) + ') 대비 <b>' + won(defend) + '</b> 방어'
+      : '권장: 대체 LOT이 없어 땡처리 전환이 최소 손실 — 순손실 <span class="money">' + won(planLoss) + '</span>' +
+        '<br>회송 확정(' + won(p.ret.returnLoss) + ') 대비 <b>' + won(defend) + '</b> 방어';
+
+    mb.innerHTML =
+      '<div class="tt-head"><div style="min-width:0">' +
+      '<span class="tt-lot">' + esc(lot.lot) + '</span>' +
+      '<p class="tt-name">' + esc(p.sku.name) + '</p>' +
+      '<p class="tt-meta"><span>잔여 <b>' + Math.round(p.m.rate) + '%</b></span><span>재고 <b>' + lot.stock + '박스</b></span>' +
+      '<span>입고 <b>' + iso(p.m.inbound) + '</b></span><span>소비기한 <b>' + iso(p.m.expiry) + '</b></span></p></div>' +
+      '<span class="badge badge-risk">회송 위험</span></div>' +
+      '<div class="tt-opts">' + options + '</div>' +
+      '<div class="tt-reco">' + reco + '</div>' +
+      '<p class="tt-note">시뮬레이션입니다 — 실제 채널 전환은 담당자 확인 후 이카운트에 반품·기타출고 전표로 반영됩니다. 회수율 45%·폐기 처리비 800원/박스는 데모 가정치입니다.</p>';
+
+    md.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTtang() {
+    var md = $('#ttangModal');
+    if (md) md.classList.remove('open');
+    document.body.style.overflow = '';
+    ttangLot = null;
+  }
+
+  function confirmTtang() {
+    var lot = ttangLot;
+    if (!lot) { closeTtang(); return; }
+    var p = ttangPlan(lot);
+    if (!p) { closeTtang(); return; }
+    var boxes = p.alt ? p.rest : lot.stock;
+    var recover = p.alt ? Math.round((p.rest * p.boxCost * 0.45) / 1000) * 1000 : p.recover;
+    state.ttang[lot.id] = { channel: 'B2B 땡처리 채널', boxes: boxes, recover: recover };
+    closeTtang();
+    renderShelf();
+    renderDash();
+    toast(lot.lot + ' · ' + boxes + '박스 땡처리 채널 넘김 접수 · 회수 예정 ' + won(recover));
+  }
+
+  /* ---------- 18-3. AI 비정형 스펙서 판독 & 식약처 법규 검수 ---------- */
+  var AI_CODE = 'SKU-CB-100';
+  var AI_DOC = {
+    file: 'OEM_배합표_닭가슴살_v3.pdf',
+    meta: '3p · 2026-11-28 · 한우물푸드 OEM',
+    ingredients: [
+      { ing: '닭가슴살(국산)', pct: 88.0 },
+      { ing: '정제수', pct: 6.0 },
+      { ing: '대두단백(대두)', pct: 3.0, hot: true },
+      { ing: '유청분말(우유)', pct: 2.0, hot: true },
+      { ing: '천일염', pct: 1.0 }
+    ],
+    sodium: { label: 1120, tested: 1380, limit: 20 }
+  };
+
+  function renderAiDoc() {
+    var el = $('#aiDoc'); if (!el) return;
+    el.innerHTML = '<div class="ai-doc-bar">' + ico('file') + esc(AI_DOC.file) +
+      '<span class="mono">' + esc(AI_DOC.meta) + '</span></div>' +
+      '<div class="ai-doc-body"><p class="hd">배합비 (p.3 표 2 · 원재료명 및 함량)</p>' +
+      AI_DOC.ingredients.map(function (r) {
+        return '<div class="ai-doc-row' + (r.hot ? ' hot' : '') + '"><span class="ing">' + esc(r.ing) + '</span><span class="pct">' + r.pct.toFixed(1) + '%</span></div>';
+      }).join('') +
+      '<p class="ai-doc-row" style="border-top:1px dotted var(--line)"><span class="ing" style="color:var(--faint)">나트륨 (시험성적서 2026-11-28)</span><span class="pct">' + fmt(AI_DOC.sodium.tested) + 'mg</span></p>' +
+      '</div>';
+  }
+
+  function aiSodiumGap() {
+    var s = AI_DOC.sodium;
+    return Math.round((s.tested - s.label) / s.label * 1000) / 10;
+  }
+
+  function aiResultsHTML() {
+    var lb = LABELS[AI_CODE];
+    var gap = aiSodiumGap();
+    var items = [
+      {
+        sev: state.aiFixApplied ? 'ok' : 'risk', cat: '알레르기',
+        t: state.aiFixApplied ? '알레르기 “대두” 표기 — 반영 완료' : '알레르기 유발물질 “대두” 표기 누락 위험',
+        d: '배합표 <b>대두단백 3.0%</b> 사용 → 한글표시사항 알레르기 문구는 <b>“' + esc(lb.allergy) + '”</b>뿐입니다.',
+        e: '근거: ' + AI_DOC.file + ' p.3 표2 ↔ 표시사항 알레르기 항목',
+        fix: state.aiFixApplied ? '반영됨 · “대두” 추가' : '표시사항에 반영'
+      },
+      {
+        sev: state.aiFixApplied ? 'ok' : 'risk', cat: '알레르기',
+        t: state.aiFixApplied ? '알레르기 “우유” 표기 — 반영 완료' : '알레르기 유발물질 “우유” 표기 누락 위험',
+        d: '유청분말(유가공품) <b>2.0%</b> 투입 — 복합원재료 유래 우유를 알레르기 문구에 적어야 합니다.',
+        e: '근거: 배합표 p.3 표2 ↔ 식품등의 표시기준 [별표2] 알레르기 유발물질',
+        fix: state.aiFixApplied ? '반영됨 · “우유” 추가' : '표시사항에 반영'
+      },
+      {
+        sev: 'warn', cat: '영양성분',
+        t: '나트륨 표시값 오차 범위 초과 (' + (gap > 0 ? '+' : '') + gap + '%)',
+        d: '표시 <b>' + fmt(AI_DOC.sodium.label) + 'mg</b> ↔ 시험성적서 <b>' + fmt(AI_DOC.sodium.tested) + 'mg</b> — 허용오차 ±' + AI_DOC.sodium.limit + '%를 넘습니다.',
+        e: '근거: 영양성분표 ↔ 시험성적서 2026-11-28 · 표시기준 허용오차 ±20%',
+        fix: ''
+      },
+      {
+        sev: 'ok', cat: '표시 순서',
+        t: '원재료명 표시 순서 적합',
+        d: '함량 내림차순(88 → 6 → 3 → 2 → 1%)이 표시기준과 일치합니다.',
+        e: '근거: 배합표 p.3 표2 ↔ 원재료명 표시',
+        fix: ''
+      }
+    ];
+    var riskN = items.filter(function (x) { return x.sev === 'risk'; }).length;
+    var warnN = items.filter(function (x) { return x.sev === 'warn'; }).length;
+    var okN = items.filter(function (x) { return x.sev === 'ok'; }).length;
+    if (state.aiFixApplied) riskN = 0;
+
+    var badge = $('#aiBadge');
+    if (badge) {
+      badge.textContent = riskN ? '리스크 ' + riskN + (warnN ? ' · 주의 ' + warnN : '') : (warnN ? '주의 ' + warnN + '건' : '검수 통과');
+      badge.className = 'badge ' + (riskN ? 'badge-risk' : warnN ? 'badge-warn' : 'badge-ok');
+    }
+
+    return '<div class="ai-sum">' +
+      '<span>배합표 <span class="v">1</span>건 · 표시사항 <span class="v">3</span>항목 대조</span>' +
+      '<span class="rose">리스크 <span class="v">' + riskN + '</span></span>' +
+      '<span class="amber">주의 <span class="v">' + warnN + '</span></span>' +
+      '<span class="teal">통과 <span class="v">' + okN + '</span></span>' +
+      '</div>' +
+      items.map(function (it, i) {
+        return '<div class="ai-item ' + it.sev + '"><div class="ai-item-top"><p class="ai-item-t"><span class="cat">' + it.cat + '</span><br>' + it.t + '</p></div>' +
+          '<p class="ai-item-d">' + it.d + '</p><p class="ai-item-e">' + it.e + '</p>' +
+          (it.fix ? (state.aiFixApplied && i < 2
+            ? '<span class="ai-done">' + ico('check') + it.fix + '</span>'
+            : '<button class="ai-fix" type="button" data-ai-fix="1">' + ico('check') + it.fix + '</button>') : '') +
+          '</div>';
+      }).join('');
+  }
+
+  function renderAiIdle() {
+    var el = $('#aiResults'); if (!el) return;
+    el.innerHTML = '<div class="ai-idle"><b>아직 판독한 스펙서가 없습니다.</b><br>' +
+      '왼쪽 <b>샘플 배합표로 판독</b>을 누르면 알레르기 누락·나트륨 오차를 실제로 찾아 보여 줍니다.<br>' +
+      '<span style="font-size:10px">이카운트·사방넷에는 없는 검수 — 표시사항 리콜 리스크를 출고 전에 줄입니다.</span></div>';
+    var badge = $('#aiBadge');
+    if (badge) { badge.textContent = '대기'; badge.className = 'badge'; }
+  }
+
+  function runAiScan() {
+    var el = $('#aiResults'); if (!el) return;
+    var badge = $('#aiBadge'), drop = $('#aiDrop');
+    if (badge) { badge.textContent = '판독 중…'; badge.className = 'badge badge-warn'; }
+    if (drop) drop.classList.add('is-work');
+    el.innerHTML = '<div class="ai-skel"><i></i><i></i><i></i></div>' +
+      '<p class="form-hint" id="aiStep">배합표 표 구조 인식 · 원재료명 추출 중…</p>';
+    var steps = ['알레르기 유발물질 대조 중…', '영양성분 표시값 오차 계산 중…'];
+    var i = 0;
+    var tick = function () {
+      var st = $('#aiStep');
+      if (i < steps.length) {
+        if (st) st.textContent = steps[i];
+        i++;
+        setTimeout(tick, 380);
+        return;
+      }
+      if (drop) drop.classList.remove('is-work');
+      el.innerHTML = aiResultsHTML();
+      toast('배합표 판독 완료 — 리스크 ' + (state.aiFixApplied ? 0 : 2) + '건 · 주의 1건');
+    };
+    setTimeout(tick, 420);
+  }
+
+  function applyAiFix() {
+    if (state.aiFixApplied) return;
+    var lb = LABELS[AI_CODE];
+    lb.allergy = '닭고기, 대두, 우유 함유';
+    lb.materials = '닭가슴살(국산) 88%, 정제수, 대두단백(대두), 유청분말(우유), 천일염';
+    state.aiFixApplied = true;
+    var idx = LM_PICK.indexOf(AI_CODE);
+    if (idx >= 0) state.lmIdx = idx;
+    var el = $('#aiResults');
+    if (el) el.innerHTML = aiResultsHTML();
+    renderLabelModule();
+    renderDash();
+    toast('한글표시사항에 “대두·우유” 알레르기 문구를 반영했습니다');
+  }
+
   /* ---------- 19. LOT 추가 ---------- */
   function lotFormMessage(text, ok) {
     var el = $('#lotMsg'); if (!el) return;
@@ -1092,6 +1506,20 @@
         toast('LOT를 삭제했습니다');
         return;
       }
+      var tt = t.closest ? t.closest('[data-ttang]') : null;
+      if (tt) { openTtang(tt.getAttribute('data-ttang')); return; }
+      var jump = t.closest ? t.closest('[data-jump]') : null;
+      if (jump) {
+        var target = document.getElementById(jump.getAttribute('data-jump'));
+        if (target) {
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          target.classList.remove('is-flash');
+          setTimeout(function () { target.classList.add('is-flash'); }, 30);
+        }
+        return;
+      }
+      var fix = t.closest ? t.closest('[data-ai-fix]') : null;
+      if (fix) { applyAiFix(); return; }
     });
 
     var pick = $('#pickFile'), fi = $('#fileInput');
@@ -1127,6 +1555,40 @@
       toast('피킹 리스트 CSV를 내려받았습니다');
     });
 
+    var erpGo = function () {
+      if (!state.groups.length) { toast('먼저 발주서를 불러와 주세요'); return; }
+      download(erpFileName(), erpCSV(), 'text/csv;charset=utf-8');
+      toast('이카운트 판매일괄등록 ' + ERP_HEADER.length + '컬럼 · ' + (erpRows().length - 1) + '행을 내려받았습니다');
+    };
+    ['btnErpCsv', 'btnErpCsv2', 'btnErpExcel'].forEach(function (bid) {
+      var b = document.getElementById(bid);
+      if (b) b.addEventListener('click', erpGo);
+    });
+
+    var aiDemo = $('#aiDemo'), aiFile = $('#aiFile'), aiShot = $('#aiShot'), aiDrop = $('#aiDrop');
+    if (aiDemo) aiDemo.addEventListener('click', runAiScan);
+    if (aiFile) aiFile.addEventListener('click', runAiScan);
+    if (aiShot) aiShot.addEventListener('click', runAiScan);
+    if (aiDrop) {
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        aiDrop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); aiDrop.classList.add('is-work'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        aiDrop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); aiDrop.classList.remove('is-work'); });
+      });
+      aiDrop.addEventListener('drop', function (e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f) return;
+        toast(f.name + ' 판독을 시작합니다 (데모: 샘플 배합표)');
+        runAiScan();
+      });
+    }
+
+    var ttClose = $('#ttangClose'), ttOk = $('#ttangConfirm'), ttModal = $('#ttangModal');
+    if (ttClose) ttClose.addEventListener('click', closeTtang);
+    if (ttOk) ttOk.addEventListener('click', confirmTtang);
+    if (ttModal) ttModal.addEventListener('click', function (e) { if (e.target === ttModal) closeTtang(); });
+
     var btnPrint = $('#btnPrint');
     if (btnPrint) btnPrint.addEventListener('click', openPrint);
     var modalClose = $('#modalClose');
@@ -1136,7 +1598,9 @@
     var modal = $('#printModal');
     if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closePrint(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closePrint();
+      if (e.key !== 'Escape') return;
+      if (modal && modal.classList.contains('open')) closePrint();
+      if (ttModal && ttModal.classList.contains('open')) closeTtang();
     });
 
     var lp = $('#labelPick');
@@ -1211,6 +1675,8 @@
     renderSkuGrid();
     renderMarginSummary();
     renderLabelModule();
+    renderAiDoc();
+    renderAiIdle();
     renderDash();
     bind();
     switchView('dash');

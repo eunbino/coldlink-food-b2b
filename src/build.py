@@ -10,8 +10,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>콜드링크 · 식품 B2B 납품 운영 OS</title>
-<meta name="description" content="쿠팡 로켓프레시·마켓컬리 식품 B2B 납품사를 위한 발주서 변환·소비기한 회송 방어·채널별 실질 마진 정산 SaaS 프로토타입.">
+<title>콜드링크 · 이카운트 위에 얹는 식품 B2B AI 브릿지</title>
+<meta name="description" content="이카운트·사방넷 교체 없이 었는 쿠팡·마켓컬리 발주서 변환·소비기한 회송 방어·아침 카톡 보고·식약처 표시사항 AI 검수 브릿지 프로토타입.">
 <meta name="theme-color" content="#0A1A2A">
 <meta name="color-scheme" content="light dark">
 <style>
