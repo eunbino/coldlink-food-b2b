@@ -1,6 +1,5 @@
 # ColdLink — food B2B orders and outbound
 
-[Korean](README.ko.md)
 
 Live demo: <https://eunbino.github.io/coldlink-food-b2b/> — one HTML file that
 runs in the browser with no install or login.
