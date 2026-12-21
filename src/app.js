@@ -544,9 +544,9 @@
     if (!o) { el.innerHTML = '<span class="chip">발주서 없음</span>'; return; }
     var centers = state.groups.length;
     var chName = SAMPLE_DEF[o.channel].label;
-    el.innerHTML = '<span class="chip ' + (o.channel === 'coupang' ? 'chip-risk' : 'chip-cold') + '">' + chName + '</span>' +
+    el.innerHTML = '<span class="chip">' + chName + '</span>' +
       '<span><b>' + o.lines.length + '행</b> · ' + centers + '개 센터</span>' +
-      '<span class="mono" style="color:var(--faint);font-size:10px">' + esc(o.fileName) + '</span>';
+      '<span class="mono">' + esc(o.fileName) + '</span>';
   }
 
   function renderMapping() {
@@ -579,7 +579,7 @@
 
   function tempChip(t) {
     var cls = t === '냉장' || t === '냉동' ? 'chip-cold' : (t === '상온' ? 'chip-warn' : '');
-    return '<span class="chip ' + cls + '" style="padding:1px 6px;font-size:9.5px">' + esc(t || '—') + '</span>';
+    return '<span class="chip ' + cls + '">' + esc(t || '—') + '</span>';
   }
 
   function renderPicking() {
@@ -619,7 +619,7 @@
       if (h % 2 === 0) out += '<rect x="' + x + '" y="0" width="' + w + '" height="30"/>';
       x += w + (h % 4 === 0 ? 2 : 1);
     }
-    return '<svg viewBox="0 0 ' + x + ' 30" preserveAspectRatio="none" aria-hidden="true" style="fill:#0C1A24">' + out + '</svg>';
+    return '<svg viewBox="0 0 ' + x + ' 30" preserveAspectRatio="none" aria-hidden="true" style="fill:#191F28">' + out + '</svg>';
   }
 
   function earliestLot(code) {
@@ -854,19 +854,19 @@
     var kp = $('#dashKpis');
     if (kp) {
       kp.innerHTML =
-        '<article class="kpi" style="--bar:#0A1A2A"><div class="kpi-top"><span class="kpi-label">총 발주 박스</span><span class="kpi-ico">' + ico('box') + '</span></div>' +
+        '<article class="kpi"><div class="kpi-top"><span class="kpi-label">총 발주 박스</span></div>' +
         '<p class="kpi-value">' + boxes + '<span class="unit">박스</span></p>' +
         '<p class="kpi-foot"><span class="delta">' + lines + '개 라인</span>' + fmt(pieces) + '개 낱개</p></article>' +
 
-        '<article class="kpi" style="--bar:#0E9B7E"><div class="kpi-top"><span class="kpi-label">납품 예정액</span><span class="kpi-ico">' + ico('won') + '</span></div>' +
+        '<article class="kpi"><div class="kpi-top"><span class="kpi-label">납품 예정액</span></div>' +
         '<p class="kpi-value"><span class="pre">₩</span>' + fmt(amount) + '</p>' +
         '<p class="kpi-foot">이번 주 확정 발주 기준</p></article>' +
 
-        '<article class="kpi ' + (riskCount ? 'is-risk' : '') + '" style="--bar:#D62C52"><div class="kpi-top"><span class="kpi-label">회송 위험 LOT</span><span class="kpi-ico">' + ico('alert') + '</span></div>' +
+        '<article class="kpi ' + (riskCount ? 'is-risk' : '') + '"><div class="kpi-top"><span class="kpi-label">회송 위험 LOT</span></div>' +
         '<p class="kpi-value">' + riskCount + '<span class="unit">건</span></p>' +
         '<p class="kpi-foot">쿠팡 ' + couFail + ' · 컬리 ' + kurFail + (warnCount ? ' · 임박 ' + warnCount : '') + '</p></article>' +
 
-        '<article class="kpi" style="--bar:#0B7A63"><div class="kpi-top"><span class="kpi-label">이번 달 평균 순마진율</span><span class="kpi-ico">' + ico('chart') + '</span></div>' +
+        '<article class="kpi"><div class="kpi-top"><span class="kpi-label">이번 달 평균 순마진율</span></div>' +
         '<p class="kpi-value">' + fx1(st.avg) + '<span class="unit">%</span></p>' +
         '<p class="kpi-foot"><span class="delta ' + (st.avg >= 13.1 ? 'up' : 'down') + '">' + (st.avg >= 13.1 ? '▲' : '▼') + ' ' + fx1(Math.abs(st.avg - 13.1)) + '%p</span>지난달 대비 · 저마진 ' + (st.low + st.neg) + ' SKU</p></article>';
     }
@@ -964,7 +964,7 @@
       '<div class="fl-allergy">알레르기 유발물질: ' + esc(l.allergy) + '</div>' +
       '<div class="fl-row" style="margin-top:4px"><span class="k">보관방법</span><span class="v">' + esc(l.keep) + '</span></div>' +
       '<div class="fl-row"><span class="k">소비기한</span><span class="v">' + esc(l.expiry) + '</span></div>' +
-      '<div class="fl-foot">영업소: 한우물푸드 · 경기도 평택시 · 053-000-0000<br>부정·불량식품 신고: 국번없이 1399</div>' +
+      '<div class="fl-foot">영업소: 한우물푸드 · 경기도 평택시<br>부정·불량식품 신고: 국번없이 1399</div>' +
       '</div>';
   }
 
@@ -1030,7 +1030,7 @@
       return '<div class="ch-row">' +
         '<span class="ch-name">' + label + ' <span class="th">기준 ' + c.th + '%</span></span>' +
         '<span class="ch-verdict ' + c.status + '">' + statusText + '</span>' +
-        '<span class="ch-bar"><span class="fill ' + fillCls + '" style="width:' + m.rate.toFixed(1) + '%;background:' + (c.status === 'risk' ? '#D62C52' : c.status === 'warn' ? '#C07A08' : '#0E9B7E') + '"></span>' +
+        '<span class="ch-bar"><span class="fill ' + fillCls + '" style="width:' + m.rate.toFixed(1) + '%;background:' + (c.status === 'risk' ? '#B42318' : c.status === 'warn' ? '#8A5300' : '#166534') + '"></span>' +
         '<span class="tick" style="left:' + c.th + '%"></span></span>' +
         '</div>';
     }).join('');
@@ -1093,7 +1093,7 @@
       '<div class="remain"><p class="remain-num ' + m.worst + '">' + Math.round(m.rate) + '<span class="p">%</span></p>' +
       '<div class="remain-side">입고일 기준 잔여<b>' + m.left + '일 / ' + m.total + '일</b></div></div>' +
       '<div class="gauge"><div class="bar"><span class="fill ' + (m.worst === 'risk' ? 'risk' : m.worst === 'warn' ? 'warn' : '') + '" style="width:' + m.rate.toFixed(1) + '%"></span>' +
-      '<span class="tick" style="left:50%" title="쿠팡 50%"></span><span class="tick" style="left:' + m.chans[1].th + '%;background:#5F0080" title="컬리 ' + m.chans[1].th + '%"></span></div>' +
+      '<span class="tick" style="left:50%" title="쿠팡 50%"></span><span class="tick" style="left:' + m.chans[1].th + '%" title="컬리 ' + m.chans[1].th + '%"></span></div>' +
       '<div class="scale"><span>0%</span><span>쿠팡 50 · 컬리 ' + m.chans[1].th + '%</span><span>100%</span></div></div>' +
       '<div class="ch">' + chRows + '</div>' + verdict + altBlock + ttState + '</article>';
   }
@@ -1188,7 +1188,7 @@
     var html = '';
     gs.forEach(function (g) {
       var rows = g.lines.map(function (l, i) {
-        return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.name) + '<br><span style="color:#5C7080;font-size:9.5px">' + l.code + ' · ' + l.temp + '</span></td>' +
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(l.name) + '<br><span style="color:#6B7684;font-size:10.5px">' + l.code + ' · ' + l.temp + '</span></td>' +
           '<td class="r">' + fmt(l.qty) + '</td><td class="r">' + (l.sku ? l.boxes + '박스' + (l.loose ? '+' + l.loose : '') : '확인 필요') + '</td>' +
           '<td class="r">' + (l.sku ? l.pallets : '—') + '</td><td class="r">' + (l.sku ? fmt(l.amount) : '—') + '</td></tr>';
       }).join('');
@@ -1196,9 +1196,9 @@
         '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">' +
         '<div><h2>공장 피킹 리스트 · ' + esc(g.center) + '센터</h2>' +
         '<p class="sheet-sub">한우물푸드 · 출고일 ' + day + ' · ' + g.time + ' 상차 · 발주 ' + esc(SAMPLE_DEF[state.channel].label) + '</p></div>' +
-        '<p style="font-size:10px;color:#5C7080;font-weight:700">' + fmt(g.totalQty) + '개 / ' + g.totalBoxes + '박스 / ' + g.pallets + '파렛트</p></div>' +
+        '<p style="font-size:11px;color:#4E5968;font-weight:600">' + fmt(g.totalQty) + '개 / ' + g.totalBoxes + '박스 / ' + g.pallets + '파렛트</p></div>' +
         '<table class="sheet-table"><thead><tr><th>#</th><th>상품</th><th class="r">수량(개)</th><th class="r">박스</th><th class="r">파렛트</th><th class="r">납품액</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-        '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:9.5px;color:#5C7080"><span>피킹 담당 ________</span><span>출고 확인 ________</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:10.5px;color:#6B7684"><span>피킹 담당 ________</span><span>출고 확인 ________</span></div>' +
         '</div>';
     });
     var flat = state.flat.slice(0, 4);
@@ -1385,9 +1385,9 @@
 
   function renderAiIdle() {
     var el = $('#aiResults'); if (!el) return;
-    el.innerHTML = '<div class="ai-idle"><b>아직 판독한 스펙서가 없습니다.</b><br>' +
-      '왼쪽 <b>샘플 배합표로 판독</b>을 누르면 알레르기 누락·나트륨 오차를 실제로 찾아 보여 줍니다.<br>' +
-      '<span style="font-size:10px">이카운트·사방넷에는 없는 검수 — 표시사항 리콜 리스크를 출고 전에 줄입니다.</span></div>';
+    el.innerHTML = '<div class="ai-idle"><b>아직 판독한 배합표가 없습니다.</b><br>' +
+      '왼쪽 <b>샘플 배합표로 판독</b>을 누르면 알레르기 누락·나트륨 오차를 찾아 보여 줍니다.<br>' +
+      '<span style="font-size:11.5px">배합표와 표시사항을 대조해 출고 전에 표기 오류를 확인합니다.</span></div>';
     var badge = $('#aiBadge');
     if (badge) { badge.textContent = '대기'; badge.className = 'badge'; }
   }
