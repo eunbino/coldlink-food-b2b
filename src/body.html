@@ -1,524 +1,179 @@
-<!-- 아이콘 스프라이트 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
-      <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
-    </symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="3.6" cy="18" r="1.1"/>
-    </symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/>
-    </symbol>
-    <symbol id="i-won" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="8.6"/><path d="M7.4 8.4 9.6 15.6 12 9.6l2.4 6 2.2-7.2M8.2 11.4h7.6M8.2 13.2h7.6"/>
-    </symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 9a6 6 0 1 0-12 0c0 4.2-1.4 5.4-1.9 6.2h15.8C19.4 14.4 18 13.2 18 9Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/>
-    </symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4 15.5v2.6A2 2 0 0 0 6 20h12a2 2 0 0 0 2-1.9v-2.6"/>
-    </symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 4v11.5M7.5 11 12 15.5 16.5 11"/><path d="M4 16v2.1A2 2 0 0 0 6 20h12a2 2 0 0 0 2-1.9V16"/>
-    </symbol>
-    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="7.5" rx="1.8"/><path d="M7 14h10v6H7z"/>
-    </symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 4.2 20.4 19H3.6L12 4.2Z"/><path d="M12 9.6v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3.6 7.6 12 3.4l8.4 4.2v8.8L12 20.6l-8.4-4.2V7.6Z"/><path d="m3.6 7.6 8.4 4.2 8.4-4.2M12 11.8v8.8"/>
-    </symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6M9.2 4.6 12 7.4l2.8-2.8M9.2 19.4 12 16.6l2.8 2.8"/>
-    </symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5 18.8 12 13 17.5"/></symbol>
-    <symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 13.6V5.4a2 2 0 1 1 4 0v8.2a4.3 4.3 0 1 1-4 0Z"/><path d="M12 9.6v5.2"/>
-    </symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 20h16M7 20v-6M12 20V7M17 20v-9"/>
-    </symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12.6 3.6H20v7.4l-8.6 8.6a1.8 1.8 0 0 1-2.5 0l-4.9-4.9a1.8 1.8 0 0 1 0-2.5l8.6-8.6Z"/><circle cx="16.4" cy="7.6" r="1.2"/>
-    </symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-bridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 3.2v4.6M15 3.2v4.6"/><path d="M6 7.8h12v3.4a6 6 0 0 1-12 0V7.8Z"/><path d="M12 17.2v3.6"/>
-    </symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.4c0 3.9-4 7.1-9 7.1-1 0-2-.12-2.9-.36L4.2 20l1.15-3.2C3.86 15.5 3 13.55 3 11.4 3 7.5 7 4.3 12 4.3s9 3.2 9 7.1Z"/>
-    </symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3.2 19.4 6v6.2c0 4-3 7.4-7.4 8.6-4.4-1.2-7.4-4.6-7.4-8.6V6L12 3.2Z"/><path d="m8.9 12.1 2.2 2.3 4.2-4.6"/>
-    </symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M14 3.6H7.2a1.6 1.6 0 0 0-1.6 1.6v13.6a1.6 1.6 0 0 0 1.6 1.6h9.6a1.6 1.6 0 0 0 1.6-1.6V8l-4.4-4.4Z"/><path d="M14 3.6V8h4.4"/>
-    </symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 8.6V6a2 2 0 0 1 2-2h2.6M20 8.6V6a2 2 0 0 0-2-2h-2.6M4 15.4V18a2 2 0 0 0 2 2h2.6M20 15.4V18a2 2 0 0 1-2 2h-2.6"/><path d="M4 12h16"/>
-    </symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 8.4h2.6l1.3-2h8.2l1.3 2H20a1.6 1.6 0 0 1 1.6 1.6v8A1.6 1.6 0 0 1 20 19.6H4A1.6 1.6 0 0 1 2.4 18v-8A1.6 1.6 0 0 1 4 8.4Z"/><circle cx="12" cy="13.6" r="3.2"/>
-    </symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4.4 9.6h9.2a5.4 5.4 0 1 1 0 10.8H8"/><path d="M8.2 5 4 9.6l4.2 4.4"/>
-    </symbol>
-  </defs>
-</svg>
-
 <div class="app">
-  <!-- ================= 상단 헤더 ================= -->
-  <header class="site-head">
-    <div class="head-in">
-      <button class="brand" type="button" data-go="dash" aria-label="콜드링크 대시보드">
-        <span class="brandmark" aria-hidden="true"><svg class="ico"><use href="#i-snow"/></svg></span>
-        <span class="brandname">콜드링크</span>
-        <span class="branden">ColdLink</span>
-      </button>
-      <span class="head-div" aria-hidden="true"></span>
-      <div class="tenant">
-        <span class="tenant-name">한우물푸드</span>
-        <span class="tenant-sub">간편식 제조 · 평택</span>
-      </div>
-      <div class="head-right">
-        <span class="head-sync"><span class="dot"></span>발주서 07:20 수집</span>
-        <span class="head-tag">데모 데이터</span>
-        <span class="head-date" id="tbDate">12.21 (월)</span>
-        <button class="iconbtn" type="button" data-go="shelf" aria-label="회송 위험 알림 보기">
-          <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
-          <span class="dot" id="bellDot"></span>
-        </button>
+  <header class="top">
+    <div class="top-in">
+      <button class="brand" type="button" data-go="orders">콜드링크</button>
+      <nav class="tabs" aria-label="화면 전환">
+        <button class="tab is-active" type="button" data-go="orders">발주·출고</button>
+        <button class="tab" type="button" data-go="shelf">소비기한</button>
+        <button class="tab" type="button" data-go="margin">마진·표시사항</button>
+      </nav>
+      <div class="top-action">
+        <button class="btn btn-primary" type="button" id="btnLoad">발주서 불러오기</button>
+        <input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
       </div>
     </div>
   </header>
 
-  <!-- ================= 화면 탭 ================= -->
-  <div class="nav-bar">
-    <div class="nav-in">
-      <nav class="tabs" aria-label="화면 전환">
-        <button class="tab is-active" type="button" data-go="dash">대시보드</button>
-        <button class="tab" type="button" data-go="orders">발주·피킹</button>
-        <button class="tab" type="button" data-go="shelf">소비기한</button>
-        <button class="tab" type="button" data-go="margin">마진·정산</button>
-      </nav>
-      <span class="nav-crumb" id="crumb">오늘의 대시보드</span>
-    </div>
-  </div>
-
-  <!-- ================= ERP 브릿지 안내 ================= -->
-  <div class="bridge-bar">
-    <div class="bridge-in">
-      <span class="bb-label">ERP 브릿지</span>
-      <p class="bb-copy">
-        <b>이카운트·사방넷은 그대로, 앞단에 얹는 발주·소비기한 브릿지</b>
-        <span>ERP 전환·이관 비용 없음 · 기존 전표·재고 흐름 그대로</span>
+  <main class="main">
+    <!-- ================= 발주·출고 ================= -->
+    <section class="view is-active" id="view-orders" aria-label="발주·출고">
+      <div class="toolbar">
+        <div class="stats" id="orderStats"></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="btnErp">이카운트 CSV 받기</button>
+          <button class="btn" type="button" id="btnPick">피킹 리스트</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl orders-table">
+          <thead>
+            <tr>
+              <th>센터</th>
+              <th>품목</th>
+              <th>LOT</th>
+              <th class="r">수량</th>
+              <th class="r">납품액</th>
+              <th>소비기한</th>
+            </tr>
+          </thead>
+          <tbody id="orderBody"></tbody>
+        </table>
+      </div>
+      <p class="sample-line">
+        샘플 발주서
+        <button class="btn-link" type="button" data-sample="coupang">쿠팡 로켓프레시</button>
+        <button class="btn-link" type="button" data-sample="kurly">마켓컬리</button>
       </p>
-    </div>
-  </div>
-
-  <main class="wrap">
-    <!-- ============================================================
-         VIEW 1 · 오늘의 납품 대시보드
-         ============================================================ -->
-    <section class="view is-active" id="view-dash" aria-labelledby="h-dash">
-      <div class="viewhead">
-        <div class="vh-main">
-          <p class="eyebrow">오늘의 운영 · <span id="dashDate">12월 21일 (월)</span></p>
-          <h1 class="page" id="h-dash">오늘의 납품 대시보드</h1>
-          <p class="sub" id="dashSub">발주서 · 소비기한 · 정산을 한 화면에서 확인합니다.</p>
-        </div>
-        <div class="viewhead-actions">
-          <span class="sync-note"><span class="dot"></span><span id="dashSync">07:20 동기화</span></span>
-          <button class="btn btn-primary" type="button" data-go="orders">
-            <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>발주서 불러오기
-          </button>
-        </div>
-      </div>
-
-      <div class="kpis" id="dashKpis"></div>
-
-      <div class="grid-2">
-        <div class="col-main">
-          <section class="card kakao-card">
-            <div class="card-head">
-              <h2>아침 07:00 카톡 보고 미리보기 <span class="badge badge-ok">매일 발송</span></h2>
-              <span class="hint">로그인 없이 담당자·사장님 카톡으로</span>
-            </div>
-            <div class="kk-chat">
-              <div class="kk-head">
-                <span class="kk-av">콜</span>
-                <span class="kk-who">
-                  <span class="kk-name">콜드링크 운영 알림</span>
-                  <span class="kk-sub">카카오톡 채널 · 알림톡</span>
-                </span>
-                <span class="kk-time" id="kkTime">07:00</span>
-              </div>
-              <div class="kk-body" id="kakaoBody"></div>
-              <p class="kk-read">읽음 <span id="kkReaders">3</span> · 평택 물류담당 · 대표님</p>
-            </div>
-            <div class="kk-actions">
-              <button class="btn btn-primary btn-sm" type="button" id="btnErpExcel">
-                <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>이카운트 엑셀 받기
-              </button>
-              <button class="btn btn-line btn-sm" type="button" data-go="orders">발주·피킹 보기</button>
-              <span class="kk-hint">이카운트 [판매 → 판매일괄등록] 양식 그대로</span>
-            </div>
-          </section>
-
-          <section class="card alert-card">
-            <div class="card-head">
-              <h2>긴급 알림 <span class="badge badge-risk" id="alertBadge">0건</span></h2>
-              <span class="hint">입고 기준 미달 LOT · 자동 판정</span>
-            </div>
-            <div class="alert-list" id="alertList"></div>
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <h2>센터별 출고 현황</h2>
-              <span class="hint" id="centerHint">4개 센터 · 12개 라인</span>
-            </div>
-            <div id="centerList"></div>
-          </section>
-        </div>
-
-        <aside class="col-side">
-          <section class="card">
-            <div class="card-head">
-              <h2>창고 온도</h2>
-              <span class="badge badge-ok">정상</span>
-            </div>
-            <div class="temp-grid">
-              <div class="temp">
-                <p class="temp-label">냉장</p>
-                <p class="temp-value">3.8<span>℃</span></p>
-                <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,12 9,10 18,13 27,9 36,11 45,8 54,10 60,9" fill="none" stroke="#166534" stroke-width="1.4" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="temp">
-                <p class="temp-label">냉동</p>
-                <p class="temp-value">-19.2<span>℃</span></p>
-                <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,11 9,13 18,10 27,12 36,10 45,12 54,11 60,12" fill="none" stroke="#6B7684" stroke-width="1.4" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="temp">
-                <p class="temp-label">상온</p>
-                <p class="temp-value">21.4<span>℃</span></p>
-                <svg class="spark" viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,12 9,11 18,12 27,10 36,11 45,10 54,11 60,10" fill="none" stroke="#8B95A1" stroke-width="1.4" stroke-linecap="round"/>
-                </svg>
-              </div>
-            </div>
-            <p class="temp-note"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block"></span>10분 전 수집 · 3개 구역 모두 허용 범위</p>
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <h2>이번 달 회송 방어</h2>
-              <span class="hint">9월 – 12월</span>
-            </div>
-            <div class="defense">
-              <p class="defense-num">3,180,000<span class="unit">원</span></p>
-              <p class="defense-copy">출고 전 <b>8 LOT</b>를<br>땡처리·자사몰로 전환</p>
-            </div>
-            <div class="bars" aria-hidden="true">
-              <i style="height:34%"></i><i style="height:52%"></i><i style="height:41%"></i><i class="on" style="height:88%"></i>
-            </div>
-            <div class="bars-x" aria-hidden="true"><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div>
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <h2>표시사항 점검</h2>
-              <span class="badge badge-ok" id="lmBadge">3 / 5 완료</span>
-            </div>
-            <div id="dashLabelList"></div>
-            <button class="btn btn-line btn-sm btn-block" type="button" data-go="margin" style="margin-top:12px">표시사항·법규 검수 보기</button>
-          </section>
-        </aside>
-      </div>
     </section>
 
-    <!-- ============================================================
-         VIEW 2 · 발주서 변환 & 센터별 피킹
-         ============================================================ -->
-    <section class="view" id="view-orders" aria-labelledby="h-orders">
-      <div class="viewhead">
-        <div class="vh-main">
-          <p class="eyebrow">발주 · 이카운트 브릿지</p>
-          <h1 class="page" id="h-orders">발주서 변환 &amp; 센터별 피킹</h1>
-          <p class="sub">쿠팡 로켓프레시·마켓컬리 발주서를 올리면 <b>센터·SKU별 피킹 리스트</b>, <b>박스 라벨</b>, <b>이카운트 판매일괄등록 파일</b>로 변환합니다.</p>
-        </div>
-        <div class="viewhead-actions">
-          <span class="badge">CSV 컬럼 자동 매핑</span>
+    <!-- ================= 소비기한 ================= -->
+    <section class="view" id="view-shelf" aria-label="소비기한">
+      <div class="toolbar">
+        <div class="stats" id="shelfStats"></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="btnAddLot">LOT 추가</button>
         </div>
       </div>
-
-      <section class="card source-card">
-        <div class="source-head">
-          <div class="seg" id="channelSeg" role="group" aria-label="발주서 채널">
-            <button class="seg-btn coupang is-on" type="button" data-sample="coupang">쿠팡 로켓프레시</button>
-            <button class="seg-btn kurly" type="button" data-sample="kurly">마켓컬리</button>
-          </div>
-          <div class="source-meta" id="sourceMeta"></div>
-        </div>
-
-        <div class="drop" id="drop">
-          <p><b>발주서 CSV를 끌어다 놓으세요</b></p>
-          <p class="hint">또는 파일을 선택하면 쿠팡·컬리 양식을 자동으로 인식합니다</p>
-          <div class="drop-actions">
-            <button class="btn btn-primary" type="button" id="pickFile">
-              <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>CSV 파일 선택
-            </button>
-            <button class="btn btn-line" type="button" data-dl="coupang">쿠팡 샘플 CSV</button>
-            <button class="btn btn-line" type="button" data-dl="kurly">컬리 샘플 CSV</button>
-          </div>
-          <input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
-        </div>
-        <div class="mapping" id="mapping"></div>
-      </section>
-
-      <div class="mini-kpis" id="orderKpis"></div>
-
-      <section class="card">
-        <div class="card-head">
-          <h2>공장 피킹 리스트</h2>
-          <div class="card-actions">
-            <button class="btn btn-line btn-sm" type="button" id="btnPickCsv">
-              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>피킹 CSV
-            </button>
-            <button class="btn btn-primary btn-sm" type="button" id="btnErpCsv">
-              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>이카운트 업로드용 CSV
-            </button>
-            <button class="btn btn-line btn-sm" type="button" id="btnPrint">
-              <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>인쇄 뷰
-            </button>
-          </div>
-        </div>
-        <div id="pickingBody"></div>
-      </section>
-
-      <section class="card erp-card">
-        <div class="card-head">
-          <h2>이카운트 ERP 업로드 미리보기 <span class="badge badge-ok" id="erpBadge">변환 완료</span></h2>
-          <div class="card-actions">
-            <span class="hint" id="erpRowHint">8컬럼</span>
-            <button class="btn btn-line btn-sm" type="button" id="btnErpCsv2">
-              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>CSV 내려받기
-            </button>
-          </div>
-        </div>
-        <div class="erp-flow" id="erpFlow"></div>
-        <div class="erp-table-wrap">
-          <table class="erp-table" id="erpTable"></table>
-        </div>
-        <p class="form-hint" id="erpNote" style="margin-top:10px">이카운트 [판매 → 판매일괄등록] 8컬럼 양식으로 변환합니다. 거래처·품목 코드는 ERP 마스터 코드로 치환해 업로드하세요.</p>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2>박스 · 파렛트 라벨 미리보기</h2>
-          <span class="hint" id="labelHint"></span>
-        </div>
-        <div class="label-pick">
-          <select class="select" id="labelPick" aria-label="라벨 미리보기 대상"></select>
-        </div>
-        <div class="label-stage" id="labelStage"></div>
-      </section>
+      <div class="table-wrap">
+        <table class="tbl shelf-table">
+          <thead>
+            <tr>
+              <th>LOT</th>
+              <th>상품</th>
+              <th>입고일</th>
+              <th>소비기한</th>
+              <th class="r">잔여</th>
+              <th>쿠팡 50%</th>
+              <th>컬리 60/70%</th>
+              <th>상태</th>
+              <th>대체 LOT</th>
+            </tr>
+          </thead>
+          <tbody id="lotBody"></tbody>
+        </table>
+      </div>
+      <p class="note">잔여율 = (소비기한 − 입고일) ÷ 총 소비기한. 컬리 입고 기준은 냉장 60%, 냉동·상온 70%입니다.</p>
     </section>
 
-    <!-- ============================================================
-         VIEW 3 · 소비기한 컷오프
-         ============================================================ -->
-    <section class="view" id="view-shelf" aria-labelledby="h-shelf">
-      <div class="viewhead">
-        <div class="vh-main">
-          <p class="eyebrow">소비기한 · 회송 방어</p>
-          <h1 class="page" id="h-shelf">소비기한 컷오프 &amp; 회송 방어</h1>
-          <p class="sub">입고일 기준 잔여 소비기한을 쿠팡·컬리 입고 기준과 비교해 <b>출고 가능 / 출고 임박 / 회송 위험</b>을 판정합니다.</p>
+    <!-- ================= 마진·표시사항 ================= -->
+    <section class="view" id="view-margin" aria-label="마진·표시사항">
+      <div class="margin-grid">
+        <div>
+          <h2 class="sec-title">SKU별 마진</h2>
+          <p class="plain-sum" id="marginSummary"></p>
+          <div class="table-wrap">
+            <table class="tbl margin-table">
+              <thead>
+                <tr>
+                  <th>품목</th>
+                  <th class="r">납품단가</th>
+                  <th class="r">원가</th>
+                  <th class="r">물류비</th>
+                  <th class="r">장려금 %</th>
+                  <th class="r">쿠폰 %</th>
+                  <th class="r">폐기 %</th>
+                  <th class="r">공헌이익</th>
+                  <th class="r">마진율</th>
+                </tr>
+              </thead>
+              <tbody id="marginBody"></tbody>
+            </table>
+          </div>
+          <p class="note">공헌이익 = 납품단가 − 원가 − 물류비 − (장려금 + 쿠폰 + 폐기)% × 단가</p>
         </div>
-        <div class="viewhead-actions">
-          <span class="badge">기준 자동 비교</span>
+
+        <div>
+          <h2 class="sec-title">한글표시사항</h2>
+          <select class="select" id="lmPick" aria-label="표시사항 상품"></select>
+          <div class="label-box" id="lmPreview"></div>
+          <h2 class="sec-title gap">원재료·표시 확인</h2>
+          <ul class="checks" id="lmChecks"></ul>
         </div>
       </div>
-
-      <div class="criteria">
-        <div class="crit-group">
-          <span class="crit-label">입고 기준</span>
-          <span class="crit">쿠팡 <b>50%</b></span>
-          <span class="crit">컬리 냉장 <b>60%</b></span>
-          <span class="crit">컬리 냉동·상온 <b>70%</b></span>
-        </div>
-        <div class="crit-group">
-          <span class="crit-label">기준일</span>
-          <span class="crit" id="critDate">오늘</span>
-          <span class="crit-note">잔여율 = (소비기한 − 입고일) ÷ 총 소비기한</span>
-        </div>
-      </div>
-
-      <div class="summary-strip" id="shelfSummary"></div>
-      <div class="lot-grid" id="lotGrid"></div>
-
-      <section class="card" style="margin-top:16px">
-        <div class="card-head">
-          <h2>새 LOT 등록</h2>
-          <span class="hint">등록 즉시 쿠팡·컬리 기준을 함께 판정합니다</span>
-        </div>
-        <form id="lotForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="fSku">상품</label>
-              <select id="fSku"></select>
-            </div>
-            <div class="field">
-              <label for="fLot">LOT 번호</label>
-              <input id="fLot" type="text" placeholder="LOT-1202" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="fMade">제조일</label>
-              <input id="fMade" type="date">
-            </div>
-            <div class="field">
-              <label for="fShelfLife">총 소비기한(일)</label>
-              <input id="fShelfLife" type="number" min="1" max="1095" step="1" inputmode="numeric" placeholder="180">
-            </div>
-            <div class="field">
-              <label for="fStock">현재 재고(박스)</label>
-              <input id="fStock" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="24">
-            </div>
-            <div class="field">
-              <label for="fInbound">입고 예정일</label>
-              <input id="fInbound" type="date">
-            </div>
-          </div>
-          <div class="form-foot">
-            <span class="form-hint">제조일 + 총 소비기한 = 소비기한 · 입고일 기준으로 남은 일수를 계산합니다.</span>
-            <button class="btn btn-primary" type="submit">
-              <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>LOT 등록 &amp; 판정
-            </button>
-          </div>
-          <p class="form-msg" id="lotMsg" hidden></p>
-        </form>
-      </section>
-    </section>
-
-    <!-- ============================================================
-         VIEW 4 · 채널별 실질 마진 정산
-         ============================================================ -->
-    <section class="view" id="view-margin" aria-labelledby="h-margin">
-      <div class="viewhead">
-        <div class="vh-main">
-          <p class="eyebrow">마진 · 표시사항</p>
-          <h1 class="page" id="h-margin">채널별 실질 마진 정산</h1>
-          <p class="sub">납품 단가에서 <b>물류·입고비, 성장장려금, 쿠폰 분담, 폐기 충당</b>을 빼고 SKU별 공헌이익을 계산합니다. 값을 바꾸면 바로 다시 계산됩니다.</p>
-        </div>
-        <div class="viewhead-actions">
-          <span class="badge">실시간 재계산</span>
-        </div>
-      </div>
-
-      <div class="msum" id="marginSummary"></div>
-      <div class="sku-grid" id="skuGrid"></div>
-
-      <section class="card" style="margin-top:16px">
-        <div class="card-head">
-          <h2>한글표시사항·영양성분표 생성기 연동</h2>
-          <div class="card-actions">
-            <select class="select" id="lmPick" aria-label="표시사항 미리보기 상품"></select>
-            <span class="badge badge-ok">모듈 연동됨</span>
-          </div>
-        </div>
-        <div class="labelmod">
-          <div>
-            <div class="lm-head">
-              <span class="t">식약처 표시 점검</span>
-              <span class="badge badge-warn" id="lmWarn">확인 필요 2건</span>
-            </div>
-            <div class="lm-list" id="lmList"></div>
-            <p class="form-hint" style="margin-top:10px">표시사항·영양성분표를 PNG·HTML로 생성하고, 완성된 라벨을 납품 서류에 첨부합니다.</p>
-          </div>
-          <div class="lm-preview" id="lmPreview"></div>
-        </div>
-      </section>
-
-      <section class="card ai-card">
-        <div class="card-head">
-          <h2>배합표 판독 · 표시사항 법규 검수 <span class="badge" id="aiBadge">대기</span></h2>
-          <span class="hint">알레르기 누락·영양성분 표시 오차를 출고 전에 확인</span>
-        </div>
-        <div class="ai-grid">
-          <div class="ai-left">
-            <p class="ai-lead">OEM·공장에서 받은 <b>PDF·사진 배합표</b>를 한글표시사항·영양성분표와 대조해
-              <b>알레르기 누락, 나트륨 표시 오차, 원재료명 표시 순서</b>를 확인합니다.</p>
-
-            <div class="ai-drop" id="aiDrop">
-              <p><b>배합표 PDF·사진을 끌어다 놓으세요</b></p>
-              <p class="hint">표·사진·스캔 형태도 판독합니다 · 데모는 어떤 파일을 골라도 샘플 배합표로 동작합니다</p>
-              <div class="drop-actions">
-                <button class="btn btn-primary btn-sm" type="button" id="aiDemo">
-                  <svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>샘플 배합표로 판독
-                </button>
-                <button class="btn btn-line btn-sm" type="button" id="aiFile">
-                  <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>파일 선택
-                </button>
-                <button class="btn btn-line btn-sm" type="button" id="aiShot">
-                  <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>사진 판독
-                </button>
-              </div>
-            </div>
-
-            <div class="ai-doc" id="aiDoc"></div>
-          </div>
-
-          <div class="ai-right" id="aiResults"></div>
-        </div>
-      </section>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="foot-in">
-      <span>콜드링크(ColdLink) — 이카운트·사방넷 앞단에 얹는 식품 B2B 납품 브릿지 · 데모 프로토타입 v1.0</span>
-      <span>표시된 수치·상호·발주서는 모두 시연용 샘플입니다</span>
-    </div>
+    <span>콜드링크 — 식품 B2B 발주·출고 데모</span>
+    <span>표시된 수치·상호·발주서는 모두 시연용 샘플입니다</span>
   </footer>
 </div>
 
-<!-- 인쇄 뷰 (모달) -->
-<div class="modal" id="printModal" role="dialog" aria-modal="true" aria-label="피킹 리스트 인쇄 뷰">
+<!-- LOT 추가 모달 -->
+<div class="modal" id="lotModal" role="dialog" aria-modal="true" aria-labelledby="lotModalTitle">
   <div class="modal-panel">
-    <div class="modal-bar">
-      <h3>피킹 리스트 · 라벨 인쇄 뷰</h3>
-      <div class="card-actions">
-        <button class="btn btn-line btn-sm" type="button" id="modalPrint"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>인쇄</button>
-        <button class="btn btn-primary btn-sm" type="button" id="modalClose"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>닫기</button>
-      </div>
+    <div class="modal-head">
+      <h2 id="lotModalTitle">LOT 추가</h2>
+      <button class="btn btn-sm" type="button" data-close="lotModal">닫기</button>
     </div>
-    <div class="modal-body" id="modalBody"></div>
+    <form id="lotForm" novalidate>
+      <div class="form-grid">
+        <div class="field span2">
+          <label for="fSku">상품</label>
+          <select id="fSku"></select>
+        </div>
+        <div class="field">
+          <label for="fLot">LOT 번호</label>
+          <input id="fLot" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fStock">재고 (박스)</label>
+          <input id="fStock" type="number" min="0" step="1" inputmode="numeric" value="24">
+        </div>
+        <div class="field">
+          <label for="fMade">제조일</label>
+          <input id="fMade" type="date">
+        </div>
+        <div class="field">
+          <label for="fShelfLife">총 소비기한 (일)</label>
+          <input id="fShelfLife" type="number" min="1" max="1095" step="1" inputmode="numeric" value="180">
+        </div>
+        <div class="field span2">
+          <label for="fInbound">입고 예정일</label>
+          <input id="fInbound" type="date">
+        </div>
+      </div>
+      <p class="form-msg" id="lotMsg" hidden></p>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="lotModal">취소</button>
+        <button class="btn btn-primary" type="submit">등록</button>
+      </div>
+    </form>
   </div>
 </div>
 
-<div id="printRoot" aria-hidden="true"></div>
-
-<!-- B2B 땡처리 채널 시뮬레이션 모달 -->
-<div class="modal" id="ttangModal" role="dialog" aria-modal="true" aria-label="B2B 땡처리 채널 넘기기 시뮬레이션">
-  <div class="modal-panel modal-panel-sm">
-    <div class="modal-bar">
-      <h3>B2B 땡처리 채널 넘기기</h3>
-      <div class="card-actions">
-        <button class="btn btn-line btn-sm" type="button" id="ttangClose">닫기</button>
-        <button class="btn btn-primary btn-sm" type="button" id="ttangConfirm">채널에 넘기기</button>
+<!-- 피킹 리스트 모달 -->
+<div class="modal" id="pickModal" role="dialog" aria-modal="true" aria-labelledby="pickModalTitle">
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="pickModalTitle">피킹 리스트</h2>
+      <div class="actions">
+        <button class="btn btn-sm" type="button" id="btnPickCsv">CSV 받기</button>
+        <button class="btn btn-sm" type="button" id="btnPickPrint">인쇄</button>
+        <button class="btn btn-sm" type="button" data-close="pickModal">닫기</button>
       </div>
     </div>
-    <div class="modal-body" id="ttangBody"></div>
+    <div id="pickBody"></div>
   </div>
 </div>
 

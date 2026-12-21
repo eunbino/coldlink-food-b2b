@@ -10,8 +10,8 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>콜드링크 · 식품 B2B 납품 운영 — 이카운트 브릿지</title>
-<meta name="description" content="이카운트·사방넷은 그대로 두고 앞단에 얹는 식품 B2B 납품 브릿지. 쿠팡·마켓컬리 발주서 변환, 소비기한 회송 방어, 아침 07:00 카톡 보고, 채널별 실질 마진 정산, 배합표 표시사항 검수 데모.">
+<title>콜드링크 — 식품 B2B 발주·출고</title>
+<meta name="description" content="식품 B2B 납품 운영 데모 — 발주·출고, 소비기한, 마진·표시사항.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
