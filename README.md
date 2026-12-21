@@ -1,39 +1,20 @@
 # 콜드링크 (ColdLink) — 식품 B2B 발주·출고
 
-> **라이브 데모:** <https://eunbino.github.io/coldlink-food-b2b/>  
-> 설치·로그인 없이 브라우저에서 바로 동작하는 단일 HTML 데모입니다.
+[English](README.en.md)
 
-쿠팡 로켓프레시·마켓컬리 발주서를 불러와 **오늘 출고할 센터·품목·LOT·수량·납품액·소비기한 상태**를 한 표로 확인하고, 이카운트 판매일괄등록용 CSV로 내려받는 식품 B2B 납품 운영 화면입니다.
+라이브 데모: <https://eunbino.github.io/coldlink-food-b2b/> — 설치·로그인 없이 브라우저에서 바로 동작하는 단일 HTML 데모입니다.
 
-- 메인 파일: **`index.html` 하나** (HTML + CSS + JS 인라인, 외부 라이브러리 0)
-- 서체: **Pretendard Variable** (jsDelivr CDN)
-- 배경 `#FFFFFF`, 1px `#E5E7EB` 구분선, 본문 `#111827`, 강조색은 주 버튼의 `#166534` 하나만 사용
+쿠팡 로켓프레시·마켓컬리 발주서를 불러와 **오늘 출고할 센터·품목·LOT·수량·납품액·소비기한 상태**를 한 표로 확인하고, 이카운트 판매일괄등록용 CSV로 내려받는 식품 B2B 납품 운영 화면입니다. 모든 상호·수치·발주서는 시연용 샘플 데이터이며, 화면 날짜와 D-day는 오늘 날짜 기준으로 자동 계산됩니다.
 
 | 데스크톱 1440×900 | 모바일 390×844 |
 |:---:|:---:|
 | ![발주·출고 데스크톱](preview-desktop.png) | <img src="preview-mobile.png" width="270" alt="발주·출고 모바일"> |
 
-화면별 캡처는 [docs/screenshots](docs/screenshots)에 있습니다 — 발주·출고 / 소비기한 / 마진·표시사항.
+탭별 캡처는 [docs/screenshots](docs/screenshots)에 있습니다 — 발주·출고 / 소비기한 / 마진·표시사항.
 
-```
-coldlink-food-b2b/
-├── index.html                  # 완성된 단일 파일 (배포·시연용)
-├── README.md
-├── preview-desktop.png         # 1440×900
-├── preview-mobile.png          # 390×844 (DPR 2)
-├── docs/screenshots/           # 탭별 캡처 3장
-└── src/                        # 유지보수용 원본
-    ├── style.css
-    ├── body.html
-    ├── app.js
-    └── build.py                # python3 src/build.py → index.html
-```
+## 화면 3개
 
----
-
-## 화면 구성
-
-상단 헤더는 `콜드링크` 로고, 탭 3개(`발주·출고` · `소비기한` · `마진·표시사항`), `발주서 불러오기` 버튼만 둡니다.
+상단 헤더는 `콜드링크` 로고, 탭 3개(`발주·출고` · `소비기한` · `마진·표시사항`), `발주서 불러오기` 버튼만 둡니다. 배경 `#FFFFFF`, 1px `#E5E7EB` 구분선, 본문 `#111827`, 강조색은 주 버튼의 `#166534` 하나만 씁니다. 서체는 Pretendard Variable(jsDelivr CDN)입니다.
 
 ### 1. 발주·출고 (기본 화면)
 
@@ -44,7 +25,7 @@ coldlink-food-b2b/
 - 우측 상단 버튼
   - **이카운트 CSV 받기** — 이카운트 [판매 → 판매일괄등록] 8컬럼 형식
   - **피킹 리스트** — 센터별 피킹 표 모달 (인쇄 · CSV 받기)
-- 하단 `샘플 발주서` 링크로 쿠팡 로켓프레시 / 마켓컬리 샘플을 전환
+- 하단 `샘플 발주서` 링크로 쿠팡 로켓프레시 / 마켓컬리 샘플 전환
 - `발주서 불러오기` — CSV 선택 시 컬럼 자동 인식(쿠팡·컬리 양식)
 
 ### 2. 소비기한
@@ -59,17 +40,32 @@ coldlink-food-b2b/
 ### 3. 마진·표시사항
 
 - 왼쪽: **SKU별 마진 계산표** — 납품단가·원가·물류비·장려금·쿠폰·폐기 비율을 고치면 공헌이익과 마진율이 바로 다시 계산
-- 오른쪽: **한글표시사항 미리보기** + 원재료·표시 확인 목록
-  - 상품을 바꾸면 표시사항 라벨과 알레르기·원재료 순서·보관·영양성분 확인 항목이 함께 갱신
+- 오른쪽: **한글표시사항 미리보기** + 원재료·표시 확인 목록 — 상품을 바꾸면 표시사항 라벨과 알레르기·원재료 순서·보관·영양성분 확인 항목이 함께 갱신
 
----
+## 파일 구성
 
-## 로컬 실행
+```
+coldlink-food-b2b/
+├── index.html                  # 빌드 결과 단일 파일 (배포·시연용)
+├── README.md
+├── preview-desktop.png         # 1440×900
+├── preview-mobile.png          # 390×844 (DPR 2)
+├── docs/screenshots/           # 탭별 캡처 3장
+└── src/                        # 유지보수용 원본
+    ├── style.css
+    ├── body.html
+    ├── app.js
+    └── build.py                # python3 src/build.py → index.html
+```
 
-`index.html`을 브라우저로 열면 바로 동작합니다. 원본을 고친 뒤에는 빌드합니다.
+## 고치고 다시 빌드하기
+
+`index.html`을 브라우저로 열면 바로 동작합니다. 원본(`src/`)을 고친 뒤에는 빌드합니다.
 
 ```bash
 python3 src/build.py
 ```
 
-모든 상호·수치·발주서는 시연용 샘플 데이터이며, 화면 날짜와 D-day는 오늘 날짜 기준으로 자동 계산됩니다.
+외부 라이브러리는 0개이고, Pretendard 서체만 CDN에서 불러옵니다.
+
+MIT License · [이슈](https://github.com/eunbino/coldlink-food-b2b/issues) · 문의 bidscope.kr@gmail.com
