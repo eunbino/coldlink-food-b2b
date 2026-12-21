@@ -1,71 +1,84 @@
-# 콜드링크 (ColdLink) — 식품 B2B 발주·출고
+# ColdLink — food B2B orders and outbound
 
-[English](README.en.md)
+[Korean](README.ko.md)
 
-라이브 데모: <https://eunbino.github.io/coldlink-food-b2b/> — 설치·로그인 없이 브라우저에서 바로 동작하는 단일 HTML 데모입니다.
+Live demo: <https://eunbino.github.io/coldlink-food-b2b/> — one HTML file that
+runs in the browser with no install or login.
 
-쿠팡 로켓프레시·마켓컬리 발주서를 불러와 **오늘 출고할 센터·품목·LOT·수량·납품액·소비기한 상태**를 한 표로 확인하고, 이카운트 판매일괄등록용 CSV로 내려받는 식품 B2B 납품 운영 화면입니다. 모든 상호·수치·발주서는 시연용 샘플 데이터이며, 화면 날짜와 D-day는 오늘 날짜 기준으로 자동 계산됩니다.
+ColdLink loads Coupang Rocket Fresh and Market Kurly purchase orders and shows
+what to ship today — centre, item, lot, quantity, amount and shelf-life
+status — in one table, then exports the iCount (이카운트) bulk-sales CSV.
+Every shop name, number and order is sample data; screen dates and D-day are
+computed from today's date.
 
-| 데스크톱 1440×900 | 모바일 390×844 |
+| Desktop 1440×900 | Mobile 390×844 |
 |:---:|:---:|
-| ![발주·출고 데스크톱](preview-desktop.png) | <img src="preview-mobile.png" width="270" alt="발주·출고 모바일"> |
+| ![Orders desktop](preview-desktop.png) | <img src="preview-mobile.png" width="270" alt="Orders mobile"> |
 
-탭별 캡처는 [docs/screenshots](docs/screenshots)에 있습니다 — 발주·출고 / 소비기한 / 마진·표시사항.
+Per-tab screenshots are in [docs/screenshots](docs/screenshots).
 
-## 화면 3개
+## Three tabs
 
-상단 헤더는 `콜드링크` 로고, 탭 3개(`발주·출고` · `소비기한` · `마진·표시사항`), `발주서 불러오기` 버튼만 둡니다. 배경 `#FFFFFF`, 1px `#E5E7EB` 구분선, 본문 `#111827`, 강조색은 주 버튼의 `#166534` 하나만 씁니다. 서체는 Pretendard Variable(jsDelivr CDN)입니다.
+The header holds only the `콜드링크` logo, three tabs (`발주·출고` · `소비기한` ·
+`마진·표시사항`) and a `발주서 불러오기` button. Background `#FFFFFF`, 1px
+`#E5E7EB` rules, body `#111827`, a single accent `#166534` for primary
+buttons. Type is Pretendard Variable (jsDelivr CDN).
 
-### 1. 발주·출고 (기본 화면)
+### 1. Orders / outbound (default)
 
-- 요약 숫자 3개: **발주 건수 · 납품 예정액 · 회송 위험 LOT**
-- 출고 표: `센터 · 품목 · LOT · 수량 · 납품액 · 소비기한`
-  - LOT은 출고 가능한 재고 중 소비기한이 가장 임박한 것(FIFO)을 자동 선택
-  - 소비기한 상태: `출고 가능` / `출고 임박`(마감 3일 이내) / `회송 위험`
-- 우측 상단 버튼
-  - **이카운트 CSV 받기** — 이카운트 [판매 → 판매일괄등록] 8컬럼 형식
-  - **피킹 리스트** — 센터별 피킹 표 모달 (인쇄 · CSV 받기)
-- 하단 `샘플 발주서` 링크로 쿠팡 로켓프레시 / 마켓컬리 샘플 전환
-- `발주서 불러오기` — CSV 선택 시 컬럼 자동 인식(쿠팡·컬리 양식)
+- Three summary numbers: orders, expected delivery amount, return-risk lots
+- Outbound table: centre · item · lot · quantity · amount · expiry
+  - Lot picked FIFO among shippable stock (nearest expiry first)
+  - Expiry status: shippable / near expiry (within 3 days) / return risk
+- Top-right actions
+  - **Download iCount CSV** — 8-column format for iCount [Sales → Bulk sales registration]
+  - **Picking list** — per-centre picking table modal (print · download CSV)
+- `샘플 발주서` links switch between Coupang and Kurly samples
+- `발주서 불러오기` auto-detects the columns of an uploaded CSV (Coupang or Kurly format)
 
-### 2. 소비기한
+### 2. Shelf life
 
-- 요약 숫자 3개: `출고 가능` · `출고 임박` · `회송 위험` LOT 수
-- LOT 표: `LOT · 상품 · 입고일 · 소비기한 · 잔여율 · 쿠팡 50% · 컬리 60/70% · 상태 · 대체 LOT`
-  - 잔여율 = (소비기한 − 입고일) ÷ 총 소비기한
-  - 쿠팡 50%, 컬리 냉장 60% · 냉동/상온 70% 기준으로 채널별 가능 여부 판정
-- 회송 위험 LOT에는 같은 SKU의 더 신선한 `대체 LOT`과 `대체 출고` 버튼 표시
-- `LOT 추가` — 상품·LOT 번호·재고·제조일·총 소비기한·입고일을 입력해 등록 (브라우저에 저장)
+- Summary: shippable · near expiry · return-risk lot counts
+- Lot table: lot · item · received · expiry · remaining % · Coupang 50% ·
+  Kurly 60/70% · status · replacement lot
+  - Remaining % = (expiry − received) ÷ total shelf life
+  - Channel rules: Coupang 50%, Kurly chilled 60% / frozen-ambient 70%
+- Return-risk lots show a fresher replacement lot of the same SKU and a
+  `대체 출고` action
+- `LOT 추가` registers a new lot (stored in the browser)
 
-### 3. 마진·표시사항
+### 3. Margin and label
 
-- 왼쪽: **SKU별 마진 계산표** — 납품단가·원가·물류비·장려금·쿠폰·폐기 비율을 고치면 공헌이익과 마진율이 바로 다시 계산
-- 오른쪽: **한글표시사항 미리보기** + 원재료·표시 확인 목록 — 상품을 바꾸면 표시사항 라벨과 알레르기·원재료 순서·보관·영양성분 확인 항목이 함께 갱신
+- Left: per-SKU margin sheet — edit price, cost, freight, incentive, coupon
+  and wastage % to recompute contribution margin live
+- Right: Korean product-label preview plus a checklist of ingredients and
+  label items; switching the item updates the label and allergen, ingredient
+  order, storage and nutrition checks
 
-## 파일 구성
+## Files
 
 ```
 coldlink-food-b2b/
-├── index.html                  # 빌드 결과 단일 파일 (배포·시연용)
+├── index.html                  # built single file (deploy/demo)
 ├── README.md
 ├── preview-desktop.png         # 1440×900
 ├── preview-mobile.png          # 390×844 (DPR 2)
-├── docs/screenshots/           # 탭별 캡처 3장
-└── src/                        # 유지보수용 원본
+├── docs/screenshots/           # three per-tab captures
+└── src/                        # editable sources
     ├── style.css
     ├── body.html
     ├── app.js
     └── build.py                # python3 src/build.py → index.html
 ```
 
-## 고치고 다시 빌드하기
+## Edit and rebuild
 
-`index.html`을 브라우저로 열면 바로 동작합니다. 원본(`src/`)을 고친 뒤에는 빌드합니다.
+`index.html` works when opened directly. After editing `src/`, rebuild:
 
 ```bash
 python3 src/build.py
 ```
 
-외부 라이브러리는 0개이고, Pretendard 서체만 CDN에서 불러옵니다.
+No external JS libraries; Pretendard is the only CDN asset.
 
-MIT License · [이슈](https://github.com/eunbino/coldlink-food-b2b/issues) · 문의 bidscope.kr@gmail.com
+MIT License · [Issues](https://github.com/eunbino/coldlink-food-b2b/issues) · Contact: bidscope.kr@gmail.com
